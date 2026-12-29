@@ -1,58 +1,13 @@
-import React, { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, X } from 'lucide-react';
-import {
-  CERTIFICATIONS,
-  HACKATHON_AWARDS,
-  RECOGNITION_PUBLICATIONS,
-  type CertificationEntry,
-} from './recognitionData';
+import React, { useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
+import { HACKATHON_AWARDS, RECOGNITION_PUBLICATIONS } from './recognitionData';
 import './Achievements.css';
-
-const ProviderBrandMark: React.FC<{ cert: CertificationEntry }> = ({ cert }) => {
-  const [imgErr, setImgErr] = useState(false);
-
-  if (cert.iconSlug && !imgErr) {
-    return (
-      <img
-        src={`https://cdn.simpleicons.org/${cert.iconSlug}/${cert.iconColor || '292929'}`}
-        alt={`${cert.provider} logo`}
-        className="rec-provider-logo"
-        width={42}
-        height={42}
-        loading="lazy"
-        onError={() => setImgErr(true)}
-      />
-    );
-  }
-
-  return (
-    <span
-      className="rec-provider-monogram"
-      style={{
-        backgroundColor: cert.accent,
-        color: cert.accent === '#244BFF' ? '#FFFFFF' : '#292929',
-      }}
-    >
-      {cert.monogram}
-    </span>
-  );
-};
 
 export const Achievements: React.FC = () => {
   const [activeAwardId, setActiveAwardId] = useState<string | null>(null);
-  const [selectedCert, setSelectedCert] = useState<CertificationEntry | null>(null);
   const [mouse, setMouse] = useState({ x: 0, y: 0 });
   const reduced = useReducedMotion();
-
-  useEffect(() => {
-    if (!selectedCert) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelectedCert(null);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [selectedCert]);
 
   return (
     <section
@@ -221,88 +176,7 @@ export const Achievements: React.FC = () => {
             })}
           </div>
         </div>
-
-        {/* AREA C — CERTIFIED KNOWLEDGE */}
-        <div className="rec-area">
-          <div className="rec-area-bar">
-            <span className="rec-area-kicker">AREA C · CERTIFIED KNOWLEDGE</span>
-            <span className="rec-area-count">05 VERIFIED CREDENTIALS</span>
-          </div>
-
-          <div className="rec-cert-gallery">
-            {CERTIFICATIONS.map((cert, idx) => (
-              <motion.button
-                key={cert.id}
-                type="button"
-                className="rec-cert-card"
-                onClick={() => setSelectedCert(cert)}
-                initial={reduced ? false : { opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.5, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
-                whileHover={reduced ? undefined : { y: -3 }}
-              >
-                <div className="rec-cert-top">
-                  <span className="rec-cert-num">{cert.num}</span>
-                  <div className="rec-cert-brand-box">
-                    <ProviderBrandMark cert={cert} />
-                  </div>
-                </div>
-                <h3 className="rec-cert-title">{cert.title}</h3>
-                <span className="rec-cert-provider">{cert.provider}</span>
-              </motion.button>
-            ))}
-          </div>
-        </div>
       </div>
-
-      {/* Credential Preview Modal */}
-      <AnimatePresence>
-        {selectedCert && (
-          <motion.div
-            className="rec-modal-backdrop"
-            initial={reduced ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={reduced ? undefined : { opacity: 0 }}
-            onClick={() => setSelectedCert(null)}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="rec-cert-modal-title"
-          >
-            <motion.div
-              className="rec-modal-sheet"
-              initial={reduced ? false : { opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reduced ? undefined : { opacity: 0, y: 10 }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="rec-modal-topbar">
-                <span className="rec-modal-ref">
-                  CREDENTIAL RECORD · {selectedCert.num}
-                </span>
-                <button
-                  type="button"
-                  className="rec-modal-close"
-                  onClick={() => setSelectedCert(null)}
-                >
-                  <X size={15} />
-                  <span>CLOSE</span>
-                </button>
-              </div>
-
-              <div className="rec-modal-cert-body">
-                <ProviderBrandMark cert={selectedCert} />
-                <div>
-                  <span className="rec-cert-provider">ISSUED BY {selectedCert.provider.toUpperCase()}</span>
-                  <h3 id="rec-cert-modal-title" className="rec-modal-cert-title">
-                    {selectedCert.title}
-                  </h3>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   );
 };
