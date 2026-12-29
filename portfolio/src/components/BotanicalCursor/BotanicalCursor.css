@@ -17,36 +17,36 @@ body.botanical-cursor-active button {
   left: 0;
   z-index: 9999;
   pointer-events: none;
-  margin-left: -13px;
-  margin-top: -13px;
+  margin-left: -19px;
+  margin-top: -19px;
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.55rem;
   transition: opacity 0.25s ease;
 }
 
 .botanical-cursor-svg {
-  width: 26px;
-  height: 26px;
+  width: 38px;
+  height: 38px;
   transition: width 0.25s var(--ease-editorial), height 0.25s var(--ease-editorial),
     opacity 0.25s ease;
 }
 
 .botanical-cursor--nav .botanical-cursor-svg,
 .botanical-cursor--button .botanical-cursor-svg {
-  width: 34px;
-  height: 34px;
+  width: 48px;
+  height: 48px;
 }
 
 .botanical-cursor--portrait .botanical-cursor-svg {
-  width: 38px;
-  height: 38px;
+  width: 54px;
+  height: 54px;
 }
 
 .botanical-cursor--restrained .botanical-cursor-svg {
-  width: 20px;
-  height: 20px;
-  opacity: 0.72;
+  width: 28px;
+  height: 28px;
+  opacity: 0.78;
 }
 
 .botanical-cursor-label {
