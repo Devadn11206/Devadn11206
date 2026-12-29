@@ -233,5 +233,25 @@
   }
   .hero-visual {
     order: -1;
+    min-height: 290px;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero {
+    padding-top: 7.25rem;
+  }
+  .hero-portrait-stack {
+    width: 205px;
+    height: 260px;
+  }
+  .hero-crosshair-tl,
+  .hero-crosshair-br {
+    display: none;
+  }
+  .hero-ticker {
+    font-size: 0.64rem;
+    gap: 0.6rem;
+    justify-content: flex-start;
   }
 }

@@ -101,10 +101,29 @@
 }
 
 @media (max-width: 680px) {
+  .nav-inner {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .nav-wordmark {
+    font-size: 1.15rem;
+  }
   .nav-links {
     gap: 0.65rem;
+    width: 100%;
+    justify-content: space-between;
   }
   .nav-link {
     font-size: 0.68rem;
+  }
+  .nav-replay-btn {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.64rem;
+  }
+}
+
+@media (pointer: coarse) {
+  .nav-replay-btn[aria-pressed] {
+    display: none;
   }
 }

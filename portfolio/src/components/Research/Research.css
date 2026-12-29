@@ -250,3 +250,18 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 600px) {
+  .lab-nav-item {
+    padding: 0.8rem 0.9rem;
+  }
+  .lab-nav-title {
+    font-size: 1.1rem;
+  }
+  .lab-nav-desc {
+    padding-left: 0;
+  }
+  .lab-stage {
+    padding: 1rem;
+  }
+}
