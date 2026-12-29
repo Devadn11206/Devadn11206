@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { PERSONAL_INFO } from '../../data/portfolioData';
 import { FooterBotanicals } from './FooterBotanicals';
+import { VisitorCounter } from './VisitorCounter';
 import signatureImg from './assets/signature.png';
 import './Footer.css';
 
@@ -168,6 +169,7 @@ export const Footer: React.FC = () => {
       <div className="footer-bottom-strip">
         <div className="container footer-bottom-inner">
           <span>© 2026 {PERSONAL_INFO.name}.</span>
+          <VisitorCounter />
           <span className="footer-status-note">
             <span className="footer-status-dot" />
             OPEN TO RESEARCH &amp; COLLABORATION
