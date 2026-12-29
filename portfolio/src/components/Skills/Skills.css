@@ -375,3 +375,15 @@
     align-items: flex-start;
   }
 }
+
+@media (max-width: 600px) {
+  .atlas-logos-stage {
+    gap: 0.7rem;
+  }
+  .atlas-brand-tile,
+  .atlas-brand-tile--featured {
+    min-width: 98px;
+    flex: 1 1 98px;
+    padding: 0.75rem;
+  }
+}

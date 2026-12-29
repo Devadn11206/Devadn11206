@@ -761,9 +761,15 @@
   display: block;
 }
 
-.os-shortcuts-rail {
-    flex-direction: row;
-    flex-wrap: wrap;
+@media (max-width: 960px) {
+  .os-canvas {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+  .os-shortcuts-rail {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
   }
   .os-window {
     position: relative;
@@ -774,14 +780,30 @@
     width: 100%;
     margin-bottom: 1rem;
   }
+  .os-window-content {
+    max-height: none;
+  }
   .os-projects-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 560px) {
+  .os-topbar {
+    padding: 0.55rem 0.85rem;
+  }
+  .os-brand-pill {
+    font-size: 0.92rem;
+  }
+  .os-shortcuts-rail {
+    grid-template-columns: repeat(2, 1fr);
+  }
   .os-profile-layout,
-  .os-projects-grid {
+  .os-projects-grid,
+  .os-archive-entry--with-cover {
     grid-template-columns: 1fr;
+  }
+  .os-archive-cover {
+    width: 72px;
   }
 }
