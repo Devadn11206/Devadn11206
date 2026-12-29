@@ -1,124 +1,346 @@
-import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
-import { OpeningWordmark } from './OpeningWordmark';
-import { CoordinateGrid } from './CoordinateGrid';
-import { KineticNameReveal } from './KineticNameReveal';
-import { PortraitReveal } from './PortraitReveal';
-import { FloatingGeometry } from './FloatingGeometry';
-import { IntroductionText } from './IntroductionText';
+import React, { useCallback, useEffect, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { ArrowRight, Play, Pause, Volume2, VolumeX } from 'lucide-react';
+import { SceneAwakening } from './SceneAwakening';
+import { DesktopShortcuts, type OsWindowId } from './DesktopShortcuts';
+import { DesktopWindow } from './DesktopWindow';
+import { ProfileWindow } from './ProfileWindow';
+import { ResearchWindow } from './ResearchWindow';
+import { ProjectWindow } from './ProjectWindow';
+import { ArchiveWindow } from './ArchiveWindow';
 import './IntroExperience.css';
 
 interface IntroExperienceProps {
   onComplete: () => void;
 }
 
-const SCENE_TITLES = [
-  '01 · WORDMARK',
-  '02 · COORDINATE FIELD',
-  '03 · KINETIC IDENTITY',
-  '04 · GEOMETRIC BLOOM',
-  '05 · PORTRAIT REVEAL',
-  '06 · GOVERNING OPERATOR',
-  '07 · SALUTATION',
-  '08 · THESIS',
-  '09 · DISCIPLINES',
-  '10 · ENTERING STUDIO',
+interface WindowState {
+  open: boolean;
+  minimized: boolean;
+  zIndex: number;
+}
+
+const SCENE_LABELS = [
+  '01 · SYSTEM AWAKENING',
+  '02 · DESKTOP ASSEMBLY',
+  '03 · PERSONAL IDENTITY',
+  '04 · THE RESEARCH LAB',
+  '05 · PROJECT WORKSPACE',
+  '06 · ARCHIVE & HONORS',
+  '07 · ENTER MY WORLD',
 ];
 
+function playSoftChime(enabled: boolean) {
+  if (!enabled || typeof window === 'undefined') return;
+  try {
+    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+    gain.gain.setValueAtTime(0.03, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.18);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.19);
+  } catch {
+    // Ignore audio errors
+  }
+}
+
 export const IntroExperience: React.FC<IntroExperienceProps> = ({ onComplete }) => {
-  const [mouse, setMouse] = useState({ x: 0, y: 0 });
-  const [sceneIndex, setSceneIndex] = useState(0);
+  const reduced = useReducedMotion();
+  const [scene, setScene] = useState<number>(1);
+  const [mode, setMode] = useState<'auto' | 'explore'>('auto');
+  const [soundOn, setSoundOn] = useState<boolean>(false);
+  const [topZ, setTopZ] = useState<number>(10);
+  const [windows, setWindows] = useState<Record<OsWindowId, WindowState>>({
+    profile: { open: false, minimized: false, zIndex: 4 },
+    research: { open: false, minimized: false, zIndex: 3 },
+    projects: { open: false, minimized: false, zIndex: 2 },
+    archive: { open: false, minimized: false, zIndex: 1 },
+  });
 
-  useEffect(() => {
-    const start = performance.now();
-    const thresholds = [0, 800, 1700, 2600, 3600, 4700, 5700, 6700, 7700, 9000];
-    const interval = window.setInterval(() => {
-      const elapsed = performance.now() - start;
-      let current = 0;
-      for (let i = thresholds.length - 1; i >= 0; i--) {
-        if (elapsed >= thresholds[i]) {
-          current = i;
-          break;
-        }
-      }
-      setSceneIndex(current);
-    }, 150);
-
-    const endTimer = window.setTimeout(() => {
-      onComplete();
-    }, 9600);
-
-    return () => {
-      window.clearInterval(interval);
-      window.clearTimeout(endTimer);
-    };
-  }, [onComplete]);
-
-  useEffect(() => {
-    const onMove = (e: MouseEvent) => {
-      setMouse({
-        x: (e.clientX / window.innerWidth - 0.5) * 2,
-        y: (e.clientY / window.innerHeight - 0.5) * 2,
+  const bringToFront = useCallback(
+    (id: OsWindowId) => {
+      playSoftChime(soundOn);
+      setTopZ((z) => {
+        const next = z + 1;
+        setWindows((prev) => ({
+          ...prev,
+          [id]: { open: true, minimized: false, zIndex: next },
+        }));
+        return next;
       });
-    };
-    window.addEventListener('mousemove', onMove, { passive: true });
-    return () => window.removeEventListener('mousemove', onMove);
-  }, []);
+    },
+    [soundOn]
+  );
 
-  const progressPct = ((sceneIndex + 1) / 10) * 100;
+  // Auto-intro 7-scene choreography
+  useEffect(() => {
+    if (mode !== 'auto') return;
+
+    const schedule: Array<{ ms: number; run: () => void }> = [
+      { ms: 1400, run: () => setScene(2) },
+      {
+        ms: 2600,
+        run: () => {
+          setScene(3);
+          setWindows((w) => ({ ...w, profile: { open: true, minimized: false, zIndex: 11 } }));
+        },
+      },
+      {
+        ms: 4100,
+        run: () => {
+          setScene(4);
+          setWindows((w) => ({ ...w, research: { open: true, minimized: false, zIndex: 12 } }));
+        },
+      },
+      {
+        ms: 5600,
+        run: () => {
+          setScene(5);
+          setWindows((w) => ({ ...w, projects: { open: true, minimized: false, zIndex: 13 } }));
+        },
+      },
+      {
+        ms: 7100,
+        run: () => {
+          setScene(6);
+          setWindows((w) => ({ ...w, archive: { open: true, minimized: false, zIndex: 14 } }));
+        },
+      },
+      {
+        ms: 8600,
+        run: () => {
+          setScene(7);
+          setWindows((w) => ({
+            ...w,
+            profile: { ...w.profile, zIndex: 20 },
+            projects: { ...w.projects, minimized: false, zIndex: 15 },
+          }));
+        },
+      },
+      { ms: 10600, run: () => onComplete() },
+    ];
+
+    const timers = schedule.map((s) => window.setTimeout(s.run, reduced ? s.ms * 0.35 : s.ms));
+    return () => timers.forEach((t) => window.clearTimeout(t));
+  }, [mode, reduced, onComplete]);
+
+  const handleExploreMode = () => {
+    setMode((prev) => (prev === 'auto' ? 'explore' : 'auto'));
+    if (scene < 2) setScene(2);
+    setWindows((w) => ({
+      profile: { ...w.profile, open: true },
+      research: { ...w.research, open: true },
+      projects: { ...w.projects, open: true },
+      archive: { ...w.archive, open: true },
+    }));
+  };
+
+  const handleNavigateSection = (href: string) => {
+    onComplete();
+    window.setTimeout(() => {
+      const target = document.querySelector(href);
+      target?.scrollIntoView({ behavior: 'smooth' });
+    }, 120);
+  };
+
+  const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
   return (
     <motion.div
-      className="intro-overlay"
+      className={`os-desktop-overlay ${scene === 7 ? 'os-desktop--entering' : ''}`}
       initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
     >
-      <CoordinateGrid />
-      <FloatingGeometry mouse={mouse} />
+      <AnimatePresence mode="wait">
+        {scene === 1 && <SceneAwakening key="awakening" />}
+      </AnimatePresence>
 
-      <div className="container intro-stage">
-        <div className="intro-top-bar">
-          <OpeningWordmark />
-          <motion.button
-            type="button"
-            className="intro-skip-btn"
-            onClick={onComplete}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.5, duration: 0.5 }}
-          >
-            <span>Skip intro</span>
-            <ArrowRight size={14} />
-          </motion.button>
-        </div>
+      {scene >= 2 && (
+        <div className="os-workspace">
+          {/* Top OS Bar */}
+          <header className="os-topbar">
+            <div className="os-topbar-left">
+              <motion.span className="os-brand-pill" layoutId="hero-wordmark">
+                <span className="os-brand-dot" />
+                DEVANANDU OS
+              </motion.span>
+              <span className="os-clock garden-hide-mobile">{nowStr} · 2026</span>
+              <span className="os-status-mini garden-hide-mobile">
+                STATUS: RESEARCHING PINNs &amp; ML
+              </span>
+            </div>
 
-        <div className="intro-main-grid">
-          <div className="intro-left-col">
-            <KineticNameReveal />
-            <IntroductionText />
-          </div>
+            <div className="os-topbar-actions">
+              <button
+                type="button"
+                className={`os-top-btn ${mode === 'explore' ? 'os-top-btn--active' : ''}`}
+                onClick={handleExploreMode}
+                title="Pause auto intro and explore desktop windows"
+              >
+                {mode === 'auto' ? <Pause size={12} /> : <Play size={12} />}
+                <span>{mode === 'auto' ? 'EXPLORE DESKTOP' : 'RESUME AUTO'}</span>
+              </button>
 
-          <div className="intro-right-col">
-            <PortraitReveal />
-          </div>
-        </div>
+              <button
+                type="button"
+                className="os-top-btn"
+                onClick={() => setSoundOn((s) => !s)}
+                aria-label={soundOn ? 'Mute UI sound' : 'Enable UI sound'}
+                title={soundOn ? 'Sound On' : 'Sound Muted'}
+              >
+                {soundOn ? <Volume2 size={13} /> : <VolumeX size={13} />}
+              </button>
 
-        <div className="intro-hud-footer">
-          <span className="intro-scene-label">{SCENE_TITLES[sceneIndex]}</span>
-          <div className="intro-progress-track" aria-hidden="true">
-            <motion.div
-              className="intro-progress-fill"
-              animate={{ width: `${progressPct}%` }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              <button type="button" className="os-enter-btn" onClick={onComplete}>
+                <span>ENTER PORTFOLIO</span>
+                <ArrowRight size={14} />
+              </button>
+            </div>
+          </header>
+
+          {/* Desktop Canvas */}
+          <div className="os-canvas">
+            <DesktopShortcuts
+              onOpenWindow={(id) => {
+                setMode('explore');
+                bringToFront(id);
+              }}
+              onNavigateSection={handleNavigateSection}
             />
+
+            <div className="os-windows-stage">
+              <AnimatePresence>
+                {windows.profile.open && (
+                  <DesktopWindow
+                    key="profile"
+                    id="profile"
+                    title="01 · IDENTITY — D. DEVANANDU"
+                    accent="#E8F044"
+                    zIndex={windows.profile.zIndex}
+                    minimized={windows.profile.minimized}
+                    className="os-window--profile"
+                    onFocus={() => bringToFront('profile')}
+                    onMinimize={() =>
+                      setWindows((w) => ({ ...w, profile: { ...w.profile, minimized: true } }))
+                    }
+                    onClose={() =>
+                      setWindows((w) => ({ ...w, profile: { ...w.profile, open: false } }))
+                    }
+                  >
+                    <ProfileWindow />
+                  </DesktopWindow>
+                )}
+
+                {windows.research.open && (
+                  <DesktopWindow
+                    key="research"
+                    id="research"
+                    title="02 · RESEARCH LAB — SCIML"
+                    accent="#244BFF"
+                    zIndex={windows.research.zIndex}
+                    minimized={windows.research.minimized}
+                    className="os-window--research"
+                    onFocus={() => bringToFront('research')}
+                    onMinimize={() =>
+                      setWindows((w) => ({ ...w, research: { ...w.research, minimized: true } }))
+                    }
+                    onClose={() =>
+                      setWindows((w) => ({ ...w, research: { ...w.research, open: false } }))
+                    }
+                  >
+                    <ResearchWindow />
+                  </DesktopWindow>
+                )}
+
+                {windows.projects.open && (
+                  <DesktopWindow
+                    key="projects"
+                    id="projects"
+                    title="03 · PROJECT WORKSPACE (06)"
+                    accent="#A7E8CE"
+                    zIndex={windows.projects.zIndex}
+                    minimized={windows.projects.minimized}
+                    className="os-window--projects"
+                    onFocus={() => bringToFront('projects')}
+                    onMinimize={() =>
+                      setWindows((w) => ({ ...w, projects: { ...w.projects, minimized: true } }))
+                    }
+                    onClose={() =>
+                      setWindows((w) => ({ ...w, projects: { ...w.projects, open: false } }))
+                    }
+                  >
+                    <ProjectWindow />
+                  </DesktopWindow>
+                )}
+
+                {windows.archive.open && (
+                  <DesktopWindow
+                    key="archive"
+                    id="archive"
+                    title="04 · PUBLICATIONS & HONORS"
+                    accent="#FF593D"
+                    zIndex={windows.archive.zIndex}
+                    minimized={windows.archive.minimized}
+                    className="os-window--archive"
+                    onFocus={() => bringToFront('archive')}
+                    onMinimize={() =>
+                      setWindows((w) => ({ ...w, archive: { ...w.archive, minimized: true } }))
+                    }
+                    onClose={() =>
+                      setWindows((w) => ({ ...w, archive: { ...w.archive, open: false } }))
+                    }
+                  >
+                    <ArchiveWindow />
+                  </DesktopWindow>
+                )}
+              </AnimatePresence>
+
+              {/* Scene 07 Final Transition Banner */}
+              {scene === 7 && (
+                <motion.div
+                  className="os-scene-7-banner"
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <span>THE IDEAS ARE JUST THE BEGINNING.</span>
+                </motion.div>
+              )}
+            </div>
           </div>
-          <span className="intro-scene-count">
-            {String(sceneIndex + 1).padStart(2, '0')} / 10
-          </span>
+
+          {/* Bottom Dock / Scene HUD */}
+          <footer className="os-dock">
+            <span className="os-dock-scene">{SCENE_LABELS[scene - 1]}</span>
+            <div className="os-dock-windows">
+              {(['profile', 'research', 'projects', 'archive'] as OsWindowId[]).map((id) => (
+                <button
+                  key={id}
+                  type="button"
+                  className={`os-dock-pill ${
+                    windows[id].open && !windows[id].minimized ? 'os-dock-pill--active' : ''
+                  }`}
+                  onClick={() => {
+                    setMode('explore');
+                    bringToFront(id);
+                  }}
+                >
+                  {id.toUpperCase()}
+                </button>
+              ))}
+            </div>
+            <span className="os-dock-count">0{scene} / 07</span>
+          </footer>
         </div>
-      </div>
+      )}
     </motion.div>
   );
 };
