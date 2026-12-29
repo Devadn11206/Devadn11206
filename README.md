@@ -321,6 +321,13 @@ I am an **Artificial Intelligence & Machine Learning** undergraduate (B.E. CSE A
 
 ---
 
+## ⚡ Recent Activity
+
+<!--START_SECTION:activity-->
+<!--END_SECTION:activity-->
+
+---
+
 <div align="center">
   <sub>Engineered with precision • Themed in <b>Sage</b>, <b>Off-White</b>, <b>Tomato Red</b>, <b>Electric Blue</b>, & <b>Acid Lime</b></sub>
 </div>
