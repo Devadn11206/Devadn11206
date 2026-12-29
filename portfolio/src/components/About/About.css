@@ -1,62 +1,251 @@
 .about-section {
   background-color: var(--bg-ivory);
+  position: relative;
+  overflow: hidden;
 }
 
+.about-container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Botanical Atmosphere */
+.about-botanicals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.about-flora {
+  position: absolute;
+}
+
+.about-flora--tr {
+  top: 2rem;
+  right: max(1rem, 3vw);
+  width: clamp(78px, 8vw, 112px);
+  opacity: 0.92;
+}
+
+.about-flora--bl {
+  bottom: 1.5rem;
+  left: max(0.75rem, 2.5vw);
+  width: clamp(68px, 7vw, 96px);
+  opacity: 0.88;
+}
+
+.about-flora--petal {
+  top: 46%;
+  left: 44%;
+  width: 26px;
+  opacity: 0.78;
+}
+
+/* Header & Experimental Split-Text Headline */
+.about-header-block {
+  margin-bottom: clamp(2.25rem, 4.5vw, 3.75rem);
+}
+
+.about-top-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.about-index-code {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--charcoal-muted);
+}
+
+.about-headline {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 6vw, 5.1rem);
+  font-weight: 800;
+  line-height: 0.93;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: clamp(0.65rem, 1.4vw, 1.25rem);
+  row-gap: 0.2rem;
+  max-width: 18ch;
+}
+
+.about-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.about-word {
+  display: inline-block;
+  transition: color 0.2s ease, transform 0.25s var(--ease-editorial);
+}
+
+.about-word:hover {
+  transform: translateY(-3px);
+}
+
+.about-word--cobalt {
+  color: var(--cobalt);
+}
+
+.about-word--yellow {
+  background-color: var(--sunshine);
+  padding-inline: 0.35rem;
+  border: 2px solid var(--charcoal);
+}
+
+.about-word--orange {
+  color: var(--tangerine);
+}
+
+/* Asymmetrical Two-Column Grid */
 .about-grid {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: 1.05fr 0.95fr;
   gap: clamp(2rem, 5vw, 4.5rem);
   align-items: start;
 }
 
+/* Left Column: Narrative */
+.about-narrative {
+  padding-top: 0.5rem;
+}
+
+.about-narrative-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.about-rule-line {
+  flex: 1;
+  height: 1.5px;
+  background-color: var(--charcoal);
+}
+
+.about-rule-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: var(--charcoal-muted);
+}
+
 .about-lead {
-  font-size: clamp(1.2rem, 1.9vw, 1.55rem);
+  font-size: clamp(1.22rem, 1.9vw, 1.55rem);
   line-height: 1.45;
   color: var(--charcoal);
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.4rem;
+}
+
+.about-mark-yellow {
+  background-color: var(--sunshine);
+  color: var(--charcoal);
+  padding: 0.05rem 0.35rem;
+  font-weight: 700;
+  border: 1.5px solid var(--charcoal);
+}
+
+.about-underline-cobalt {
+  border-bottom: 2.5px solid var(--cobalt);
+  font-weight: 600;
 }
 
 .about-body {
   font-size: 1.02rem;
   color: var(--charcoal-soft);
-  line-height: 1.7;
+  line-height: 1.72;
+  margin-bottom: 2rem;
 }
 
+.about-highlight-text {
+  color: var(--charcoal);
+  font-weight: 600;
+}
+
+.about-editorial-footnote {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.9rem;
+  border-top: 1.5px solid var(--charcoal);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--charcoal-muted);
+}
+
+/* Right Column: Interactive Mint-Green Panel */
 .about-interests {
-  padding: 2rem;
+  padding: clamp(1.5rem, 2.8vw, 2.15rem);
   background-color: var(--mint);
   border: 2px solid var(--charcoal);
   box-shadow: var(--shadow-brutal);
 }
 
+.about-interests-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1.5px solid var(--charcoal);
+}
+
 .about-interests-title {
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--charcoal);
-  margin-bottom: 1.25rem;
-  padding-bottom: 0.65rem;
-  border-bottom: 1.5px solid var(--charcoal);
+}
+
+.about-interests-hint {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  color: var(--charcoal-soft);
 }
 
 .about-interests-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
 }
 
 .interest-tag {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.4rem 0.8rem;
+  padding: 0.42rem 0.78rem;
   background-color: var(--bg-ivory);
   border: 1.5px solid var(--charcoal);
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   color: var(--charcoal);
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.interest-tag:hover {
+  box-shadow: 2px 2px 0 var(--charcoal);
+}
+
+.interest-tag--active {
+  background-color: var(--charcoal);
+  color: var(--bg-ivory);
+  box-shadow: 3px 3px 0 var(--cobalt);
 }
 
 .interest-dot {
@@ -65,8 +254,59 @@
   flex-shrink: 0;
 }
 
+/* Scientific Inspector Drawer */
+.about-interest-inspector {
+  background-color: var(--bg-ivory);
+  border: 1.5px solid var(--charcoal);
+  padding: 1rem 1.15rem;
+}
+
+.inspector-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+}
+
+.inspector-code {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  color: var(--cobalt);
+  font-weight: 600;
+}
+
+.inspector-name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.inspector-summary {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--charcoal-soft);
+  margin-bottom: 0.85rem;
+}
+
+.inspector-visual-box {
+  border-top: 1px dashed var(--border-subtle);
+  padding-top: 0.65rem;
+}
+
+.interest-svg {
+  width: 100%;
+  height: 68px;
+  display: block;
+}
+
 @media (max-width: 860px) {
   .about-grid {
     grid-template-columns: 1fr;
+  }
+  .about-flora--petal {
+    display: none;
   }
 }
