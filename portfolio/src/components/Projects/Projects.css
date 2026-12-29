@@ -162,9 +162,10 @@
   letter-spacing: 0.12em;
 }
 
-.sciagent-bar-btns {
+.sciagent-bar-btns,
+.sciagent-presets {
   display: flex;
-  gap: 0.4rem;
+  gap: 0.35rem;
 }
 
 .sciagent-ctrl {

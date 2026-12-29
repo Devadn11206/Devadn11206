@@ -18,66 +18,104 @@ const AGENT_STAGES: AgentStage[] = [
     step: '01',
     name: 'PLANNER',
     tool: 'SymPy Symbolic',
-    status: 'Parses PDE operator & boundary conditions',
+    status: 'Parsing PDE operator & boundary constraints',
     color: '#E8F044',
     cx: 82,
-    cy: 92,
+    cy: 76,
   },
   {
     id: 'solver',
     step: '02',
     name: 'PINN SOLVER',
     tool: 'PyTorch + DeepXDE',
-    status: 'Trains neural surrogate & numerical reference',
+    status: 'Optimizing neural surrogate & residual loss',
     color: '#244BFF',
     cx: 220,
-    cy: 92,
+    cy: 76,
   },
   {
     id: 'critic',
     step: '03',
     name: 'CRITIC',
     tool: 'LangGraph Loop',
-    status: 'Checks residual error & refines collocation',
+    status: 'Verifying residual & resampling collocation points',
     color: '#FF593D',
     cx: 358,
-    cy: 92,
+    cy: 76,
   },
 ];
+
+const PDE_PRESETS = [
+  { id: 'nlse', label: 'NLSE', eq: 'i ψ_z + ½ ψ_tt + |ψ|²ψ = 0' },
+  { id: 'burgers', label: 'BURGERS', eq: 'u_t + u u_x − ν u_xx = 0' },
+  { id: 'heat', label: 'HEAT', eq: 'u_t − α u_xx = 0' },
+] as const;
 
 export const SciAgentInteractiveVisual: React.FC<{ mouse: { x: number; y: number } }> = ({
   mouse,
 }) => {
   const [activeIdx, setActiveIdx] = useState<number>(0);
+  const [iteration, setIteration] = useState<number>(1);
   const [autoPlay, setAutoPlay] = useState<boolean>(true);
+  const [presetIdx, setPresetIdx] = useState<number>(0);
   const reduced = useReducedMotion();
 
   useEffect(() => {
     if (!autoPlay || reduced) return;
     const timer = window.setInterval(() => {
-      setActiveIdx((prev) => (prev + 1) % AGENT_STAGES.length);
-    }, 1900);
+      setActiveIdx((prev) => {
+        const next = (prev + 1) % AGENT_STAGES.length;
+        if (next === 0) setIteration((it) => (it >= 9 ? 1 : it + 1));
+        return next;
+      });
+    }, 1500);
     return () => window.clearInterval(timer);
   }, [autoPlay, reduced]);
 
   const active = AGENT_STAGES[activeIdx];
+  const preset = PDE_PRESETS[presetIdx];
   const px = reduced ? 0 : mouse.x * 5;
   const py = reduced ? 0 : mouse.y * 4;
 
+  // Dynamic pulse position along the LangGraph loop
+  const pulseTarget =
+    activeIdx === 0
+      ? { cx: 150, cy: 76 }
+      : activeIdx === 1
+        ? { cx: 290, cy: 76 }
+        : { cx: 220, cy: 146 };
+
   return (
-    <div
-      className="sciagent-interactive"
-      onClick={(e) => e.stopPropagation()}
-    >
+    <div className="sciagent-interactive" onClick={(e) => e.stopPropagation()}>
       <div className="sciagent-bar">
-        <span className="sciagent-bar-label">LANGGRAPH AGENTIC LOOP</span>
+        <div className="sciagent-presets">
+          {PDE_PRESETS.map((p, i) => (
+            <button
+              key={p.id}
+              type="button"
+              className={`sciagent-ctrl ${presetIdx === i ? 'sciagent-ctrl--active' : ''}`}
+              onClick={() => {
+                setPresetIdx(i);
+                setActiveIdx(0);
+                setIteration(1);
+              }}
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
+
         <div className="sciagent-bar-btns">
           <button
             type="button"
             className="sciagent-ctrl"
             onClick={() => {
               setAutoPlay(false);
-              setActiveIdx((prev) => (prev + 1) % AGENT_STAGES.length);
+              setActiveIdx((prev) => {
+                const next = (prev + 1) % AGENT_STAGES.length;
+                if (next === 0) setIteration((it) => (it >= 9 ? 1 : it + 1));
+                return next;
+              });
             }}
           >
             STEP →
@@ -87,27 +125,59 @@ export const SciAgentInteractiveVisual: React.FC<{ mouse: { x: number; y: number
             className={`sciagent-ctrl ${autoPlay ? 'sciagent-ctrl--active' : ''}`}
             onClick={() => setAutoPlay((a) => !a)}
           >
-            {autoPlay ? 'AUTO ●' : 'PAUSED'}
+            {autoPlay ? 'LIVE ●' : 'PAUSED'}
           </button>
         </div>
       </div>
 
-      <svg viewBox="0 0 440 205" fill="none" className="proj-svg" aria-label="SciAgent LangGraph Agentic Workflow">
+      <svg
+        viewBox="0 0 440 205"
+        fill="none"
+        className="proj-svg"
+        aria-label="SciAgent Live LangGraph Agentic Workflow"
+      >
         <rect width="440" height="205" fill="#F4F0E6" />
 
+        {/* Live Equation Header */}
+        <text x="18" y="24" fontFamily="JetBrains Mono, monospace" fontSize="9.5" fill="#244BFF" fontWeight="700">
+          {preset.eq}
+        </text>
+        <text x="342" y="24" fontFamily="JetBrains Mono, monospace" fontSize="9" fill="#292929">
+          EPOCH 0{iteration}
+        </text>
+
         {/* Directed edges + Feedback loop */}
-        <line x1="122" y1="92" x2="178" y2="92" stroke="#292929" strokeWidth="2" />
-        <line x1="262" y1="92" x2="318" y2="92" stroke="#292929" strokeWidth="2" />
+        <line x1="122" y1="76" x2="178" y2="76" stroke="#292929" strokeWidth="2" />
+        <line x1="262" y1="76" x2="318" y2="76" stroke="#292929" strokeWidth="2" />
         <path
-          d="M 358 122 L 358 164 L 82 164 L 82 122"
+          d="M 358 106 L 358 146 L 82 146 L 82 106"
           stroke="#244BFF"
           strokeWidth="1.8"
           strokeDasharray="5 4"
           fill="none"
         />
-        <text x="166" y="180" fontFamily="JetBrains Mono, monospace" fontSize="9" fill="#244BFF">
-          ADAPTIVE FEEDBACK LOOP
-        </text>
+
+        {/* Animated Data Packet Pulse */}
+        {!reduced && (
+          <motion.circle
+            r="5.5"
+            fill="#FF593D"
+            stroke="#292929"
+            strokeWidth="1.5"
+            animate={pulseTarget}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          />
+        )}
+
+        {/* Live Wave / Surrogate Output Preview */}
+        <motion.path
+          d={`M 24 182 Q 120 ${160 - iteration * 2}, 220 182 T 416 182`}
+          stroke="#244BFF"
+          strokeWidth="2.2"
+          fill="none"
+          animate={reduced ? undefined : { opacity: [0.55, 1, 0.55] }}
+          transition={{ duration: 1.5, repeat: Infinity }}
+        />
 
         <motion.g style={{ x: px, y: py }}>
           {AGENT_STAGES.map((stage, idx) => {
@@ -167,7 +237,7 @@ export const SciAgentInteractiveVisual: React.FC<{ mouse: { x: number; y: number
       </svg>
 
       <div className="sciagent-telemetry">
-        <span className="sciagent-tel-tag">ACTIVE: {active.name}</span>
+        <span className="sciagent-tel-tag">[{active.name}]</span>
         <span className="sciagent-tel-desc">{active.status}</span>
       </div>
     </div>
