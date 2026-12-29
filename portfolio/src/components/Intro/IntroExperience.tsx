@@ -56,7 +56,7 @@ export const IntroExperience: React.FC<IntroExperienceProps> = ({ onComplete }) 
   const [scene, setScene] = useState<number>(1);
   const [mode, setMode] = useState<'auto' | 'explore'>('auto');
   const [soundOn, setSoundOn] = useState<boolean>(false);
-  const [topZ, setTopZ] = useState<number>(10);
+  const [, setTopZ] = useState<number>(10);
   const [windows, setWindows] = useState<Record<OsWindowId, WindowState>>({
     profile: { open: false, minimized: false, zIndex: 4 },
     research: { open: false, minimized: false, zIndex: 3 },
