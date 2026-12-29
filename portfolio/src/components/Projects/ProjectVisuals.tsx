@@ -13,8 +13,6 @@ interface ProjectVisualProps {
 
 export const ProjectVisual: React.FC<ProjectVisualProps> = ({ id, mouse }) => {
   const reduced = useReducedMotion();
-  const px = reduced ? 0 : mouse.x * 8;
-  const py = reduced ? 0 : mouse.y * 6;
 
   switch (id) {
     case 'sciagent':
