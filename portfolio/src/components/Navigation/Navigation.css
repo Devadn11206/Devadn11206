@@ -78,6 +78,26 @@
   transform-origin: left;
 }
 
+.nav-replay-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--charcoal-soft);
+  padding: 0.32rem 0.68rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.nav-replay-btn:hover {
+  color: var(--charcoal);
+  border-color: var(--charcoal);
+  background-color: var(--surface-elevated);
+}
+
 @media (max-width: 600px) {
   .nav-links {
     gap: 1rem;

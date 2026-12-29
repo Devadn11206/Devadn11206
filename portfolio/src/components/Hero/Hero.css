@@ -42,12 +42,47 @@
 
 .hero-headline {
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 4.8vw, 4.25rem);
+  font-size: clamp(2.4rem, 4.6vw, 4.1rem);
   font-weight: 700;
   line-height: 1.06;
   letter-spacing: -0.03em;
   color: var(--charcoal);
   margin-bottom: 1.5rem;
+}
+
+.hero-headline-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  color: var(--cobalt);
+}
+
+.hero-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(320px, 44vw, 480px);
+}
+
+.hero-portrait-card {
+  position: relative;
+  z-index: 5;
+  width: clamp(210px, 24vw, 290px);
+  height: clamp(260px, 30vw, 360px);
+  border-radius: 180px 180px 24px 24px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background-color: #FFFFFF;
+  box-shadow: 0 24px 60px rgba(32, 32, 32, 0.08);
+}
+
+.hero-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
 }
 
 .hero-subheadline {

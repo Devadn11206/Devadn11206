@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { RotateCcw } from 'lucide-react';
 import { PERSONAL_INFO } from '../../data/portfolioData';
 import './Navigation.css';
 
@@ -10,7 +11,11 @@ const NAV_ITEMS = [
   { label: 'CONTACT', href: '#contact' },
 ];
 
-export const Navigation: React.FC = () => {
+interface NavigationProps {
+  onReplayIntro: () => void;
+}
+
+export const Navigation: React.FC<NavigationProps> = ({ onReplayIntro }) => {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -27,10 +32,10 @@ export const Navigation: React.FC = () => {
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
     >
       <div className="container nav-inner">
-        <a href="#hero" className="nav-wordmark" aria-label="Home">
+        <motion.a href="#hero" className="nav-wordmark" aria-label="Home" layoutId="hero-wordmark">
           <span className="nav-wordmark-dot" />
           <span>{PERSONAL_INFO.wordmark}</span>
-        </a>
+        </motion.a>
 
         <nav className="nav-links" aria-label="Primary Navigation">
           {NAV_ITEMS.map((item) => (
@@ -39,6 +44,16 @@ export const Navigation: React.FC = () => {
               <span className="nav-link-line" />
             </a>
           ))}
+
+          <button
+            type="button"
+            className="nav-replay-btn"
+            onClick={onReplayIntro}
+            title="Replay cinematic introduction"
+          >
+            <RotateCcw size={13} />
+            <span>INTRO</span>
+          </button>
         </nav>
       </div>
     </motion.header>

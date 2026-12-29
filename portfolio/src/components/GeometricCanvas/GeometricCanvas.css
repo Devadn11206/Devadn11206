@@ -1,10 +1,12 @@
 .geo-canvas {
-  position: relative;
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: clamp(340px, 48vw, 540px);
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
+  pointer-events: none;
 }
 
 .geo-ring {

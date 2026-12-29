@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowDownRight } from 'lucide-react';
 import { PERSONAL_INFO } from '../../data/portfolioData';
+import portraitImg from '../../assets/portrait.jpg';
 import { GeometricCanvas } from '../GeometricCanvas/GeometricCanvas';
 import './Hero.css';
 
@@ -11,7 +12,7 @@ export const Hero: React.FC = () => {
       <div className="container hero-grid">
         <motion.div
           className="hero-content"
-          initial={{ opacity: 0, y: 28 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
         >
@@ -20,7 +21,10 @@ export const Hero: React.FC = () => {
             <span className="hero-eyebrow-text">{PERSONAL_INFO.name}</span>
           </div>
 
-          <h1 className="hero-headline">{PERSONAL_INFO.headline}</h1>
+          <h1 className="hero-headline">
+            <span className="hero-headline-serif">Exploring</span> the intersection of intelligence,
+            mathematics and computation.
+          </h1>
 
           <p className="hero-subheadline">{PERSONAL_INFO.subheadline}</p>
 
@@ -35,14 +39,20 @@ export const Hero: React.FC = () => {
           </div>
         </motion.div>
 
-        <motion.div
-          className="hero-visual"
-          initial={{ opacity: 0, scale: 0.94 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-        >
+        <div className="hero-visual">
           <GeometricCanvas />
-        </motion.div>
+          <motion.div
+            className="hero-portrait-card"
+            layoutId="hero-portrait"
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <img
+              src={portraitImg}
+              alt="D. Devanandu"
+              className="hero-portrait-img"
+            />
+          </motion.div>
+        </div>
       </div>
 
       <motion.a

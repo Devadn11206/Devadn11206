@@ -1,4 +1,6 @@
-import { MotionConfig } from 'framer-motion';
+import { useState, useCallback } from 'react';
+import { AnimatePresence, LayoutGroup, MotionConfig, useReducedMotion } from 'framer-motion';
+import { IntroExperience } from './components/Intro/IntroExperience';
 import { Navigation } from './components/Navigation/Navigation';
 import { Hero } from './components/Hero/Hero';
 import { About } from './components/About/About';
@@ -11,22 +13,58 @@ import { Achievements } from './components/Achievements/Achievements';
 import { Contact } from './components/Contact/Contact';
 import { Footer } from './components/Footer/Footer';
 
+const INTRO_SEEN_KEY = 'dev_intro_seen_2026';
+
 export function App() {
+  const prefersReducedMotion = useReducedMotion();
+  const [showIntro, setShowIntro] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    return window.sessionStorage.getItem(INTRO_SEEN_KEY) !== '1';
+  });
+
+  const handleIntroComplete = useCallback(() => {
+    if (typeof window !== 'undefined') {
+      window.sessionStorage.setItem(INTRO_SEEN_KEY, '1');
+    }
+    setShowIntro(false);
+  }, []);
+
+  const handleReplayIntro = useCallback(() => {
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    }
+    setShowIntro(true);
+  }, []);
+
+  const isIntroActive = showIntro && !prefersReducedMotion;
+
   return (
     <MotionConfig reducedMotion="user">
-      <Navigation />
-      <main>
-        <Hero />
-        <About />
-        <Research />
-        <Publications />
-        <Projects />
-        <Experience />
-        <Skills />
-        <Achievements />
-        <Contact />
-      </main>
-      <Footer />
+      <LayoutGroup>
+        <AnimatePresence mode="wait">
+          {isIntroActive && (
+            <IntroExperience key="intro" onComplete={handleIntroComplete} />
+          )}
+        </AnimatePresence>
+
+        {!isIntroActive && (
+          <>
+            <Navigation onReplayIntro={handleReplayIntro} />
+            <main>
+              <Hero />
+              <About />
+              <Research />
+              <Publications />
+              <Projects />
+              <Experience />
+              <Skills />
+              <Achievements />
+              <Contact />
+            </main>
+            <Footer />
+          </>
+        )}
+      </LayoutGroup>
     </MotionConfig>
   );
 }
