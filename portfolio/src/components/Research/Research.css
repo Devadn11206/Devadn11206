@@ -1,7 +1,5 @@
 .research-section {
   background-color: var(--bg-lavender);
-  border-top: 1px solid var(--border-subtle);
-  border-bottom: 1px solid var(--border-subtle);
 }
 
 .research-header {
@@ -10,14 +8,15 @@
   justify-content: space-between;
   align-items: flex-end;
   gap: 2rem;
-  margin-bottom: 3rem;
+  margin-bottom: 2rem;
 }
 
 .research-equation-box {
-  padding: 1.1rem 1.5rem;
-  background-color: var(--bg-ivory);
-  border: 1px solid var(--border-strong);
-  border-radius: 14px;
+  padding: 1rem 1.4rem;
+  background-color: var(--cobalt);
+  color: #FFFFFF;
+  border: 2px solid var(--charcoal);
+  box-shadow: var(--shadow-brutal-sm);
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
@@ -27,14 +26,18 @@
   font-family: var(--font-mono);
   font-size: 0.65rem;
   letter-spacing: 0.14em;
-  color: var(--charcoal-muted);
+  opacity: 0.85;
 }
 
 .eq-formula {
   font-family: var(--font-mono);
-  font-size: clamp(0.9rem, 1.4vw, 1.1rem);
-  color: var(--cobalt);
+  font-size: clamp(0.92rem, 1.4vw, 1.12rem);
   font-weight: 500;
+}
+
+.research-wave-banner {
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-brutal);
 }
 
 .research-grid {
@@ -45,49 +48,52 @@
 
 .research-card {
   background-color: var(--bg-ivory);
-  border: 1px solid var(--border-subtle);
-  border-radius: 18px;
-  padding: 2rem;
-  transition: transform 0.3s var(--ease-editorial), border-color 0.3s ease;
+  border: 2px solid var(--charcoal);
+  box-shadow: var(--shadow-brutal-sm);
+  padding: 1.85rem;
+  transition: transform 0.25s var(--ease-editorial), box-shadow 0.25s ease;
 }
 
 .research-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--border-strong);
+  transform: translate(-3px, -3px);
+  box-shadow: 6px 6px 0 var(--charcoal);
 }
 
 .research-card-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1.5px solid var(--charcoal);
 }
 
 .research-code {
   font-family: var(--font-mono);
   font-size: 0.74rem;
+  font-weight: 500;
   letter-spacing: 0.12em;
-  color: var(--charcoal-muted);
 }
 
 .research-orb {
   width: 14px;
   height: 14px;
-  border-radius: 50%;
+  border: 1.5px solid var(--charcoal);
 }
 
 .research-card-title {
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: 1.65rem;
   font-weight: 700;
-  margin-bottom: 0.75rem;
-  line-height: 1.25;
+  text-transform: uppercase;
+  margin-bottom: 0.65rem;
+  line-height: 1.05;
 }
 
 .research-card-detail {
   color: var(--charcoal-soft);
   font-size: 0.96rem;
-  line-height: 1.65;
+  line-height: 1.6;
 }
 
 @media (max-width: 768px) {

@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { WaveVisualSvg } from '../Common/BrutalistMarks';
 import './Research.css';
 
 const RESEARCH_DOMAINS = [
@@ -15,14 +16,14 @@ const RESEARCH_DOMAINS = [
     title: 'Nonlinear Schrödinger Equations',
     detail:
       'Investigating soliton propagation, anticubic nonlinearity, and higher-order wave evolution in optical fiber systems.',
-    accent: 'var(--raspberry)',
+    accent: 'var(--tangerine)',
   },
   {
     code: 'SCIML · 03',
     title: 'Scientific Machine Learning',
     detail:
       'Quantitative analysis of activation functions, adaptive collocation, and hybrid numerical-neural solvers.',
-    accent: 'var(--tangerine)',
+    accent: 'var(--sunshine)',
   },
   {
     code: 'COMP · 04',
@@ -46,26 +47,28 @@ export const Research: React.FC = () => {
         >
           <div>
             <span className="section-label">02 · Research Laboratory</span>
-            <h2 className="section-title">Scientific Machine Learning &amp; Nonlinear Dynamics</h2>
+            <h2 className="section-title">Scientific ML &amp; Nonlinear Dynamics</h2>
           </div>
 
           <div className="research-equation-box" aria-label="Nonlinear Schrödinger Equation">
-            <span className="eq-label">GOVERNING OPERATOR</span>
-            <code className="eq-formula">
-              i ∂ψ/∂z + ½ ∂²ψ/∂t² + γ|ψ|²ψ = 0
-            </code>
+            <span className="eq-label">GOVERNING OPERATOR · NLSE</span>
+            <code className="eq-formula">i ∂ψ/∂z + ½ ∂²ψ/∂t² + γ|ψ|²ψ = 0</code>
           </div>
         </motion.div>
+
+        <div className="research-wave-banner">
+          <WaveVisualSvg />
+        </div>
 
         <div className="research-grid">
           {RESEARCH_DOMAINS.map((domain, index) => (
             <motion.article
               key={domain.code}
               className="research-card"
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.65, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.6, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
             >
               <div className="research-card-top">
                 <span className="research-code">{domain.code}</span>

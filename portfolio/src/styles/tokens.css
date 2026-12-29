@@ -1,32 +1,36 @@
 :root {
-  /* Core Palette */
-  --bg-ivory: #F7F5F0;
-  --bg-lavender: #E8E5E8;
-  --cobalt: #3158D9;
-  --tangerine: #FF895A;
-  --mint: #83E6C1;
-  --sunshine: #F6C94B;
-  --raspberry: #B72A60;
-  --pastel-pink: #F3C6D3;
-  --charcoal: #202020;
+  /* Chromatic Brutalism 2.0 Palette */
+  --bg-ivory: #F4F0E6;
+  --bg-lavender: #EAE5DA;
+  --cobalt: #244BFF;
+  --tangerine: #FF593D;
+  --sunshine: #E8F044;
+  --mint: #A7E8CE;
+  --raspberry: #FF593D;
+  --pastel-pink: #F2B5C4;
+  --charcoal: #292929;
 
   /* Derived Neutrals */
-  --charcoal-soft: rgba(32, 32, 32, 0.72);
-  --charcoal-muted: rgba(32, 32, 32, 0.5);
-  --border-subtle: rgba(32, 32, 32, 0.12);
-  --border-strong: rgba(32, 32, 32, 0.24);
-  --surface-elevated: rgba(255, 255, 255, 0.65);
+  --charcoal-soft: rgba(41, 41, 41, 0.78);
+  --charcoal-muted: rgba(41, 41, 41, 0.56);
+  --border-subtle: rgba(41, 41, 41, 0.22);
+  --border-strong: #292929;
+  --surface-elevated: #F9F7F1;
 
   /* Typography */
+  --font-display: 'Barlow Condensed', sans-serif;
+  --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-serif: 'Cormorant Garamond', Georgia, serif;
-  --font-display: 'Syne', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
   /* Spacing & Layout */
-  --container-max: 1280px;
-  --section-pad-y: clamp(4.5rem, 8vw, 8.5rem);
+  --container-max: 1320px;
+  --section-pad-y: clamp(4.5rem, 7.5vw, 7.5rem);
   --gutter: clamp(1.25rem, 4vw, 3rem);
+
+  /* Brutalist Geometry */
+  --shadow-brutal: 5px 5px 0px #292929;
+  --shadow-brutal-sm: 3px 3px 0px #292929;
 
   /* Motion */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);

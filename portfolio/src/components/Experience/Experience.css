@@ -1,17 +1,15 @@
 .experience-section {
   background-color: var(--bg-lavender);
-  border-top: 1px solid var(--border-subtle);
-  border-bottom: 1px solid var(--border-subtle);
 }
 
 .timeline {
   position: relative;
   margin-top: 2.5rem;
-  padding-left: 2rem;
-  border-left: 1px solid var(--border-strong);
+  padding-left: 2.25rem;
+  border-left: 2px solid var(--charcoal);
   display: flex;
   flex-direction: column;
-  gap: 2.25rem;
+  gap: 2rem;
 }
 
 .timeline-item {
@@ -20,18 +18,17 @@
 
 .timeline-marker {
   position: absolute;
-  left: -2.42rem;
-  top: 0.35rem;
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  border: 2px solid var(--bg-lavender);
+  left: -2.75rem;
+  top: 0.45rem;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--charcoal);
 }
 
 .timeline-content {
   background-color: var(--bg-ivory);
-  border: 1px solid var(--border-subtle);
-  border-radius: 16px;
+  border: 2px solid var(--charcoal);
+  box-shadow: var(--shadow-brutal-sm);
   padding: 1.5rem 1.75rem;
 }
 
@@ -46,25 +43,31 @@
 
 .timeline-org {
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.55rem;
   font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.05;
 }
 
 .timeline-period {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--charcoal-muted);
+  font-size: 0.74rem;
+  font-weight: 500;
+  padding: 0.2rem 0.55rem;
+  background-color: var(--sunshine);
+  border: 1.5px solid var(--charcoal);
 }
 
 .timeline-role {
   font-family: var(--font-mono);
   font-size: 0.84rem;
+  font-weight: 500;
   color: var(--cobalt);
   margin-bottom: 0.65rem;
 }
 
 .timeline-focus {
   color: var(--charcoal-soft);
-  font-size: 0.95rem;
+  font-size: 0.96rem;
   line-height: 1.6;
 }
