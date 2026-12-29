@@ -86,25 +86,25 @@ export const PROJECTS_EXHIBITION: ProjectEntry[] = [
   {
     num: '03',
     id: 'awi',
-    category: 'MULTI-AGENT ROBOTICS',
+    category: 'MULTI-AMR ROBOTICS',
     name: 'AWI',
-    tagline: 'Adaptive Warehouse Intelligence & Robot Navigation',
+    tagline: 'Hybrid A* & Deep RL for Multi-AMR Navigation',
     summary:
-      'An intelligent warehouse navigation system combining A* planning, Double DQN, partial observability, and multi-robot coordination.',
+      'An LLM-free, deterministic Autonomous Mobile Robot (AMR) navigation and fleet coordination framework achieving sub-millisecond (< 0.7 ms/step) closed-loop control under partial observability and dynamic warehouse traffic.',
     problem:
-      'Autonomous warehouse fleets must navigate crowded aisles with dynamic obstacles and partial local observability without deadlocks or collisions.',
+      'Warehouse AMRs operating under 7×7 Fog-of-War perception, patrolling workers, and narrow aisles must avoid collisions and deadlocks without slow cloud/LLM latency.',
     approach:
-      'Pairs global A* pathfinding and space-time reservation planning with Double DQN local obstacle avoidance for coordinated multi-robot execution.',
+      'Combines global Space-Time 3D Reservation A* macro-planning for 4+ concurrent AMRs with a reactive Double DQN (LayerNorm, Potential-Based Reward Shaping) that overrides routing when dynamic hazards enter a 3-cell radius.',
     features: [
-      'Hybrid A* & Double DQN navigation',
-      'Multi-robot coordination under partial observability',
-      'Dynamic obstacle handling',
-      'Space-time reservation conflict resolution',
+      'Predictive Hybrid Arbitration (A* macro + Double DQN <0.7 ms/step)',
+      '7×7 Fog-of-War LiDAR, patrolling workers & 5% stochastic wheel slip',
+      'Space-Time 3D Reservation A* for 4+ concurrent AMRs',
+      'Evaluated across 2,000 seed-locked episodes (97%–100% success) with ΔQ diagnostics',
     ],
     architectureNote:
-      'Spatial grid cells reserve time-indexed trajectories while local RL policies react to unexpected dynamic obstacles.',
-    stack: ['Python', 'PyTorch', 'A*', 'Double DQN', 'Multi-Agent RL'],
-    statusNote: 'Simulation-based multi-agent navigation system.',
+      'Space-Time 3D Reservation A* synchronizes 4 AMRs across aisles while DDQN extrapolates worker trajectories within a 3-cell hazard radius.',
+    stack: ['Python', 'PyTorch', 'Gymnasium', 'A*', 'Double DQN', 'Pygame', 'Streamlit', 'pytest'],
+    statusNote: 'Benchmarked across 2,000 seed-locked episodes (97%–100% success).',
     repoUrl: 'https://github.com/Devadn11206',
     accent: '#E8F044',
     layoutVariant: 'spatial',
