@@ -5,6 +5,7 @@ import { SciAgentInteractiveVisual } from './SciAgentInteractiveVisual';
 import { FedMedInteractiveVisual } from './FedMedInteractiveVisual';
 import { AwiInteractiveVisual } from './AwiInteractiveVisual';
 import { RagxInteractiveVisual } from './RagxInteractiveVisual';
+import { RailPulseInteractiveVisual } from './RailPulseInteractiveVisual';
 
 interface ProjectVisualProps {
   id: ProjectId;
@@ -28,33 +29,7 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ id, mouse }) => {
       return <RagxInteractiveVisual mouse={mouse} />;
 
     case 'railpulse':
-      // Railway network map + delay propagation & uncertainty band
-      return (
-        <svg viewBox="0 0 440 250" fill="none" className="proj-svg" aria-hidden="true">
-          <rect width="440" height="250" fill="#292929" />
-          <path d="M 36 168 L 136 122 L 246 138 L 348 82 L 408 94" stroke="#A7E8CE" strokeWidth="3" />
-          <path d="M 136 122 L 210 64 L 348 82" stroke="#FF593D" strokeWidth="2.2" strokeDasharray="5 4" />
-          {/* Uncertainty band */}
-          <path d="M 246 120 Q 320 90 408 72 L 408 118 Q 320 128 246 154 Z" fill="rgba(36, 75, 255, 0.35)" />
-
-          {[
-            { x: 36, y: 168, c: '#E8F044', l: 'ST-01' },
-            { x: 136, y: 122, c: '#FF593D', l: 'HUB' },
-            { x: 246, y: 138, c: '#244BFF', l: 'ST-03' },
-            { x: 348, y: 82, c: '#A7E8CE', l: 'ST-04' },
-          ].map((s) => (
-            <g key={s.l}>
-              <circle cx={s.x} cy={s.y} r="9" fill={s.c} stroke="#F4F0E6" strokeWidth="2" />
-              <text x={s.x - 12} y={s.y + 22} fontFamily="JetBrains Mono, monospace" fontSize="9" fill="#F4F0E6">
-                {s.l}
-              </text>
-            </g>
-          ))}
-          <text x="28" y="32" fontFamily="JetBrains Mono, monospace" fontSize="10" fill="#E8F044">
-            RAILWAY DIGITAL TWIN · DELAY &amp; UNCERTAINTY
-          </text>
-        </svg>
-      );
+      return <RailPulseInteractiveVisual mouse={mouse} />;
 
     case 'traffic-rl':
     default:
