@@ -1,49 +1,423 @@
-.achievements-section {
+.rec-section {
   background-color: var(--bg-ivory);
 }
 
-.achievements-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
-  margin-top: 2rem;
+.rec-header {
+  margin-bottom: 2.5rem;
 }
 
-.achievement-card {
-  padding: 1.75rem;
+.rec-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+.rec-archival-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  padding: 0.25rem 0.65rem;
+  border: 1.5px solid var(--charcoal);
+  background-color: var(--bg-lavender);
+}
+
+.rec-supporting {
+  max-width: 62ch;
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: var(--charcoal-soft);
+}
+
+.rec-area {
+  margin-top: 3rem;
+}
+
+.rec-area-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 0.65rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid var(--charcoal);
+}
+
+.rec-area-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.rec-area-count {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--charcoal-muted);
+}
+
+/* Area A: Featured Research Publications */
+.rec-pub-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.rec-pub-artefact {
+  display: grid;
+  grid-template-columns: 165px 1fr;
   border: 2px solid var(--charcoal);
   background-color: var(--surface-elevated);
-  box-shadow: var(--shadow-brutal-sm);
-  position: relative;
+  box-shadow: var(--shadow-brutal);
   overflow: hidden;
 }
 
-.achievement-bar {
-  position: absolute;
-  top: 0;
-  left: 0;
+.rec-pub-cover-col {
+  background-color: var(--bg-lavender);
+  border-right: 2px solid var(--charcoal);
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rec-pub-artefact--mplb .rec-pub-cover-col {
+  background-color: #292929;
+}
+
+.rec-pub-cover-frame {
   width: 100%;
-  height: 6px;
+  border: 1.5px solid var(--charcoal);
+  box-shadow: 3px 3px 0 var(--charcoal);
+  background-color: #FFFFFF;
+}
+
+.rec-pub-cover-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.rec-pub-body {
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.rec-pub-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.85rem;
+}
+
+.rec-pub-num {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 0.9;
+}
+
+.rec-pub-badges {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.rec-status-pill,
+.rec-year-pill {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border: 1.5px solid var(--charcoal);
+}
+
+.rec-year-pill {
+  background-color: var(--bg-ivory);
+}
+
+.rec-pub-publisher-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.75rem;
+}
+
+.rec-pub-logo {
+  height: 20px;
+  width: auto;
+  object-fit: contain;
+}
+
+.rec-pub-journal-name {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.rec-pub-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 1.25rem;
+}
+
+.rec-pub-footer {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1.5px solid var(--charcoal);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.rec-pub-publisher-text {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--charcoal-muted);
+}
+
+.rec-doi-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.38rem 0.75rem;
+  background-color: var(--sunshine);
+  border: 1.5px solid var(--charcoal);
+}
+
+/* Area B: Asymmetrical Award Wall */
+.rec-award-wall {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.35rem;
+}
+
+.rec-award-tile {
+  border: 2px solid var(--charcoal);
+  border-top-width: 7px;
+  background-color: var(--surface-elevated);
+  box-shadow: var(--shadow-brutal-sm);
+  padding: 1.4rem 1.5rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rec-award-tile--wide {
+  grid-column: span 7;
+}
+
+.rec-award-tile--narrow {
+  grid-column: span 5;
+  background-color: var(--bg-lavender);
+}
+
+.rec-award-tile:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--charcoal);
+}
+
+.rec-award-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.9rem;
+}
+
+.rec-award-emblem {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.28rem 0.65rem;
+  border: 1.5px solid var(--charcoal);
+}
+
+.rec-award-year {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--charcoal-muted);
+}
+
+.rec-award-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.02;
+  margin-bottom: 0.35rem;
+}
+
+.rec-award-role {
+  font-size: 0.94rem;
+  color: var(--charcoal-soft);
+}
+
+.rec-award-org {
+  margin-top: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--cobalt);
+}
+
+/* Area C: Certified Knowledge */
+.rec-cert-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1.25rem;
+}
+
+.rec-cert-card {
+  text-align: left;
+  padding: 1.25rem;
+  border: 2px solid var(--charcoal);
+  background-color: var(--surface-elevated);
+  box-shadow: var(--shadow-brutal-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.rec-cert-card:hover {
+  background-color: var(--bg-lavender);
+  box-shadow: 5px 5px 0 var(--charcoal);
+}
+
+.rec-cert-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rec-cert-num {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--charcoal-muted);
+}
+
+.rec-cert-brand-box {
+  height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.rec-provider-logo {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+}
+
+.rec-provider-monogram {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.35rem 0.65rem;
+  border: 1.5px solid var(--charcoal);
+}
+
+.rec-cert-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.rec-cert-provider {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--cobalt);
+  margin-top: auto;
+}
+
+/* Credential Modal */
+.rec-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background-color: rgba(41, 41, 41, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.rec-modal-sheet {
+  width: 100%;
+  max-width: 560px;
+  background-color: var(--bg-ivory);
+  border: 2px solid var(--charcoal);
+  box-shadow: 10px 10px 0 var(--charcoal);
+  padding: 1.75rem;
+}
+
+.rec-modal-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.85rem;
+  margin-bottom: 1.25rem;
   border-bottom: 1.5px solid var(--charcoal);
 }
 
-.achievement-title {
+.rec-modal-ref {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--charcoal-muted);
+}
+
+.rec-modal-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.3rem 0.65rem;
+  border: 1.5px solid var(--charcoal);
+  background-color: var(--bg-lavender);
+}
+
+.rec-modal-cert-body {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.rec-modal-cert-title {
   font-family: var(--font-display);
-  font-size: 1.45rem;
-  font-weight: 700;
-  text-transform: uppercase;
+  font-size: 1.85rem;
+  font-weight: 800;
+  line-height: 1.05;
   margin-top: 0.35rem;
-  margin-bottom: 0.65rem;
 }
 
-.achievement-detail {
-  color: var(--charcoal-soft);
-  font-size: 0.94rem;
-  line-height: 1.6;
-}
-
-@media (max-width: 768px) {
-  .achievements-grid {
+@media (max-width: 960px) {
+  .rec-pub-gallery {
     grid-template-columns: 1fr;
+  }
+  .rec-award-tile--wide,
+  .rec-award-tile--narrow {
+    grid-column: span 12;
+  }
+}
+
+@media (max-width: 600px) {
+  .rec-pub-artefact {
+    grid-template-columns: 1fr;
+  }
+  .rec-pub-cover-col {
+    border-right: none;
+    border-bottom: 2px solid var(--charcoal);
+  }
+  .rec-pub-cover-frame {
+    max-width: 180px;
   }
 }
