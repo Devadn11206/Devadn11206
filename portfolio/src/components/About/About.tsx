@@ -48,14 +48,21 @@ export const About: React.FC = () => {
             <span className="about-index-code">§ 01.A — IDENTITY &amp; RESEARCH</span>
           </div>
 
-          <h2 className="about-headline" aria-label="Where mathematical rigor meets modern machine intelligence.">
+          <motion.h2
+            className="about-headline"
+            aria-label="Where mathematical rigor meets modern machine intelligence."
+            initial={reduced ? false : 'hidden'}
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.1 }}
+          >
             {HEADLINE_WORDS.map((word, idx) => (
               <span key={word.text} className="about-word-mask">
                 <motion.span
                   className={`about-word about-word--${word.accent}`}
-                  initial={reduced ? false : { y: '108%' }}
-                  whileInView={{ y: '0%' }}
-                  viewport={{ once: true, amount: 0.3 }}
+                  variants={{
+                    hidden: { y: '108%' },
+                    visible: { y: '0%' },
+                  }}
                   transition={{
                     duration: 0.72,
                     delay: idx * 0.055,
@@ -73,7 +80,7 @@ export const About: React.FC = () => {
                 </motion.span>
               </span>
             ))}
-          </h2>
+          </motion.h2>
         </div>
 
         {/* Asymmetrical Two-Column Composition */}
