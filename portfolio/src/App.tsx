@@ -1,5 +1,6 @@
 import { useState, useCallback } from 'react';
 import { AnimatePresence, LayoutGroup, MotionConfig } from 'framer-motion';
+import { BotanicalCursor } from './components/BotanicalCursor/BotanicalCursor';
 import { IntroExperience } from './components/Intro/IntroExperience';
 import { Navigation } from './components/Navigation/Navigation';
 import { Hero } from './components/Hero/Hero';
@@ -13,8 +14,14 @@ import { Achievements } from './components/Achievements/Achievements';
 import { Contact } from './components/Contact/Contact';
 import { Footer } from './components/Footer/Footer';
 
+const CURSOR_STORAGE_KEY = 'dev_botanical_cursor';
+
 export function App() {
   const [showIntro, setShowIntro] = useState<boolean>(true);
+  const [cursorEnabled, setCursorEnabled] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return true;
+    return window.localStorage.getItem(CURSOR_STORAGE_KEY) !== '0';
+  });
 
   const handleIntroComplete = useCallback(() => {
     setShowIntro(false);
@@ -27,8 +34,19 @@ export function App() {
     setShowIntro(true);
   }, []);
 
+  const handleToggleCursor = useCallback(() => {
+    setCursorEnabled((prev) => {
+      const next = !prev;
+      if (typeof window !== 'undefined') {
+        window.localStorage.setItem(CURSOR_STORAGE_KEY, next ? '1' : '0');
+      }
+      return next;
+    });
+  }, []);
+
   return (
     <MotionConfig reducedMotion="user">
+      <BotanicalCursor enabled={cursorEnabled} />
       <LayoutGroup>
         <AnimatePresence mode="wait">
           {showIntro && (
@@ -38,7 +56,11 @@ export function App() {
 
         {!showIntro && (
           <>
-            <Navigation onReplayIntro={handleReplayIntro} />
+            <Navigation
+              onReplayIntro={handleReplayIntro}
+              cursorEnabled={cursorEnabled}
+              onToggleCursor={handleToggleCursor}
+            />
             <main>
               <Hero />
               <About />

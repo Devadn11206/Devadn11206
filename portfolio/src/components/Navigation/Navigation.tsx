@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { RotateCcw } from 'lucide-react';
+import { RotateCcw, Sparkles } from 'lucide-react';
 import { PERSONAL_INFO } from '../../data/portfolioData';
 import './Navigation.css';
 
@@ -13,9 +13,15 @@ const NAV_ITEMS = [
 
 interface NavigationProps {
   onReplayIntro: () => void;
+  cursorEnabled: boolean;
+  onToggleCursor: () => void;
 }
 
-export const Navigation: React.FC<NavigationProps> = ({ onReplayIntro }) => {
+export const Navigation: React.FC<NavigationProps> = ({
+  onReplayIntro,
+  cursorEnabled,
+  onToggleCursor,
+}) => {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -44,6 +50,17 @@ export const Navigation: React.FC<NavigationProps> = ({ onReplayIntro }) => {
               <span className="nav-link-line" />
             </a>
           ))}
+
+          <button
+            type="button"
+            className="nav-replay-btn"
+            onClick={onToggleCursor}
+            title="Toggle botanical floral cursor"
+            aria-pressed={cursorEnabled}
+          >
+            <Sparkles size={13} />
+            <span>{cursorEnabled ? 'FLORA ON' : 'FLORA OFF'}</span>
+          </button>
 
           <button
             type="button"

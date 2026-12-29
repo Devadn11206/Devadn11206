@@ -1,0 +1,62 @@
+body.botanical-cursor-active,
+body.botanical-cursor-active a,
+body.botanical-cursor-active button {
+  cursor: none !important;
+}
+
+.botanical-trail-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+}
+
+.botanical-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  margin-left: -13px;
+  margin-top: -13px;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: opacity 0.25s ease;
+}
+
+.botanical-cursor-svg {
+  width: 26px;
+  height: 26px;
+  transition: width 0.25s var(--ease-editorial), height 0.25s var(--ease-editorial),
+    opacity 0.25s ease;
+}
+
+.botanical-cursor--nav .botanical-cursor-svg,
+.botanical-cursor--button .botanical-cursor-svg {
+  width: 34px;
+  height: 34px;
+}
+
+.botanical-cursor--portrait .botanical-cursor-svg {
+  width: 38px;
+  height: 38px;
+}
+
+.botanical-cursor--restrained .botanical-cursor-svg {
+  width: 20px;
+  height: 20px;
+  opacity: 0.72;
+}
+
+.botanical-cursor-label {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background-color: var(--charcoal);
+  color: var(--bg-ivory);
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(32, 32, 32, 0.14);
+}
