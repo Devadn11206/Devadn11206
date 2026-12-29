@@ -60,10 +60,49 @@
   --shadow-brutal-sm: 3px 3px 0px #000000;
 }
 
-/* Keep dark ink on bright yellow/mint badges in dark mode */
+/* Keep dark ink on bright yellow/mint surfaces in dark mode */
 [data-theme='dark'] .nav-replay-btn,
+[data-theme='dark'] .hero-tag-mint,
+[data-theme='dark'] .hero-btn-primary,
+[data-theme='dark'] .about-word--yellow,
+[data-theme='dark'] .about-mark-yellow,
+[data-theme='dark'] .about-interests,
+[data-theme='dark'] .about-interests .about-interests-title,
+[data-theme='dark'] .about-interests .about-interests-sub,
+[data-theme='dark'] .about-interests .interest-pill,
+[data-theme='dark'] .about-interests .interest-detail-box,
+[data-theme='dark'] .lab-nav-item--active,
+[data-theme='dark'] .lab-nav-item--active .lab-nav-num,
+[data-theme='dark'] .pub-explore-btn,
+[data-theme='dark'] .pub-modal-copy-btn,
+[data-theme='dark'] .proj-quick-pill:hover,
+[data-theme='dark'] .proj-exhibit-footer,
+[data-theme='dark'] .proj-detail-btn,
+[data-theme='dark'] .exp-period-badge,
+[data-theme='dark'] .exp-inspect-btn,
+[data-theme='dark'] .skills-status-badge,
+[data-theme='dark'] .skills-pill-badge,
+[data-theme='dark'] .atlas-brand-tile:hover,
+[data-theme='dark'] .ach-modal-btn,
+[data-theme='dark'] .contact-section,
+[data-theme='dark'] .contact-section .section-eyebrow,
+[data-theme='dark'] .contact-section .contact-headline,
+[data-theme='dark'] .contact-section .contact-sub,
+[data-theme='dark'] .contact-pill:hover,
 [data-theme='dark'] .footer-end-tag,
+[data-theme='dark'] .footer-top-btn:hover,
+[data-theme='dark'] .footer-cta-btn,
 [data-theme='dark'] .footer-bottom-strip,
 [data-theme='dark'] .footer-visitor-pill {
   color: #18191E;
+}
+
+/* Keep light text inside dark-surface pills on the yellow Contact section */
+[data-theme='dark'] .contact-pill {
+  color: #F4F0E6;
+}
+
+[data-theme='dark'] .about-interests .interest-pill--active {
+  color: #F4F0E6;
+  background-color: #18191E;
 }
