@@ -63,7 +63,7 @@
 /* Keep dark ink on bright yellow/mint surfaces in dark mode */
 [data-theme='dark'] .nav-replay-btn,
 [data-theme='dark'] .hero-tag-mint,
-[data-theme='dark'] .hero-btn-primary,
+[data-theme='dark'] .hero-cta,
 [data-theme='dark'] .about-word--yellow,
 [data-theme='dark'] .about-mark-yellow,
 [data-theme='dark'] .about-interests,
@@ -73,17 +73,18 @@
 [data-theme='dark'] .about-interests .interest-detail-box,
 [data-theme='dark'] .lab-nav-item--active,
 [data-theme='dark'] .lab-nav-item--active .lab-nav-num,
-[data-theme='dark'] .pub-explore-btn,
+[data-theme='dark'] .lab-ctrl-btn--active,
+[data-theme='dark'] .pub-explore-cta,
 [data-theme='dark'] .pub-modal-copy-btn,
 [data-theme='dark'] .proj-quick-pill:hover,
 [data-theme='dark'] .proj-exhibit-footer,
-[data-theme='dark'] .proj-detail-btn,
-[data-theme='dark'] .exp-period-badge,
+[data-theme='dark'] .proj-explore-btn,
+[data-theme='dark'] .proj-modal-repo-btn,
+[data-theme='dark'] .exp-date-badge,
 [data-theme='dark'] .exp-inspect-btn,
-[data-theme='dark'] .skills-status-badge,
-[data-theme='dark'] .skills-pill-badge,
+[data-theme='dark'] .atlas-centerpiece-badge,
 [data-theme='dark'] .atlas-brand-tile:hover,
-[data-theme='dark'] .ach-modal-btn,
+[data-theme='dark'] .rec-pub-footer,
 [data-theme='dark'] .contact-section,
 [data-theme='dark'] .contact-section .section-eyebrow,
 [data-theme='dark'] .contact-section .contact-headline,
@@ -95,6 +96,13 @@
 [data-theme='dark'] .footer-bottom-strip,
 [data-theme='dark'] .footer-visitor-pill {
   color: #18191E;
+}
+
+/* Keep botanical SVG strokes visible on dark backgrounds */
+[data-theme='dark'] .about-botanicals [stroke='#292929'],
+[data-theme='dark'] .footer-botanicals [stroke='#292929'],
+[data-theme='dark'] .garden-decor [stroke='#292929'] {
+  stroke: rgba(244, 240, 230, 0.58);
 }
 
 /* Keep light text inside dark-surface pills on the yellow Contact section */
