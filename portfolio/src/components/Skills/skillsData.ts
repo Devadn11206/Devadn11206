@@ -1,3 +1,7 @@
+import mlLogo from './assets/ml-logo.png';
+import dlLogo from './assets/dl-logo.png';
+import pinnLogo from './assets/pinn-logo.png';
+
 export type DomainId =
   | 'scientific'
   | 'aiml'
@@ -9,6 +13,7 @@ export interface TechItem {
   id: string;
   name: string;
   tier: 'featured' | 'secondary';
+  localSrc?: string;
   iconSlug?: string;
   iconColor?: string;
   conceptSymbol?: 'pde' | 'ml' | 'dl' | 'pinn' | 'deepxde' | 'llm' | 'rag' | 'agent' | 'rl' | 'fl' | 'api' | 'mlops' | 'cloud' | 'eval' | 'deploy';
@@ -91,14 +96,16 @@ export const TECH_DOMAINS: TechDomain[] = [
       {
         id: 'ml',
         name: 'Machine Learning',
-        tier: 'secondary',
+        tier: 'featured',
+        localSrc: mlLogo,
         conceptSymbol: 'ml',
         context: 'Supervised and statistical modeling pipelines applied to sustainability and scientific datasets.',
       },
       {
         id: 'dl',
         name: 'Deep Learning',
-        tier: 'secondary',
+        tier: 'featured',
+        localSrc: dlLogo,
         conceptSymbol: 'dl',
         context: 'Multi-layer neural networks, graph attention (GATv2), and sequence models (GRU).',
       },
@@ -113,7 +120,8 @@ export const TECH_DOMAINS: TechDomain[] = [
       {
         id: 'pinns',
         name: 'PINNs',
-        tier: 'secondary',
+        tier: 'featured',
+        localSrc: pinnLogo,
         conceptSymbol: 'pinn',
         context: 'Physics-Informed Neural Networks for nonlinear Schrödinger equations and traffic dynamics.',
       },

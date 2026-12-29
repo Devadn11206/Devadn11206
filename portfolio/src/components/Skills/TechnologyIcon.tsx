@@ -10,6 +10,18 @@ export const TechnologyIcon: React.FC<TechnologyIconProps> = ({ item, size }) =>
   const [imgError, setImgError] = useState(false);
   const px = size ?? (item.tier === 'featured' ? 58 : 38);
 
+  if (item.localSrc) {
+    return (
+      <img
+        src={item.localSrc}
+        alt={`${item.name} logo`}
+        className="tech-brand-icon tech-brand-icon--local"
+        style={{ height: px, width: 'auto', maxWidth: px * 2.2 }}
+        loading="lazy"
+      />
+    );
+  }
+
   if (item.iconSlug && !imgError) {
     return (
       <img
