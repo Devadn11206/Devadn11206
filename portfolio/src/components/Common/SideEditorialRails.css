@@ -2,10 +2,19 @@
   pointer-events: none;
 }
 
-/* Hidden below 1360px so side gutters never overlap the 1300px container */
+/* Hide decorative ruler/marginalia/stamp below 1360px, keep compact quick rail */
 @media (max-width: 1360px) {
-  .side-rails-layer {
+  .left-chapter-ruler,
+  .side-marginalia,
+  .right-editorial-stamp {
     display: none;
+  }
+
+  .right-quick-rail {
+    top: auto;
+    bottom: 1rem;
+    right: 0.75rem;
+    transform: none;
   }
 }
 
@@ -109,8 +118,8 @@
 }
 
 .side-marginalia--right {
-  right: 1rem;
-  top: 6.5rem;
+  right: 1.35rem;
+  top: 5.25rem;
 }
 
 /* 3. Right-Edge Quick Rail */

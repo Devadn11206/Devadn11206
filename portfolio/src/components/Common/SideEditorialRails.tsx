@@ -39,31 +39,25 @@ export const SideEditorialRails: React.FC<SideEditorialRailsProps> = ({
       if (!reduced) {
         setScrollDeg((y * 0.14) % 360);
       }
+
+      // Compute active chapter reliably even for lazy-loaded Suspense sections
+      const triggerY = window.innerHeight * 0.38;
+      let current = CHAPTERS[0].id;
+      for (const ch of CHAPTERS) {
+        const el = document.getElementById(ch.id);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= triggerY) {
+            current = ch.id;
+          }
+        }
+      }
+      setActiveId(current);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, [reduced]);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveId(entry.target.id);
-          }
-        }
-      },
-      { rootMargin: '-35% 0px -55% 0px' }
-    );
-
-    CHAPTERS.forEach((c) => {
-      const el = document.getElementById(c.id);
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
-  }, []);
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -105,7 +99,7 @@ export const SideEditorialRails: React.FC<SideEditorialRailsProps> = ({
         <span>iψₜ + ½ψₓₓ + |ψ|²ψ = 0</span>
       </div>
       <div className="side-marginalia side-marginalia--right" aria-hidden="true">
-        <span>CHENNAI 13.08°N → GERMANY 51.16°N</span>
+        <span>GERMANY · 51.16°N</span>
       </div>
 
       {/* 3. Right-Edge Quick Rail */}
@@ -146,7 +140,7 @@ export const SideEditorialRails: React.FC<SideEditorialRailsProps> = ({
         aria-hidden="true"
         style={{ transform: `rotate(${scrollDeg}deg)` }}
       >
-        <svg viewBox="0 0 110 110" width="84" height="84">
+        <svg viewBox="0 0 110 110" width="76" height="76">
           <defs>
             <path
               id="stampCirclePath"

@@ -88,9 +88,6 @@ export function App() {
               onReplayIntro={handleReplayIntro}
               cursorEnabled={cursorEnabled}
               onToggleCursor={handleToggleCursor}
-              theme={theme}
-              onToggleTheme={handleToggleTheme}
-              onOpenCV={() => setCvOpen(true)}
             />
             <SideEditorialRails
               theme={theme}
