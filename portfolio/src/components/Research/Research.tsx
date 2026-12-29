@@ -1,83 +1,48 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { WaveVisualSvg } from '../Common/BrutalistMarks';
+import React, { useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { RESEARCH_DIRECTIONS, ResearchTopicId } from './researchData';
+import { ResearchNavigator } from './ResearchNavigator';
+import { ScientificVisualisation } from './ScientificVisualisation';
 import './Research.css';
 
-const RESEARCH_DOMAINS = [
-  {
-    code: 'PDE · 01',
-    title: 'Physics-Informed Neural Networks',
-    detail:
-      'Embedding governing differential operators directly into neural loss landscapes for mesh-free scientific modeling.',
-    accent: 'var(--cobalt)',
-  },
-  {
-    code: 'NLSE · 02',
-    title: 'Nonlinear Schrödinger Equations',
-    detail:
-      'Investigating soliton propagation, anticubic nonlinearity, and higher-order wave evolution in optical fiber systems.',
-    accent: 'var(--tangerine)',
-  },
-  {
-    code: 'SCIML · 03',
-    title: 'Scientific Machine Learning',
-    detail:
-      'Quantitative analysis of activation functions, adaptive collocation, and hybrid numerical-neural solvers.',
-    accent: 'var(--sunshine)',
-  },
-  {
-    code: 'COMP · 04',
-    title: 'Numerical Methods & Computational Math',
-    detail:
-      'Bridging classical finite-difference/spectral reference solvers with differentiable computational graphs.',
-    accent: 'var(--mint)',
-  },
-];
-
 export const Research: React.FC = () => {
+  const [activeId, setActiveId] = useState<ResearchTopicId>('fluid');
+  const reduced = useReducedMotion();
+
+  const activeTopic =
+    RESEARCH_DIRECTIONS.find((d) => d.id === activeId) || RESEARCH_DIRECTIONS[0];
+
   return (
     <section id="research" className="section research-section">
       <div className="container">
         <motion.div
           className="research-header"
-          initial={{ opacity: 0, y: 24 }}
+          initial={reduced ? false : { opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
+          viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
           <div>
-            <span className="section-label">02 · Research Laboratory</span>
-            <h2 className="section-title">Scientific ML &amp; Nonlinear Dynamics</h2>
+            <span className="section-label">02 · The Living Research Laboratory</span>
+            <h2 className="section-title">
+              Scientific Machine Learning &amp; Physical Systems
+            </h2>
           </div>
 
-          <div className="research-equation-box" aria-label="Nonlinear Schrödinger Equation">
-            <span className="eq-label">GOVERNING OPERATOR · NLSE</span>
-            <code className="eq-formula">i ∂ψ/∂z + ½ ∂²ψ/∂t² + γ|ψ|²ψ = 0</code>
+          <div className="research-equation-box">
+            <span className="eq-label">ACTIVE DIRECTION · {activeTopic.num} / 09</span>
+            <code className="eq-formula">{activeTopic.operator}</code>
           </div>
         </motion.div>
 
-        <div className="research-wave-banner">
-          <WaveVisualSvg />
-        </div>
+        <div className="lab-exhibition-grid">
+          <ResearchNavigator
+            directions={RESEARCH_DIRECTIONS}
+            activeId={activeId}
+            onSelect={setActiveId}
+          />
 
-        <div className="research-grid">
-          {RESEARCH_DOMAINS.map((domain, index) => (
-            <motion.article
-              key={domain.code}
-              className="research-card"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.6, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <div className="research-card-top">
-                <span className="research-code">{domain.code}</span>
-                <span className="research-orb" style={{ backgroundColor: domain.accent }} />
-              </div>
-              <h3 className="research-card-title">{domain.title}</h3>
-              <p className="research-card-detail">{domain.detail}</p>
-            </motion.article>
-          ))}
+          <ScientificVisualisation topic={activeTopic} />
         </div>
       </div>
     </section>
