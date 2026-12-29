@@ -1,0 +1,63 @@
+<svg width="1200" height="320" viewBox="0 0 1200 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1200" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B0F19" />
+      <stop offset="55%" stop-color="#111827" />
+      <stop offset="100%" stop-color="#0D1326" />
+    </linearGradient>
+    <linearGradient id="accentLine" x1="80" y1="0" x2="1120" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#244BFF" />
+      <stop offset="50%" stop-color="#A7E8CE" />
+      <stop offset="100%" stop-color="#E8F044" />
+    </linearGradient>
+    <radialGradient id="glowBlue" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(960 155) scale(230)">
+      <stop offset="0%" stop-color="#244BFF" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#244BFF" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFFFFF" stroke-opacity="0.04" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="320" rx="18" fill="url(#bgGrad)" />
+  <rect width="1200" height="320" rx="18" fill="url(#grid)" />
+  <rect x="1.5" y="1.5" width="1197" height="317" rx="16.5" stroke="#243047" stroke-width="1.5" />
+
+  <!-- Subtle Glow -->
+  <circle cx="960" cy="155" r="230" fill="url(#glowBlue)" />
+
+  <!-- Top Eyebrow -->
+  <rect x="72" y="54" width="290" height="28" rx="6" fill="#162036" stroke="#244BFF" stroke-width="1" />
+  <text x="88" y="73" fill="#A7E8CE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" letter-spacing="1.8">
+    AI/ML ENGINEER · RESEARCHER
+  </text>
+
+  <!-- Main Name -->
+  <text x="72" y="154" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="68" font-weight="800" letter-spacing="-1.5">
+    D. DEVANANDU
+  </text>
+
+  <!-- Subtitle -->
+  <text x="74" y="196" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="400">
+    Scientific Machine Learning · PINNs · Agentic AI · Computational Mathematics
+  </text>
+
+  <!-- Accent Gradient Rule -->
+  <rect x="72" y="232" width="540" height="3" rx="1.5" fill="url(#accentLine)" />
+
+  <!-- Equation Tag -->
+  <text x="72" y="268" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">
+    i ∂ψ/∂z + ½ ∂²ψ/∂t² + γ|ψ|²ψ = 0   //   CHENNAI INSTITUTE OF TECHNOLOGY
+  </text>
+
+  <!-- Right Orbital Geometric Art -->
+  <g transform="translate(965, 160)">
+    <circle cx="0" cy="0" r="105" stroke="#334155" stroke-width="1.2" stroke-dasharray="6 6" />
+    <circle cx="0" cy="0" r="72" stroke="#244BFF" stroke-width="1.8" stroke-opacity="0.7" />
+    <path d="M -85 0 Q -42 -48, 0 0 T 85 0" fill="none" stroke="#A7E8CE" stroke-width="2.5" />
+    <path d="M -85 0 Q -42 48, 0 0 T 85 0" fill="none" stroke="#E8F044" stroke-width="1.5" stroke-opacity="0.8" />
+    <circle cx="-42" cy="-24" r="6" fill="#E8F044" />
+    <circle cx="42" cy="24" r="6" fill="#FF593D" />
+    <circle cx="0" cy="0" r="9" fill="#244BFF" stroke="#F8FAFC" stroke-width="2" />
+  </g>
+</svg>
