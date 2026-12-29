@@ -3,6 +3,8 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import type { ArchivePublication } from './publicationData';
 import { PublicationArtwork } from './PublicationArtwork';
+import { PublisherIdentity } from './PublisherIdentity';
+import { JournalIdentity } from './JournalIdentity';
 
 interface PublicationCoverProps {
   pub: ArchivePublication;
@@ -18,6 +20,9 @@ export const PublicationCover: React.FC<PublicationCoverProps> = ({
   const [mouse, setMouse] = useState({ x: 0, y: 0 });
   const [hovered, setHovered] = useState(false);
   const reduced = useReducedMotion();
+
+  const statusBg = pub.status === 'PUBLISHED' ? '#244BFF' : '#FF593D';
+  const statusText = pub.status === 'PUBLISHED' ? '#FFFFFF' : '#292929';
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     if (reduced) return;
@@ -70,10 +75,7 @@ export const PublicationCover: React.FC<PublicationCoverProps> = ({
           <div className="pub-cover-badges">
             <span
               className="pub-status-badge"
-              style={{
-                backgroundColor: pub.accent,
-                color: pub.accent === '#244BFF' ? '#FFFFFF' : '#292929',
-              }}
+              style={{ backgroundColor: statusBg, color: statusText }}
             >
               {pub.status}
             </span>
@@ -81,14 +83,16 @@ export const PublicationCover: React.FC<PublicationCoverProps> = ({
           </div>
         </div>
 
+        <div className="pub-branding-bar">
+          <PublisherIdentity publisher={pub.publisher} />
+          <JournalIdentity journal={pub.journal} id={pub.id} />
+        </div>
+
         <span className="pub-cover-area">{pub.researchArea}</span>
         <h3 className="pub-cover-title">{pub.title}</h3>
 
         <div className="pub-cover-footer">
-          <div className="pub-publisher-meta">
-            <strong>{pub.journal}</strong>
-            <span>{pub.publisher}</span>
-          </div>
+          <span className="pub-doi-preview">{pub.doi.replace('https://', '')}</span>
 
           <span className="pub-explore-cta">
             <span>EXPLORE PAPER</span>

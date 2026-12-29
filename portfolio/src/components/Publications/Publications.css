@@ -94,6 +94,109 @@
   color: var(--charcoal-soft);
 }
 
+.pub-publishers-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.pub-publisher-sep {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--charcoal-muted);
+}
+
+/* Publisher & Journal Identity */
+.publisher-identity {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0.7rem;
+  border: 1.5px solid var(--charcoal);
+  background-color: #FFFFFF;
+}
+
+.publisher-identity--compact {
+  padding: 0.3rem 0.6rem;
+}
+
+.publisher-logo-img {
+  display: block;
+  object-fit: contain;
+}
+
+.publisher-logo--elsevier {
+  height: 22px;
+  width: auto;
+}
+
+.publisher-logo--ws {
+  height: 22px;
+  width: auto;
+}
+
+.publisher-name-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+}
+
+.pub-branding-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding-block: 0.75rem;
+  margin-bottom: 0.85rem;
+  border-top: 1.5px solid var(--charcoal);
+  border-bottom: 1.5px solid var(--charcoal);
+}
+
+.pub-branding-bar--modal {
+  margin-bottom: 1.25rem;
+}
+
+.journal-identity {
+  display: flex;
+  flex-direction: column;
+}
+
+.journal-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  color: var(--charcoal-muted);
+}
+
+.journal-masthead {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.15rem;
+  line-height: 1.15;
+  color: var(--charcoal);
+}
+
+.journal-identity--mplb-2026 .journal-masthead {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: 0.02em;
+}
+
+.pub-doi-preview {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--cobalt);
+}
+
 .pub-stats-bar {
   display: flex;
   flex-wrap: wrap;

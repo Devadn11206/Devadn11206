@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { PUBLICATION_STATS } from './publicationData';
+import { PublisherIdentity } from './PublisherIdentity';
 
 interface AnimatedCounterProps {
   target: number;
@@ -138,12 +139,24 @@ export const PublicationIntro: React.FC = () => {
         </p>
       </motion.div>
 
-      {/* Phase 4: Verified Publication Statistics */}
+      {/* Phase 4: Publisher Identities Emerge */}
+      <motion.div
+        className="pub-publishers-strip"
+        initial={reduced ? false : { opacity: 0, y: 12 }}
+        animate={entered ? { opacity: 1, y: 0 } : {}}
+        transition={{ duration: 0.6, delay: 1.65, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <PublisherIdentity publisher="Elsevier" compact />
+        <span className="pub-publisher-sep" aria-hidden="true">×</span>
+        <PublisherIdentity publisher="World Scientific" compact />
+      </motion.div>
+
+      {/* Phase 5: Verified Publication Statistics */}
       <motion.div
         className="pub-stats-bar"
         initial={reduced ? false : { opacity: 0, y: 14 }}
         animate={entered ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.65, delay: 1.85, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.65, delay: 1.9, ease: [0.22, 1, 0.36, 1] }}
       >
         <PublicationCounter
           target={PUBLICATION_STATS.published}
@@ -159,7 +172,7 @@ export const PublicationIntro: React.FC = () => {
         />
         <PublicationCounter
           target={PUBLICATION_STATS.total}
-          label="Research papers."
+          label="Total papers."
           delay={2.35}
           inView={entered}
         />

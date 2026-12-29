@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, Check, Copy, X } from 'lucide-react';
 import type { ArchivePublication } from './publicationData';
+import { PublisherIdentity } from './PublisherIdentity';
+import { JournalIdentity } from './JournalIdentity';
 
 interface PublicationDetailPanelProps {
   publication: ArchivePublication | null;
@@ -76,13 +78,19 @@ export const PublicationDetailPanel: React.FC<PublicationDetailPanelProps> = ({
               <span
                 className="pub-status-badge"
                 style={{
-                  backgroundColor: publication.accent,
-                  color: publication.accent === '#244BFF' ? '#FFFFFF' : '#292929',
+                  backgroundColor:
+                    publication.status === 'PUBLISHED' ? '#244BFF' : '#FF593D',
+                  color: publication.status === 'PUBLISHED' ? '#FFFFFF' : '#292929',
                 }}
               >
                 {publication.status}
               </span>
               <span className="pub-modal-area">{publication.researchArea}</span>
+            </div>
+
+            <div className="pub-branding-bar pub-branding-bar--modal">
+              <PublisherIdentity publisher={publication.publisher} />
+              <JournalIdentity journal={publication.journal} id={publication.id} />
             </div>
 
             <h3 id="pub-modal-title" className="pub-modal-title">
