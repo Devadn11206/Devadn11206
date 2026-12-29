@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { RotateCcw, Sparkles } from 'lucide-react';
+import { RotateCcw, Sparkles, FileText, Moon, Sun } from 'lucide-react';
 import { PERSONAL_INFO } from '../../data/portfolioData';
 import './Navigation.css';
 
@@ -15,12 +15,18 @@ interface NavigationProps {
   onReplayIntro: () => void;
   cursorEnabled: boolean;
   onToggleCursor: () => void;
+  theme: 'light' | 'dark';
+  onToggleTheme: () => void;
+  onOpenCV: () => void;
 }
 
 export const Navigation: React.FC<NavigationProps> = ({
   onReplayIntro,
   cursorEnabled,
   onToggleCursor,
+  theme,
+  onToggleTheme,
+  onOpenCV,
 }) => {
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState<string>('');
@@ -79,6 +85,27 @@ export const Navigation: React.FC<NavigationProps> = ({
               </a>
             );
           })}
+
+          <button
+            type="button"
+            className="nav-replay-btn"
+            onClick={onOpenCV}
+            title="View & print Academic CV"
+          >
+            <FileText size={13} />
+            <span>CV</span>
+          </button>
+
+          <button
+            type="button"
+            className="nav-replay-btn"
+            onClick={onToggleTheme}
+            title="Toggle Light / Dark reading mode"
+            aria-pressed={theme === 'dark'}
+          >
+            {theme === 'dark' ? <Sun size={13} /> : <Moon size={13} />}
+            <span>{theme === 'dark' ? 'LIGHT' : 'DARK'}</span>
+          </button>
 
           <button
             type="button"

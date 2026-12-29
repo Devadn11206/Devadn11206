@@ -36,3 +36,34 @@
   /* Motion */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* High-Contrast Dark Reading Mode — preserves all signature colors */
+[data-theme='dark'] {
+  --bg-ivory: #13151B;
+  --bg-cream: #1C1F27;
+  --bg-lavender: #252934;
+  --cobalt: #4D6FFF;
+  --tangerine: #FF6B52;
+  --sunshine: #E8F044;
+  --mint: #83E6C1;
+  --raspberry: #E04B85;
+  --pastel-pink: #F2B5C4;
+  --charcoal: #F4F0E6;
+
+  --charcoal-soft: rgba(244, 240, 230, 0.84);
+  --charcoal-muted: rgba(244, 240, 230, 0.62);
+  --border-subtle: rgba(244, 240, 230, 0.22);
+  --border-strong: #F4F0E6;
+  --surface-elevated: #1C1F27;
+
+  --shadow-brutal: 5px 5px 0px #000000;
+  --shadow-brutal-sm: 3px 3px 0px #000000;
+}
+
+/* Keep dark ink on bright yellow/mint badges in dark mode */
+[data-theme='dark'] .nav-replay-btn,
+[data-theme='dark'] .footer-end-tag,
+[data-theme='dark'] .footer-bottom-strip,
+[data-theme='dark'] .footer-visitor-pill {
+  color: #18191E;
+}

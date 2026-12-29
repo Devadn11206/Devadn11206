@@ -1,10 +1,11 @@
-import { lazy, Suspense, useState, useCallback } from 'react';
+import { lazy, Suspense, useState, useCallback, useEffect } from 'react';
 import { AnimatePresence, LayoutGroup, MotionConfig } from 'framer-motion';
 import { BotanicalCursor } from './components/BotanicalCursor/BotanicalCursor';
 import { IntroExperience } from './components/Intro/IntroExperience';
 import { Navigation } from './components/Navigation/Navigation';
 import { Hero } from './components/Hero/Hero';
 import { SectionDivider } from './components/Common/DigitalGardenDecor';
+import { CVModal } from './components/CV/CVModal';
 
 const About = lazy(() => import('./components/About/About').then((m) => ({ default: m.About })));
 const Research = lazy(() => import('./components/Research/Research').then((m) => ({ default: m.Research })));
@@ -23,13 +24,28 @@ const Contact = lazy(() => import('./components/Contact/Contact').then((m) => ({
 const Footer = lazy(() => import('./components/Footer/Footer').then((m) => ({ default: m.Footer })));
 
 const CURSOR_STORAGE_KEY = 'dev_botanical_cursor';
+const THEME_STORAGE_KEY = 'dev_portfolio_theme';
 
 export function App() {
   const [showIntro, setShowIntro] = useState<boolean>(true);
+  const [cvOpen, setCvOpen] = useState<boolean>(false);
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    if (typeof window === 'undefined') return 'light';
+    return window.localStorage.getItem(THEME_STORAGE_KEY) === 'dark' ? 'dark' : 'light';
+  });
   const [cursorEnabled, setCursorEnabled] = useState<boolean>(() => {
     if (typeof window === 'undefined') return true;
     return window.localStorage.getItem(CURSOR_STORAGE_KEY) !== '0';
   });
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+  }, [theme]);
+
+  const handleToggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+  }, []);
 
   const handleIntroComplete = useCallback(() => {
     setShowIntro(false);
@@ -68,7 +84,11 @@ export function App() {
               onReplayIntro={handleReplayIntro}
               cursorEnabled={cursorEnabled}
               onToggleCursor={handleToggleCursor}
+              theme={theme}
+              onToggleTheme={handleToggleTheme}
+              onOpenCV={() => setCvOpen(true)}
             />
+            <CVModal open={cvOpen} onClose={() => setCvOpen(false)} />
             <main>
               <Hero />
               <Suspense fallback={null}>
