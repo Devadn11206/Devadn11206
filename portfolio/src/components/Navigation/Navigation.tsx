@@ -5,10 +5,10 @@ import { PERSONAL_INFO } from '../../data/portfolioData';
 import './Navigation.css';
 
 const NAV_ITEMS = [
-  { label: 'WORK', href: '#projects' },
-  { label: 'RESEARCH', href: '#research' },
-  { label: 'ABOUT', href: '#about' },
-  { label: 'CONTACT', href: '#contact' },
+  { label: 'WORK', href: '#projects', id: 'projects' },
+  { label: 'RESEARCH', href: '#research', id: 'research' },
+  { label: 'ABOUT', href: '#about', id: 'about' },
+  { label: 'CONTACT', href: '#contact', id: 'contact' },
 ];
 
 interface NavigationProps {
@@ -23,11 +23,33 @@ export const Navigation: React.FC<NavigationProps> = ({
   onToggleCursor,
 }) => {
   const [scrolled, setScrolled] = useState(false);
+  const [activeId, setActiveId] = useState<string>('');
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    const ids = ['about', 'research', 'projects', 'contact'];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveId(entry.target.id);
+          }
+        }
+      },
+      { rootMargin: '-35% 0px -55% 0px' }
+    );
+
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -44,12 +66,19 @@ export const Navigation: React.FC<NavigationProps> = ({
         </motion.a>
 
         <nav className="nav-links" aria-label="Primary Navigation">
-          {NAV_ITEMS.map((item) => (
-            <a key={item.label} href={item.href} className="nav-link">
-              <span>{item.label}</span>
-              <span className="nav-link-line" />
-            </a>
-          ))}
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeId === item.id;
+            return (
+              <a
+                key={item.label}
+                href={item.href}
+                className={`nav-link ${isActive ? 'nav-link--active' : ''}`}
+              >
+                <span>{item.label}</span>
+                <span className="nav-link-line" />
+              </a>
+            );
+          })}
 
           <button
             type="button"

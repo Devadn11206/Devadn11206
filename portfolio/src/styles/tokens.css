@@ -1,21 +1,22 @@
 :root {
-  /* Chromatic Brutalism 2.0 Palette */
+  /* Playful Editorial × Digital Garden Palette */
   --bg-ivory: #F4F0E6;
+  --bg-cream: #FBF8F1;
   --bg-lavender: #EAE5DA;
   --cobalt: #244BFF;
   --tangerine: #FF593D;
   --sunshine: #E8F044;
   --mint: #A7E8CE;
-  --raspberry: #FF593D;
+  --raspberry: #B72A60;
   --pastel-pink: #F2B5C4;
   --charcoal: #292929;
 
   /* Derived Neutrals */
   --charcoal-soft: rgba(41, 41, 41, 0.78);
   --charcoal-muted: rgba(41, 41, 41, 0.56);
-  --border-subtle: rgba(41, 41, 41, 0.22);
+  --border-subtle: rgba(41, 41, 41, 0.2);
   --border-strong: #292929;
-  --surface-elevated: #F9F7F1;
+  --surface-elevated: #FBF8F1;
 
   /* Typography */
   --font-display: 'Barlow Condensed', sans-serif;
@@ -23,12 +24,12 @@
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  /* Spacing & Layout */
-  --container-max: 1320px;
-  --section-pad-y: clamp(4.5rem, 7.5vw, 7.5rem);
-  --gutter: clamp(1.25rem, 4vw, 3rem);
+  /* Spacing & Layout System */
+  --container-max: 1300px;
+  --section-pad-y: clamp(4.75rem, 7.5vw, 7.5rem);
+  --gutter: clamp(1.35rem, 4.5vw, 3.75rem);
 
-  /* Brutalist Geometry */
+  /* Neo-Brutalist Geometry */
   --shadow-brutal: 5px 5px 0px #292929;
   --shadow-brutal-sm: 3px 3px 0px #292929;
 

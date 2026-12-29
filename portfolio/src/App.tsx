@@ -13,6 +13,7 @@ import { Skills } from './components/Skills/Skills';
 import { Achievements } from './components/Achievements/Achievements';
 import { Contact } from './components/Contact/Contact';
 import { Footer } from './components/Footer/Footer';
+import { SectionDivider } from './components/Common/DigitalGardenDecor';
 
 const CURSOR_STORAGE_KEY = 'dev_botanical_cursor';
 
@@ -63,13 +64,21 @@ export function App() {
             />
             <main>
               <Hero />
+              <SectionDivider variant="bud" color="#F2B5C4" />
               <About />
+              <SectionDivider variant="star" color="#E8F044" />
               <Research />
+              <SectionDivider variant="bud" color="#A7E8CE" />
               <Publications />
+              <SectionDivider variant="star" color="#FF593D" />
               <Projects />
+              <SectionDivider variant="bud" color="#F2B5C4" />
               <Experience />
+              <SectionDivider variant="star" color="#244BFF" />
               <Skills />
+              <SectionDivider variant="bud" color="#E8F044" />
               <Achievements />
+              <SectionDivider variant="star" color="#A7E8CE" />
               <Contact />
             </main>
             <Footer />

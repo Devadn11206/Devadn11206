@@ -20,7 +20,7 @@ html {
 body {
   background-color: var(--bg-ivory);
   color: var(--charcoal);
-  line-height: 1.55;
+  line-height: 1.58;
   overflow-x: hidden;
 }
 
@@ -41,6 +41,11 @@ button {
   background: none;
 }
 
+:focus-visible {
+  outline: 2.5px solid var(--cobalt);
+  outline-offset: 3px;
+}
+
 .container {
   width: 100%;
   max-width: var(--container-max);
@@ -55,8 +60,8 @@ button {
 }
 
 .bg-halftone {
-  background-image: radial-gradient(rgba(41, 41, 41, 0.14) 1px, transparent 1px);
-  background-size: 16px 16px;
+  background-image: radial-gradient(rgba(41, 41, 41, 0.13) 1px, transparent 1px);
+  background-size: 18px 18px;
 }
 
 .section-header-row {
@@ -81,16 +86,17 @@ button {
 .section-label {
   font-family: var(--font-mono);
   font-size: 0.74rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--charcoal);
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  padding: 0.25rem 0.65rem;
+  padding: 0.28rem 0.7rem;
   border: 1.5px solid var(--charcoal);
   background-color: var(--sunshine);
+  box-shadow: 2px 2px 0 var(--charcoal);
   margin-bottom: 1rem;
 }
 
@@ -101,6 +107,37 @@ button {
   text-transform: uppercase;
   line-height: 0.94;
   letter-spacing: -0.015em;
+}
+
+/* Digital Garden Reusable Divider */
+.garden-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+  padding-inline: var(--gutter);
+  max-width: var(--container-max);
+  margin-inline: auto;
+  height: 0;
+  position: relative;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.garden-divider-badge {
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 0.55rem;
+  background-color: var(--bg-cream);
+  border: 1.5px solid var(--charcoal);
+}
+
+@media (max-width: 768px) {
+  .garden-hide-mobile {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
