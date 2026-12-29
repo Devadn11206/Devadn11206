@@ -34,7 +34,7 @@
 .ruler-track {
   position: relative;
   width: 2px;
-  height: 230px;
+  height: 255px;
   background-color: var(--border-subtle);
 }
 

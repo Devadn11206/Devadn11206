@@ -19,6 +19,7 @@ const CHAPTERS = [
   { num: '07', label: 'SKILLS', id: 'skills' },
   { num: '08', label: 'HONORS', id: 'achievements' },
   { num: '09', label: 'GERMANY', id: 'next-chapter' },
+  { num: '10', label: 'CONTACT', id: 'contact' },
 ];
 
 export const SideEditorialRails: React.FC<SideEditorialRailsProps> = ({
