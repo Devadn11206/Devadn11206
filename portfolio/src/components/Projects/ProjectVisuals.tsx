@@ -4,6 +4,7 @@ import type { ProjectId } from './projectsData';
 import { SciAgentInteractiveVisual } from './SciAgentInteractiveVisual';
 import { FedMedInteractiveVisual } from './FedMedInteractiveVisual';
 import { AwiInteractiveVisual } from './AwiInteractiveVisual';
+import { RagxInteractiveVisual } from './RagxInteractiveVisual';
 
 interface ProjectVisualProps {
   id: ProjectId;
@@ -26,41 +27,7 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ id, mouse }) => {
       return <AwiInteractiveVisual mouse={mouse} />;
 
     case 'ragx':
-      // Knowledge graph + hybrid retrieval pathways
-      return (
-        <svg viewBox="0 0 440 250" fill="none" className="proj-svg" aria-hidden="true">
-          <rect width="440" height="250" fill="#F4F0E6" />
-          <rect x="24" y="64" width="84" height="34" fill="#E8F044" stroke="#292929" strokeWidth="1.6" />
-          <rect x="24" y="112" width="84" height="34" fill="#A7E8CE" stroke="#292929" strokeWidth="1.6" />
-          <rect x="24" y="160" width="84" height="34" fill="#F2B5C4" stroke="#292929" strokeWidth="1.6" />
-          <text x="36" y="85" fontFamily="JetBrains Mono, monospace" fontSize="9" fill="#292929">VECTOR</text>
-          <text x="36" y="133" fontFamily="JetBrains Mono, monospace" fontSize="9" fill="#292929">LEXICAL</text>
-          <text x="36" y="181" fontFamily="JetBrains Mono, monospace" fontSize="9" fill="#292929">GRAPH</text>
-
-          <line x1="108" y1="81" x2="196" y2="128" stroke="#292929" strokeWidth="1.6" />
-          <line x1="108" y1="129" x2="196" y2="128" stroke="#292929" strokeWidth="1.6" />
-          <line x1="108" y1="177" x2="196" y2="128" stroke="#292929" strokeWidth="1.6" />
-
-          <rect x="196" y="106" width="86" height="44" fill="#FF593D" stroke="#292929" strokeWidth="1.8" />
-          <text x="214" y="132" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="700" fill="#FFFFFF">
-            RRF FUSION
-          </text>
-
-          <line x1="282" y1="128" x2="330" y2="128" stroke="#292929" strokeWidth="2" />
-          <motion.rect
-            x="330"
-            y="96"
-            width="86"
-            height="64"
-            fill="#244BFF"
-            stroke="#292929"
-            strokeWidth="1.8"
-            style={{ x: px * 0.5, y: py * 0.5 }}
-          />
-          <text x="342" y="126" fontFamily="JetBrains Mono, monospace" fontSize="9" fill="#FFFFFF">RERANK</text>
-          <text x="342" y="144" fontFamily="JetBrains Mono, monospace" fontSize="9" fill="#E8F044">TENANT-ISO</text>
-        </svg>
-      );
+      return <RagxInteractiveVisual mouse={mouse} />;
 
     case 'railpulse':
       // Railway network map + delay propagation & uncertainty band
