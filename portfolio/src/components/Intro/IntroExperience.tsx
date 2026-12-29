@@ -371,7 +371,6 @@ export const IntroExperience: React.FC<IntroExperienceProps> = ({ onComplete }) 
                 </motion.div>
               )}
             </div>
-            </div>
           </div>
 
           {/* Bottom Dock / Scene HUD */}
