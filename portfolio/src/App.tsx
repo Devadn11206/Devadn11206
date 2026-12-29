@@ -20,6 +20,9 @@ const Skills = lazy(() => import('./components/Skills/Skills').then((m) => ({ de
 const Achievements = lazy(() =>
   import('./components/Achievements/Achievements').then((m) => ({ default: m.Achievements }))
 );
+const NextChapter = lazy(() =>
+  import('./components/NextChapter/NextChapter').then((m) => ({ default: m.NextChapter }))
+);
 const Contact = lazy(() => import('./components/Contact/Contact').then((m) => ({ default: m.Contact })));
 const Footer = lazy(() => import('./components/Footer/Footer').then((m) => ({ default: m.Footer })));
 
@@ -106,7 +109,9 @@ export function App() {
                 <Skills />
                 <SectionDivider variant="bud" color="#E8F044" />
                 <Achievements />
-                <SectionDivider variant="star" color="#A7E8CE" />
+                <SectionDivider variant="star" color="#244BFF" />
+                <NextChapter />
+                <SectionDivider variant="bud" color="#A7E8CE" />
                 <Contact />
               </Suspense>
             </main>

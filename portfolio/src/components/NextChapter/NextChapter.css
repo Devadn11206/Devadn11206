@@ -1,0 +1,326 @@
+.next-chapter-section {
+  background-color: var(--bg-ivory);
+  position: relative;
+  overflow: hidden;
+}
+
+.next-chapter-container {
+  position: relative;
+}
+
+.nc-vertical-rail {
+  position: absolute;
+  top: 0.5rem;
+  right: var(--gutter);
+  writing-mode: vertical-rl;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  color: var(--charcoal-muted);
+  user-select: none;
+}
+
+/* 01. Editorial Hero */
+.nc-hero {
+  margin-bottom: clamp(3rem, 6vw, 4.75rem);
+}
+
+.nc-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.nc-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.75rem;
+  background-color: var(--sunshine);
+  color: #18191e;
+  border: 1.5px solid var(--border-strong);
+  box-shadow: 2px 2px 0 var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.nc-hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  align-items: end;
+}
+
+.nc-headline {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 10vw, 8.4rem);
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+  color: var(--charcoal);
+}
+
+.nc-headline-line {
+  display: block;
+}
+
+.nc-headline-line--accent {
+  color: var(--cobalt);
+  text-shadow: 4px 4px 0 var(--sunshine);
+}
+
+.nc-hero-aside {
+  padding-bottom: 0.4rem;
+  border-left: 3px solid var(--border-strong);
+  padding-left: 1.4rem;
+}
+
+.nc-subheadline {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+  font-weight: 600;
+  color: var(--charcoal);
+  margin-bottom: 0.75rem;
+}
+
+.nc-intro-copy {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--charcoal-soft);
+}
+
+/* 02. Destination — Still Undiscovered */
+.nc-discovery-band {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(1.5rem, 3.5vw, 2.75rem);
+  padding: clamp(1.5rem, 3vw, 2.4rem);
+  background-color: var(--bg-cream);
+  border: 2px solid var(--border-strong);
+  box-shadow: var(--shadow-brutal);
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+  align-items: center;
+}
+
+.nc-mini-label {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--cobalt);
+  margin-bottom: 0.55rem;
+}
+
+.nc-discovery-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 0.96;
+  color: var(--charcoal);
+  margin-bottom: 0.75rem;
+}
+
+.nc-discovery-desc {
+  font-size: 0.96rem;
+  color: var(--charcoal-soft);
+  line-height: 1.55;
+  margin-bottom: 1.25rem;
+}
+
+.nc-discovery-readout {
+  padding: 1rem 1.15rem;
+  background-color: var(--bg-ivory);
+  border: 1.5px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.nc-readout-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border: 1.5px solid var(--border-strong);
+}
+
+.nc-readout-badge--open {
+  background-color: var(--mint);
+  color: #18191e;
+}
+
+.nc-readout-title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--charcoal);
+}
+
+.nc-readout-note {
+  font-size: 0.86rem;
+  color: var(--charcoal-soft);
+  line-height: 1.45;
+}
+
+.nc-map-stage {
+  background-color: var(--bg-ivory);
+  border: 1.5px solid var(--border-strong);
+  padding: 0.75rem;
+  overflow: hidden;
+}
+
+.nc-world-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.2s ease-out;
+}
+
+.nc-grid-line {
+  stroke: var(--border-subtle);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.nc-continent {
+  fill: var(--bg-lavender);
+  stroke: var(--border-strong);
+  stroke-width: 1.25;
+}
+
+.nc-origin-label,
+.nc-node-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--charcoal);
+}
+
+.nc-map-node {
+  cursor: pointer;
+}
+
+/* 03. Academic Direction */
+.nc-direction-grid {
+  display: grid;
+  grid-template-columns: 0.75fr 1.25fr;
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.nc-direction-sticky {
+  position: sticky;
+  top: 6rem;
+}
+
+.nc-direction-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 3.8vw, 3.1rem);
+  font-weight: 800;
+  line-height: 0.94;
+  color: var(--charcoal);
+  margin-bottom: 1rem;
+}
+
+.nc-direction-tagline {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.25rem;
+  line-height: 1.45;
+  color: var(--charcoal-soft);
+}
+
+.nc-direction-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 2px solid var(--border-strong);
+}
+
+.nc-dir-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.15rem;
+  padding: 1.25rem 0.75rem;
+  text-align: left;
+  border-bottom: 1.5px solid var(--border-strong);
+  background: transparent;
+  transition: background-color 0.2s ease, padding-left 0.2s ease;
+}
+
+.nc-dir-row.is-open,
+.nc-dir-row:hover {
+  background-color: var(--bg-cream);
+  padding-left: 1.1rem;
+}
+
+.nc-dir-num {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1;
+  padding: 0.25rem 0.55rem;
+  border: 1.5px solid var(--border-strong);
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nc-dir-content {
+  flex: 1;
+}
+
+.nc-dir-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.nc-dir-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.05rem, 1.8vw, 1.28rem);
+  font-weight: 700;
+  color: var(--charcoal);
+}
+
+.nc-dir-arrow {
+  color: var(--charcoal-muted);
+  flex-shrink: 0;
+}
+
+.nc-dir-note {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--charcoal-soft);
+  line-height: 1.5;
+}
+
+/* Mobile & Tablet */
+@media (max-width: 920px) {
+  .nc-hero-grid,
+  .nc-discovery-band,
+  .nc-direction-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nc-vertical-rail {
+    display: none;
+  }
+
+  .nc-hero-aside {
+    border-left: none;
+    border-top: 2px solid var(--border-strong);
+    padding-left: 0;
+    padding-top: 1rem;
+  }
+
+  .nc-direction-sticky {
+    position: static;
+  }
+}
