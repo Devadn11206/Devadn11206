@@ -1,6 +1,7 @@
 import citLogo from './assets/cit-logo.png';
 import iiitsLogo from './assets/iiits-logo.png';
-import shellLogo from './assets/shell-logo.svg';
+import quaptLogo from './assets/quapt-logo.png';
+import edunetLogo from './assets/edunet-logo.png';
 
 export interface ExperienceEntry {
   num: string;
@@ -55,6 +56,7 @@ export const EXPERIENCE_ENTRIES: ExperienceEntry[] = [
       'Working on OCR-based document extraction, LLM-powered information extraction, and structured data validation.',
     topics: ['OCR', 'LLMs', 'Pydantic', 'Information Extraction'],
     accent: '#E8F044',
+    logoSrc: quaptLogo,
     monogram: 'QT',
     trackLabel: 'INDUSTRY INTERNSHIP',
   },
@@ -67,7 +69,7 @@ export const EXPERIENCE_ENTRIES: ExperienceEntry[] = [
     description: 'Applied machine learning and sustainability-focused AI modelling.',
     topics: ['Machine Learning', 'Applied AI', 'Sustainability'],
     accent: '#A7E8CE',
-    logoSrc: shellLogo,
+    logoSrc: edunetLogo,
     monogram: 'EF',
     trackLabel: 'APPLIED AI INTERNSHIP',
   },
