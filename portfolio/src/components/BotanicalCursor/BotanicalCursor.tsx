@@ -85,9 +85,9 @@ export const BotanicalCursor: React.FC<BotanicalCursorProps> = ({ enabled }) => 
     };
 
     const animateCursor = () => {
-      currentX += (targetX - currentX) * 0.22;
-      currentY += (targetY - currentY) * 0.22;
-      angle += 0.35;
+      currentX += (targetX - currentX) * 0.42;
+      currentY += (targetY - currentY) * 0.42;
+      angle += 0.45;
       cursorEl.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
       const emblem = cursorEl.firstElementChild as HTMLElement | null;
       if (emblem) {
