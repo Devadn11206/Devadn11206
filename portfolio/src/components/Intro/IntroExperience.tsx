@@ -56,6 +56,7 @@ export const IntroExperience: React.FC<IntroExperienceProps> = ({ onComplete }) 
   const [scene, setScene] = useState<number>(1);
   const [mode, setMode] = useState<'auto' | 'explore'>('auto');
   const [soundOn, setSoundOn] = useState<boolean>(false);
+  const [mouse, setMouse] = useState({ x: 0, y: 0 });
   const [, setTopZ] = useState<number>(10);
   const [windows, setWindows] = useState<Record<OsWindowId, WindowState>>({
     profile: { open: false, minimized: false, zIndex: 4 },
@@ -152,9 +153,18 @@ export const IntroExperience: React.FC<IntroExperienceProps> = ({ onComplete }) 
 
   const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (reduced) return;
+    setMouse({
+      x: (e.clientX / window.innerWidth - 0.5) * 2,
+      y: (e.clientY / window.innerHeight - 0.5) * 2,
+    });
+  };
+
   return (
     <motion.div
       className={`os-desktop-overlay ${scene === 7 ? 'os-desktop--entering' : ''}`}
+      onMouseMove={handleMouseMove}
       initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
@@ -165,16 +175,45 @@ export const IntroExperience: React.FC<IntroExperienceProps> = ({ onComplete }) 
 
       {scene >= 2 && (
         <div className="os-workspace">
+          {/* Pointer-reactive Background Botanical & Orbital Layer */}
+          <div className="os-bg-decor garden-hide-mobile" aria-hidden="true">
+            <motion.div
+              className="os-bg-orbit"
+              style={reduced ? undefined : { x: mouse.x * -14, y: mouse.y * -14 }}
+            />
+            <motion.svg
+              className="os-bg-flower"
+              width="58"
+              height="58"
+              viewBox="-29 -29 58 58"
+              fill="none"
+              style={reduced ? undefined : { x: mouse.x * 18, y: mouse.y * 14 }}
+            >
+              {[0, 72, 144, 216, 288].map((deg) => (
+                <circle
+                  key={deg}
+                  cx={Math.cos((deg * Math.PI) / 180) * 11}
+                  cy={Math.sin((deg * Math.PI) / 180) * 11}
+                  r="6.5"
+                  fill="#F2B5C4"
+                  stroke="#292929"
+                  strokeWidth="1.2"
+                />
+              ))}
+              <circle cx="0" cy="0" r="4" fill="#E8F044" stroke="#292929" strokeWidth="1.2" />
+            </motion.svg>
+          </div>
+
           {/* Top OS Bar */}
           <header className="os-topbar">
             <div className="os-topbar-left">
               <motion.span className="os-brand-pill" layoutId="hero-wordmark">
                 <span className="os-brand-dot" />
-                DEVANANDU OS
+                D. DEVANANDU / CREATIVE WORKSPACE
               </motion.span>
               <span className="os-clock garden-hide-mobile">{nowStr} · 2026</span>
               <span className="os-status-mini garden-hide-mobile">
-                STATUS: RESEARCHING PINNs &amp; ML
+                EXPERIMENTING / BUILDING / LEARNING
               </span>
             </div>
 
@@ -199,6 +238,10 @@ export const IntroExperience: React.FC<IntroExperienceProps> = ({ onComplete }) 
                 {soundOn ? <Volume2 size={13} /> : <VolumeX size={13} />}
               </button>
 
+              <button type="button" className="os-top-btn" onClick={onComplete}>
+                <span>SKIP INTRO</span>
+              </button>
+
               <button type="button" className="os-enter-btn" onClick={onComplete}>
                 <span>ENTER PORTFOLIO</span>
                 <ArrowRight size={14} />
@@ -208,13 +251,26 @@ export const IntroExperience: React.FC<IntroExperienceProps> = ({ onComplete }) 
 
           {/* Desktop Canvas */}
           <div className="os-canvas">
-            <DesktopShortcuts
-              onOpenWindow={(id) => {
-                setMode('explore');
-                bringToFront(id);
-              }}
-              onNavigateSection={handleNavigateSection}
-            />
+            <div className="os-left-rail">
+              <DesktopShortcuts
+                onOpenWindow={(id) => {
+                  setMode('explore');
+                  bringToFront(id);
+                }}
+                onNavigateSection={handleNavigateSection}
+              />
+
+              {/* Currently Exploring Mini Widget */}
+              <div className="os-exploring-widget garden-hide-mobile">
+                <span className="os-exploring-title">CURRENTLY EXPLORING</span>
+                <ul className="os-exploring-list">
+                  <li>Scientific Machine Learning</li>
+                  <li>Physics-Informed Neural Networks</li>
+                  <li>Reinforcement Learning</li>
+                  <li>Computational Mathematics</li>
+                </ul>
+              </div>
+            </div>
 
             <div className="os-windows-stage">
               <AnimatePresence>
@@ -314,6 +370,7 @@ export const IntroExperience: React.FC<IntroExperienceProps> = ({ onComplete }) 
                   <span>THE IDEAS ARE JUST THE BEGINNING.</span>
                 </motion.div>
               )}
+            </div>
             </div>
           </div>
 

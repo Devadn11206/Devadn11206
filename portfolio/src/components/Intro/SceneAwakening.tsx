@@ -13,8 +13,8 @@ export const SceneAwakening: React.FC = () => {
     >
       {/* Dot -> Growing Botanical Emblem */}
       <motion.svg
-        width="88"
-        height="88"
+        width="92"
+        height="92"
         viewBox="-44 -44 88 88"
         fill="none"
         className="os-awakening-flower"
@@ -27,7 +27,7 @@ export const SceneAwakening: React.FC = () => {
           fill="#244BFF"
           initial={reduced ? false : { scale: 0 }}
           animate={{ scale: 1 }}
-          transition={{ duration: 0.3 }}
+          transition={{ duration: 0.28 }}
         />
         {[0, 60, 120, 180, 240, 300].map((deg, i) => {
           const rad = (deg * Math.PI) / 180;
@@ -45,26 +45,37 @@ export const SceneAwakening: React.FC = () => {
               strokeWidth="1.6"
               initial={reduced ? false : { scale: 0, opacity: 0 }}
               animate={{ scale: 1, opacity: 0.95 }}
-              transition={{ duration: 0.45, delay: 0.22 + i * 0.05, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.45, delay: 0.2 + i * 0.05, ease: [0.22, 1, 0.36, 1] }}
             />
           );
         })}
         <circle cx="0" cy="0" r="6" fill="#244BFF" stroke="#292929" strokeWidth="1.6" />
       </motion.svg>
 
-      <motion.div
-        className="os-awakening-line"
-        initial={reduced ? false : { scaleX: 0 }}
-        animate={{ scaleX: 1 }}
-        transition={{ duration: 0.75, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-      />
+      {/* Travelling Particle & Editorial Line */}
+      <div className="os-awakening-track-wrap">
+        <motion.div
+          className="os-awakening-line"
+          initial={reduced ? false : { scaleX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={{ duration: 0.75, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
+        />
+        {!reduced && (
+          <motion.span
+            className="os-awakening-particle"
+            initial={{ left: '0%', opacity: 1, scale: 0.8 }}
+            animate={{ left: '100%', opacity: [1, 1, 0], scale: [0.8, 1.3, 0.9] }}
+            transition={{ duration: 0.85, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
+          />
+        )}
+      </div>
 
       <motion.h1
         className="os-awakening-title"
         layoutId="hero-wordmark"
         initial={reduced ? false : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.55, delay: 0.45 }}
+        transition={{ duration: 0.55, delay: 0.48 }}
       >
         DEVANANDU OS
       </motion.h1>

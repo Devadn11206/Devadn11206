@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Minus, X } from 'lucide-react';
+import { Maximize2, Minimize2, Minus, X } from 'lucide-react';
 
 interface DesktopWindowProps {
   id: string;
@@ -26,14 +26,15 @@ export const DesktopWindow: React.FC<DesktopWindowProps> = ({
   onClose,
   children,
 }) => {
+  const [expanded, setExpanded] = useState(false);
   const reduced = useReducedMotion();
   const isDarkAccent = accent === '#244BFF' || accent === '#292929';
 
   return (
     <motion.section
-      className={`os-window ${className}`}
-      style={{ zIndex }}
-      drag={!reduced}
+      className={`os-window ${expanded ? 'os-window--expanded' : ''} ${className}`}
+      style={{ zIndex: expanded ? zIndex + 30 : zIndex }}
+      drag={!reduced && !expanded}
       dragMomentum={false}
       onPointerDown={onFocus}
       initial={reduced ? false : { opacity: 0, scale: 0.92, y: 18 }}
@@ -44,7 +45,7 @@ export const DesktopWindow: React.FC<DesktopWindowProps> = ({
         pointerEvents: minimized ? 'none' : 'auto',
       }}
       exit={reduced ? undefined : { opacity: 0, scale: 0.9 }}
-      transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
       aria-label={title}
     >
       <div
@@ -67,6 +68,14 @@ export const DesktopWindow: React.FC<DesktopWindowProps> = ({
             aria-label={`Minimize ${title}`}
           >
             <Minus size={12} />
+          </button>
+          <button
+            type="button"
+            className="os-win-btn"
+            onClick={() => setExpanded((e) => !e)}
+            aria-label={expanded ? `Restore ${title}` : `Expand ${title}`}
+          >
+            {expanded ? <Minimize2 size={11} /> : <Maximize2 size={11} />}
           </button>
           <button
             type="button"
