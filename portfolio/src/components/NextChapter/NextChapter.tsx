@@ -3,101 +3,137 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { Compass, ArrowUpRight } from 'lucide-react';
 import './NextChapter.css';
 
-interface DiscoveryNode {
+interface GermanyBeacon {
   id: string;
   x: number;
   y: number;
   coord: string;
-  horizon: string;
-  note: string;
+  region: string;
+  focus: string;
   accent: string;
 }
 
-const DISCOVERY_NODES: DiscoveryNode[] = [
+const GERMANY_BEACONS: GermanyBeacon[] = [
   {
-    id: 'eur',
-    x: 470,
-    y: 122,
-    coord: '48°N · 11°E',
-    horizon: 'European Research Labs',
-    note: 'Exploring fundamental AI, scientific computing, and mathematical machine learning groups.',
+    id: 'north',
+    x: 245,
+    y: 118,
+    coord: '53.55°N · 9.99°E',
+    region: 'Northern Tech Corridor',
+    focus: 'Applied machine learning, autonomous systems, and engineering-driven Master’s curricula.',
     accent: '#244BFF',
   },
   {
-    id: 'uk',
-    x: 412,
-    y: 102,
-    coord: '51°N · 0°W',
-    horizon: 'UK & Nordic Institutes',
-    note: 'Investigating theoretical deep learning, probabilistic modeling, and interdisciplinary AI.',
-    accent: '#A7E8CE',
-  },
-  {
-    id: 'na',
-    x: 205,
-    y: 138,
-    coord: '42°N · 71°W',
-    horizon: 'North American Centers',
-    note: 'Looking at large-scale AI systems, reinforcement learning, and computational science.',
+    id: 'east',
+    x: 345,
+    y: 162,
+    coord: '52.52°N · 13.40°E',
+    region: 'Eastern Research Axis',
+    focus: 'Foundational AI theory, scientific computing, and interdisciplinary research institutes.',
     accent: '#E8F044',
   },
   {
-    id: 'apac',
-    x: 735,
-    y: 162,
-    coord: '35°N · 139°E',
-    horizon: 'Asia-Pacific Frontiers',
-    note: 'Connecting with robotics, multi-agent control, and applied intelligence laboratories.',
-    accent: '#FF593D',
+    id: 'west',
+    x: 158,
+    y: 235,
+    coord: '50.77°N · 6.08°E',
+    region: 'Western Technical Belt',
+    focus: 'High-performance numerical simulation, robotics, and public technical university labs.',
+    accent: '#A7E8CE',
+  },
+  {
+    id: 'south',
+    x: 282,
+    y: 356,
+    coord: '48.13°N · 11.58°E',
+    region: 'Southern Scientific Hub',
+    focus: 'Physics-informed neural networks, deep learning, and mathematical modeling.',
+    accent: '#D92B2B',
   },
 ];
 
-const ACADEMIC_DIRECTIONS = [
+const DISCOVERY_CRITERIA = [
+  {
+    id: 'public',
+    label: 'PUBLIC TECHNICAL UNIVERSITIES',
+    summary:
+      'Targeting strong public technical universities in Germany known for rigorous mathematical and engineering foundations.',
+  },
+  {
+    id: 'aiml',
+    label: "AI & ML MASTER'S PROGRAMMES",
+    summary:
+      'Evaluating research-oriented Master’s curricula spanning statistical learning, deep learning, and intelligent systems.',
+  },
+  {
+    id: 'sciml',
+    label: 'SCIENTIFIC COMPUTING & RESEARCH',
+    summary:
+      'Seeking active research groups working on differential equations, numerical analysis, and Physics-Informed Neural Networks.',
+  },
+  {
+    id: 'env',
+    label: 'ACADEMIC ENVIRONMENT',
+    summary:
+      'Looking for collaborative international laboratories where theoretical rigor meets production-grade AI engineering.',
+  },
+];
+
+const ACADEMIC_FOCUS = [
   {
     num: '01',
     title: 'Artificial Intelligence & Machine Learning',
     note: 'Statistical learning theory, representation learning, and generalizable intelligent systems.',
     accent: '#244BFF',
+    featured: false,
   },
   {
     num: '02',
     title: 'Scientific Machine Learning',
-    note: 'Bridging classical numerical analysis with differentiable neural architectures for physical systems.',
-    accent: '#A7E8CE',
+    note: 'Bridging classical numerical solvers with differentiable neural architectures for physical systems.',
+    accent: '#E8F044',
+    featured: true,
   },
   {
     num: '03',
     title: 'Physics-Informed Neural Networks',
-    note: 'Embedding governing partial differential equations and conservation laws into neural training.',
-    accent: '#E8F044',
+    note: 'Embedding governing partial differential equations and conservation laws directly into neural training.',
+    accent: '#A7E8CE',
+    featured: true,
   },
   {
     num: '04',
-    title: 'Advanced Deep Learning',
+    title: 'Deep Learning',
     note: 'Neural operators, architectural inductive biases, and principled optimization dynamics.',
     accent: '#FF593D',
+    featured: false,
   },
   {
     num: '05',
     title: 'Reinforcement Learning',
     note: 'Sequential decision-making, multi-agent coordination, and physics-guided control policies.',
     accent: '#B72A60',
+    featured: false,
   },
   {
     num: '06',
-    title: 'AI Research & Engineering',
-    note: 'Translating mathematical formulations into reproducible, high-reliability open-source systems.',
+    title: 'Production AI & MLOps',
+    note: 'Translating mathematical formulations into reproducible, containerized, and reliable software systems.',
     accent: '#F2B5C4',
+    featured: false,
   },
 ];
 
 export const NextChapter: React.FC = () => {
   const reduced = useReducedMotion();
-  const [activeNodeId, setActiveNodeId] = useState<string | null>(null);
-  const [activeDir, setActiveDir] = useState<string>('01');
+  const [activeBeaconId, setActiveBeaconId] = useState<string | null>(null);
+  const [activeCriterion, setActiveCriterion] = useState<string>('public');
+  const [activeFocus, setActiveFocus] = useState<string>('02');
   const [mouse, setMouse] = useState({ x: 0, y: 0 });
 
-  const activeNode = DISCOVERY_NODES.find((n) => n.id === activeNodeId) ?? null;
+  const activeBeacon = GERMANY_BEACONS.find((b) => b.id === activeBeaconId) ?? null;
+  const currentCriterion =
+    DISCOVERY_CRITERIA.find((c) => c.id === activeCriterion) ?? DISCOVERY_CRITERIA[0];
 
   const handleMapMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (reduced) return;
@@ -115,18 +151,25 @@ export const NextChapter: React.FC = () => {
       aria-labelledby="next-chapter-heading"
     >
       <div className="container next-chapter-container">
-        {/* Vertical editorial margin label */}
-        <div className="nc-vertical-rail" aria-hidden="true">
-          <span>CHAPTER 08 // POSTGRADUATE HORIZON</span>
+        {/* Tasteful German-inspired 3-stripe editorial hairline */}
+        <div className="nc-tricolor-rule" aria-hidden="true">
+          <span className="nc-tri nc-tri--black" />
+          <span className="nc-tri nc-tri--red" />
+          <span className="nc-tri nc-tri--gold" />
         </div>
 
-        {/* 01. Editorial Hero */}
+        {/* Vertical margin annotation */}
+        <div className="nc-vertical-rail" aria-hidden="true">
+          <span>NEXT STOP: GERMANY // 51.16°N 10.45°E</span>
+        </div>
+
+        {/* 01. CINEMATIC HERO */}
         <header className="nc-hero">
           <div className="nc-meta-row">
-            <span className="section-eyebrow">08 · THE NEXT CHAPTER</span>
+            <span className="section-eyebrow">08 · NEXT STOP: GERMANY</span>
             <span className="nc-status-chip">
               <Compass size={13} />
-              <span>DESTINATION: YET TO BE DISCOVERED</span>
+              <span>UNIVERSITY / TO BE DISCOVERED</span>
             </span>
           </div>
 
@@ -136,180 +179,191 @@ export const NextChapter: React.FC = () => {
               className="nc-headline"
               initial={reduced ? false : { opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
+              viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
             >
-              <span className="nc-headline-line">THE NEXT</span>
-              <span className="nc-headline-line nc-headline-line--accent">CHAPTER.</span>
+              <span className="nc-headline-line">NEXT STOP:</span>
+              <span className="nc-headline-line nc-headline-line--germany">GERMANY.</span>
             </motion.h2>
 
             <motion.div
               className="nc-hero-aside"
               initial={reduced ? false : { opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
+              viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
             >
-              <p className="nc-subheadline">Beyond borders. Beyond boundaries.</p>
+              <p className="nc-subheadline">
+                One destination. A thousand possibilities. A new chapter in AI.
+              </p>
               <p className="nc-intro-copy">
-                An ambition to pursue postgraduate studies in Artificial Intelligence, explore
-                international research environments, and deepen my understanding of intelligent
-                systems.
+                From building intelligent systems to exploring advanced AI research — the next
+                chapter is taking shape in Germany.
               </p>
             </motion.div>
           </div>
+
+          {/* Swiss-inspired Metadata Strip */}
+          <div className="nc-metadata-strip">
+            <div className="nc-meta-cell">
+              <span className="nc-meta-k">DESTINATION</span>
+              <span className="nc-meta-v">GERMANY</span>
+            </div>
+            <div className="nc-meta-cell">
+              <span className="nc-meta-k">ACADEMIC GOAL</span>
+              <span className="nc-meta-v">MASTER&apos;S</span>
+            </div>
+            <div className="nc-meta-cell">
+              <span className="nc-meta-k">FIELD</span>
+              <span className="nc-meta-v">ARTIFICIAL INTELLIGENCE &amp; ML</span>
+            </div>
+            <div className="nc-meta-cell">
+              <span className="nc-meta-k">STATUS</span>
+              <span className="nc-meta-v">PLANNING MY NEXT CHAPTER</span>
+            </div>
+          </div>
         </header>
 
-        {/* 02. Destination — Still Undiscovered */}
+        {/* 02. GERMANY AS THE DESTINATION + UNIVERSITY SEARCH */}
         <div className="nc-discovery-band">
           <div className="nc-discovery-copy">
-            <span className="nc-mini-label">08.1 · OPEN HORIZON</span>
-            <h3 className="nc-discovery-title">Somewhere beyond the familiar.</h3>
+            <span className="nc-mini-label">08.1 · THE JOURNEY LEADS TO GERMANY.</span>
+            <h3 className="nc-discovery-title">THE UNIVERSITY SEARCH.</h3>
             <p className="nc-discovery-desc">
-              Exploring opportunities across international universities, research institutions, and
-              academic environments.
+              My goal is to pursue a Master&apos;s degree at a strong public technical university in
+              Germany. University selection is still in progress.
             </p>
 
-            <div className="nc-discovery-readout" aria-live="polite">
-              {activeNode ? (
-                <>
-                  <span
-                    className="nc-readout-badge"
-                    style={{
-                      backgroundColor: activeNode.accent,
-                      color: activeNode.accent === '#244BFF' ? '#FFFFFF' : '#18191E',
-                    }}
+            {/* Interactive University Discovery Lenses */}
+            <div className="nc-criteria-tabs" role="tablist" aria-label="University search criteria">
+              {DISCOVERY_CRITERIA.map((crit) => {
+                const isActive = activeCriterion === crit.id;
+                return (
+                  <button
+                    key={crit.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    className={`nc-crit-btn ${isActive ? 'is-active' : ''}`}
+                    onClick={() => setActiveCriterion(crit.id)}
                   >
-                    {activeNode.coord}
-                  </span>
-                  <strong className="nc-readout-title">{activeNode.horizon}</strong>
-                  <p className="nc-readout-note">{activeNode.note}</p>
-                </>
-              ) : (
-                <>
-                  <span className="nc-readout-badge nc-readout-badge--open">OPEN SEARCH</span>
-                  <strong className="nc-readout-title">Destination: Yet to be discovered</strong>
-                  <p className="nc-readout-note">
-                    Hover or tap any coordinate marker on the map to inspect prospective research
-                    horizons.
-                  </p>
-                </>
-              )}
+                    {crit.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="nc-discovery-readout" aria-live="polite">
+              <span className="nc-readout-badge nc-readout-badge--open">
+                {activeBeacon ? activeBeacon.coord : 'UNIVERSITY / TO BE DISCOVERED'}
+              </span>
+              <strong className="nc-readout-title">
+                {activeBeacon ? activeBeacon.region : currentCriterion.label}
+              </strong>
+              <p className="nc-readout-note">
+                {activeBeacon ? activeBeacon.focus : currentCriterion.summary}
+              </p>
             </div>
           </div>
 
+          {/* Artistic Germany Geographic Visualization */}
           <div
             className="nc-map-stage"
             onMouseMove={handleMapMove}
             onMouseLeave={() => setMouse({ x: 0, y: 0 })}
           >
             <svg
-              viewBox="0 0 920 340"
-              className="nc-world-svg"
+              viewBox="0 0 480 460"
+              className="nc-germany-svg"
               role="img"
-              aria-label="Abstract world map illustrating open international Master's discovery"
+              aria-label="Artistic map of Germany with open regional research beacons"
               style={{
-                transform: reduced ? undefined : `translate(${mouse.x * 0.4}px, ${mouse.y * 0.4}px)`,
+                transform: reduced ? undefined : `translate(${mouse.x * 0.45}px, ${mouse.y * 0.45}px)`,
               }}
             >
-              {/* Meridian & Parallel Grid */}
-              {[70, 140, 210, 280].map((y) => (
-                <line key={`lat-${y}`} x1="20" y1={y} x2="900" y2={y} className="nc-grid-line" />
+              {/* Swiss Coordinate Grid */}
+              {[80, 170, 260, 350].map((y) => (
+                <line key={`g-lat-${y}`} x1="20" y1={y} x2="460" y2={y} className="nc-grid-line" />
               ))}
-              {[140, 300, 460, 620, 780].map((x) => (
-                <line key={`lon-${x}`} x1={x} y1="20" x2={x} y2="320" className="nc-grid-line" />
+              {[100, 190, 280, 370].map((x) => (
+                <line key={`g-lon-${x}`} x1={x} y1="20" x2={x} y2="440" className="nc-grid-line" />
               ))}
 
-              {/* Abstract Editorial Continent Silhouettes */}
+              {/* Artistic Germany Silhouette */}
               <path
-                d="M110,95 L235,78 L278,125 L245,180 L175,182 L130,145 Z"
-                className="nc-continent"
-              />
-              <path
-                d="M210,196 L285,205 L268,292 L218,285 Z"
-                className="nc-continent"
-              />
-              <path
-                d="M395,72 L535,66 L565,128 L495,148 L405,140 Z"
-                className="nc-continent"
-              />
-              <path
-                d="M420,165 L525,168 L515,272 L438,262 Z"
-                className="nc-continent"
-              />
-              <path
-                d="M575,78 L785,88 L810,175 L690,192 L585,165 Z"
-                className="nc-continent"
-              />
-              <path
-                d="M725,222 L828,226 L818,288 L735,280 Z"
-                className="nc-continent"
+                d="M210,38 L254,48 L272,82 L338,76 L362,126 L388,188 L352,232 L322,262 L354,322 L336,374 L298,402 L248,392 L205,408 L158,386 L152,328 L122,286 L108,224 L132,164 L144,108 L184,78 Z"
+                className="nc-germany-outline"
               />
 
-              {/* Origin: Chennai, India (13°N, 80°E) */}
-              <g>
-                <circle cx="635" cy="196" r="7" fill="#B72A60" stroke="#292929" strokeWidth="2" />
-                <text x="648" y="200" className="nc-origin-label">
-                  ORIGIN · 13°N 80°E
-                </text>
-              </g>
+              {/* Route Arc from Chennai Origin */}
+              <path
+                d="M 442 428 Q 370 320 264 236"
+                fill="none"
+                stroke="#D92B2B"
+                strokeWidth="2"
+                strokeDasharray="6 6"
+              />
+              <circle cx="442" cy="428" r="5" fill="#D92B2B" />
+              <text x="315" y="442" className="nc-origin-label">
+                FROM CHENNAI · 13.08°N
+              </text>
 
-              {/* Connecting Exploration Arcs from Origin */}
-              {DISCOVERY_NODES.map((node) => {
-                const midX = (635 + node.x) / 2;
-                const midY = Math.min(196, node.y) - 48;
-                const isSelected = activeNodeId === node.id;
-                return (
-                  <path
-                    key={`arc-${node.id}`}
-                    d={`M 635 196 Q ${midX} ${midY} ${node.x} ${node.y}`}
-                    fill="none"
-                    stroke={isSelected ? node.accent : 'var(--cobalt)'}
-                    strokeWidth={isSelected ? 2.6 : 1.5}
-                    strokeDasharray="6 6"
-                    opacity={isSelected ? 1 : 0.45}
-                  />
-                );
-              })}
+              {/* Connecting Lines Between Regions */}
+              {GERMANY_BEACONS.map((b) => (
+                <line
+                  key={`link-${b.id}`}
+                  x1="264"
+                  y1="236"
+                  x2={b.x}
+                  y2={b.y}
+                  stroke={activeBeaconId === b.id ? b.accent : 'var(--cobalt)'}
+                  strokeWidth={activeBeaconId === b.id ? 2.4 : 1.2}
+                  strokeDasharray="4 4"
+                  opacity={activeBeaconId === b.id ? 1 : 0.45}
+                />
+              ))}
 
-              {/* Open Discovery Coordinate Nodes */}
-              {DISCOVERY_NODES.map((node) => {
-                const isSelected = activeNodeId === node.id;
+              {/* Central Germany Coordinate Anchor */}
+              <circle cx="264" cy="236" r="6" fill="#E8F044" stroke="#292929" strokeWidth="2" />
+
+              {/* Interactive Regional Beacons */}
+              {GERMANY_BEACONS.map((b) => {
+                const isSelected = activeBeaconId === b.id;
                 return (
                   <g
-                    key={node.id}
+                    key={b.id}
                     className="nc-map-node"
-                    onMouseEnter={() => setActiveNodeId(node.id)}
+                    onMouseEnter={() => setActiveBeaconId(b.id)}
                     onClick={() =>
-                      setActiveNodeId((prev) => (prev === node.id ? null : node.id))
+                      setActiveBeaconId((prev) => (prev === b.id ? null : b.id))
                     }
                     role="button"
                     tabIndex={0}
-                    aria-label={`Explore ${node.horizon}`}
+                    aria-label={`Explore ${b.region}`}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' || e.key === ' ') {
                         e.preventDefault();
-                        setActiveNodeId((prev) => (prev === node.id ? null : node.id));
+                        setActiveBeaconId((prev) => (prev === b.id ? null : b.id));
                       }
                     }}
                   >
                     <circle
-                      cx={node.x}
-                      cy={node.y}
-                      r={isSelected ? 20 : 14}
-                      fill={node.accent}
-                      fillOpacity={0.26}
+                      cx={b.x}
+                      cy={b.y}
+                      r={isSelected ? 22 : 14}
+                      fill={b.accent}
+                      fillOpacity={0.28}
                     />
                     <circle
-                      cx={node.x}
-                      cy={node.y}
+                      cx={b.x}
+                      cy={b.y}
                       r={isSelected ? 9 : 6.5}
-                      fill={node.accent}
+                      fill={b.accent}
                       stroke="#292929"
                       strokeWidth="2"
                     />
-                    <text x={node.x + 14} y={node.y + 4} className="nc-node-label">
-                      {node.coord}
+                    <text x={b.x + 14} y={b.y + 4} className="nc-node-label">
+                      {b.coord}
                     </text>
                   </g>
                 );
@@ -318,28 +372,26 @@ export const NextChapter: React.FC = () => {
           </div>
         </div>
 
-        {/* 03. Academic Direction — Asymmetric Editorial Index */}
+        {/* 03. ACADEMIC FOCUS (01-06, emphasizing SciML & PINNs) */}
         <div className="nc-direction-grid">
           <div className="nc-direction-sticky">
-            <span className="nc-mini-label">08.2 · ACADEMIC DIRECTION</span>
-            <h3 className="nc-direction-heading">
-              INTENDED RESEARCH FOCUS
-            </h3>
+            <span className="nc-mini-label">08.2 · ACADEMIC FOCUS</span>
+            <h3 className="nc-direction-heading">RESEARCH &amp; ENGINEERING INTERESTS</h3>
             <p className="nc-direction-tagline">
-              &ldquo;An unfinished destination. An ambitious direction. A world of possibilities.&rdquo;
+              Particular focus on Scientific Machine Learning and Physics-Informed Neural Networks.
             </p>
           </div>
 
           <div className="nc-direction-list">
-            {ACADEMIC_DIRECTIONS.map((item, idx) => {
-              const isOpen = activeDir === item.num;
+            {ACADEMIC_FOCUS.map((item, idx) => {
+              const isOpen = activeFocus === item.num;
               return (
                 <motion.button
                   key={item.num}
                   type="button"
-                  className={`nc-dir-row ${isOpen ? 'is-open' : ''}`}
-                  onClick={() => setActiveDir(item.num)}
-                  onMouseEnter={() => setActiveDir(item.num)}
+                  className={`nc-dir-row ${isOpen ? 'is-open' : ''} ${item.featured ? 'is-featured' : ''}`}
+                  onClick={() => setActiveFocus(item.num)}
+                  onMouseEnter={() => setActiveFocus(item.num)}
                   initial={reduced ? false : { opacity: 0, x: 18 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
@@ -350,7 +402,10 @@ export const NextChapter: React.FC = () => {
                     style={{
                       backgroundColor: isOpen ? item.accent : 'transparent',
                       color:
-                        isOpen && (item.accent === '#244BFF' || item.accent === '#B72A60')
+                        isOpen &&
+                        (item.accent === '#244BFF' ||
+                          item.accent === '#B72A60' ||
+                          item.accent === '#D92B2B')
                           ? '#FFFFFF'
                           : isOpen
                             ? '#18191E'
@@ -362,7 +417,10 @@ export const NextChapter: React.FC = () => {
 
                   <div className="nc-dir-content">
                     <div className="nc-dir-title-row">
-                      <span className="nc-dir-title">{item.title}</span>
+                      <span className="nc-dir-title">
+                        {item.title}
+                        {item.featured && <span className="nc-core-tag">CORE FOCUS</span>}
+                      </span>
                       <ArrowUpRight size={16} className="nc-dir-arrow" />
                     </div>
                     {isOpen && <p className="nc-dir-note">{item.note}</p>}
@@ -372,6 +430,20 @@ export const NextChapter: React.FC = () => {
             })}
           </div>
         </div>
+
+        {/* 04. CLOSING STATEMENT */}
+        <footer className="nc-closing-band">
+          <div className="nc-closing-tag">CHAPTER 02 — THE JOURNEY CONTINUES.</div>
+          <blockquote className="nc-closing-quote">
+            THE FUTURE ISN&apos;T A PLACE I&apos;VE REACHED YET.
+            <br />
+            IT&apos;S A DIRECTION I&apos;M BUILDING TOWARDS.
+          </blockquote>
+          <p className="nc-closing-sub">
+            Germany is the next academic destination I&apos;m working towards — bringing together
+            advanced AI research, scientific exploration, and engineering ambition.
+          </p>
+        </footer>
       </div>
     </section>
   );

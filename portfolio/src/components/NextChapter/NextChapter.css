@@ -8,9 +8,30 @@
   position: relative;
 }
 
+/* Tasteful German-inspired 3-stripe editorial hairline */
+.nc-tricolor-rule {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  height: 4px;
+  margin-bottom: 2rem;
+  border: 1px solid var(--border-strong);
+}
+
+.nc-tri--black {
+  background-color: #292929;
+}
+
+.nc-tri--red {
+  background-color: #d92b2b;
+}
+
+.nc-tri--gold {
+  background-color: var(--sunshine);
+}
+
 .nc-vertical-rail {
   position: absolute;
-  top: 0.5rem;
+  top: 2.5rem;
   right: var(--gutter);
   writing-mode: vertical-rl;
   font-family: var(--font-mono);
@@ -53,6 +74,7 @@
   grid-template-columns: 1.15fr 0.85fr;
   gap: clamp(1.75rem, 4vw, 3.5rem);
   align-items: end;
+  margin-bottom: 2.25rem;
 }
 
 .nc-headline {
@@ -68,7 +90,7 @@
   display: block;
 }
 
-.nc-headline-line--accent {
+.nc-headline-line--germany {
   color: var(--cobalt);
   text-shadow: 4px 4px 0 var(--sunshine);
 }
@@ -82,7 +104,7 @@
 .nc-subheadline {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+  font-size: clamp(1.4rem, 2.3vw, 1.95rem);
   font-weight: 600;
   color: var(--charcoal);
   margin-bottom: 0.75rem;
@@ -95,10 +117,46 @@
   color: var(--charcoal-soft);
 }
 
-/* 02. Destination — Still Undiscovered */
+/* Swiss Metadata Strip */
+.nc-metadata-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 2px solid var(--border-strong);
+  background-color: var(--bg-cream);
+  box-shadow: var(--shadow-brutal-sm);
+}
+
+.nc-meta-cell {
+  padding: 0.85rem 1rem;
+  border-right: 1.5px solid var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.nc-meta-cell:last-child {
+  border-right: none;
+}
+
+.nc-meta-k {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--charcoal-muted);
+}
+
+.nc-meta-v {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--charcoal);
+}
+
+/* 02. Destination & University Discovery */
 .nc-discovery-band {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
+  grid-template-columns: 1fr 0.95fr;
   gap: clamp(1.5rem, 3.5vw, 2.75rem);
   padding: clamp(1.5rem, 3vw, 2.4rem);
   background-color: var(--bg-cream);
@@ -120,9 +178,9 @@
 
 .nc-discovery-title {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(2.1rem, 4vw, 3.1rem);
   font-weight: 800;
-  line-height: 0.96;
+  line-height: 0.95;
   color: var(--charcoal);
   margin-bottom: 0.75rem;
 }
@@ -131,7 +189,33 @@
   font-size: 0.96rem;
   color: var(--charcoal-soft);
   line-height: 1.55;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.15rem;
+}
+
+.nc-criteria-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.15rem;
+}
+
+.nc-crit-btn {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0.4rem 0.7rem;
+  border: 1.5px solid var(--border-strong);
+  background-color: var(--bg-ivory);
+  color: var(--charcoal);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.nc-crit-btn.is-active,
+.nc-crit-btn:hover {
+  background-color: var(--sunshine);
+  color: #18191e;
+  transform: translate(-1px, -1px);
 }
 
 .nc-discovery-readout {
@@ -176,8 +260,9 @@
   overflow: hidden;
 }
 
-.nc-world-svg {
+.nc-germany-svg {
   width: 100%;
+  max-height: 410px;
   height: auto;
   display: block;
   transition: transform 0.2s ease-out;
@@ -189,16 +274,16 @@
   stroke-dasharray: 4 4;
 }
 
-.nc-continent {
+.nc-germany-outline {
   fill: var(--bg-lavender);
   stroke: var(--border-strong);
-  stroke-width: 1.25;
+  stroke-width: 2;
 }
 
 .nc-origin-label,
 .nc-node-label {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
   fill: var(--charcoal);
 }
@@ -207,12 +292,13 @@
   cursor: pointer;
 }
 
-/* 03. Academic Direction */
+/* 03. Academic Focus */
 .nc-direction-grid {
   display: grid;
   grid-template-columns: 0.75fr 1.25fr;
   gap: clamp(1.75rem, 4vw, 3.5rem);
   align-items: start;
+  margin-bottom: clamp(3rem, 6vw, 4.75rem);
 }
 
 .nc-direction-sticky {
@@ -232,7 +318,7 @@
 .nc-direction-tagline {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   line-height: 1.45;
   color: var(--charcoal-soft);
 }
@@ -247,11 +333,15 @@
   display: flex;
   align-items: flex-start;
   gap: 1.15rem;
-  padding: 1.25rem 0.75rem;
+  padding: 1.2rem 0.75rem;
   text-align: left;
   border-bottom: 1.5px solid var(--border-strong);
   background: transparent;
   transition: background-color 0.2s ease, padding-left 0.2s ease;
+}
+
+.nc-dir-row.is-featured {
+  border-left: 4px solid var(--cobalt);
 }
 
 .nc-dir-row.is-open,
@@ -283,10 +373,25 @@
 }
 
 .nc-dir-title {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
   font-family: var(--font-sans);
-  font-size: clamp(1.05rem, 1.8vw, 1.28rem);
+  font-size: clamp(1.05rem, 1.8vw, 1.26rem);
   font-weight: 700;
   color: var(--charcoal);
+}
+
+.nc-core-tag {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 0.15rem 0.45rem;
+  background-color: var(--sunshine);
+  color: #18191e;
+  border: 1px solid var(--border-strong);
 }
 
 .nc-dir-arrow {
@@ -301,12 +406,64 @@
   line-height: 1.5;
 }
 
+/* 04. Closing Statement */
+.nc-closing-band {
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  background-color: var(--bg-cream);
+  border: 2px solid var(--border-strong);
+  box-shadow: var(--shadow-brutal);
+}
+
+.nc-closing-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  padding: 0.28rem 0.7rem;
+  background-color: var(--cobalt);
+  color: #ffffff;
+  border: 1.5px solid var(--border-strong);
+  margin-bottom: 1.15rem;
+}
+
+.nc-closing-quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4vw, 3.35rem);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  color: var(--charcoal);
+  margin-bottom: 1rem;
+}
+
+.nc-closing-sub {
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--charcoal-soft);
+  max-width: 720px;
+}
+
 /* Mobile & Tablet */
 @media (max-width: 920px) {
   .nc-hero-grid,
   .nc-discovery-band,
   .nc-direction-grid {
     grid-template-columns: 1fr;
+  }
+
+  .nc-metadata-strip {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .nc-meta-cell:nth-child(2) {
+    border-right: none;
+  }
+
+  .nc-meta-cell:nth-child(1),
+  .nc-meta-cell:nth-child(2) {
+    border-bottom: 1.5px solid var(--border-strong);
   }
 
   .nc-vertical-rail {
@@ -322,5 +479,20 @@
 
   .nc-direction-sticky {
     position: static;
+  }
+}
+
+@media (max-width: 520px) {
+  .nc-metadata-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .nc-meta-cell {
+    border-right: none;
+    border-bottom: 1.5px solid var(--border-strong);
+  }
+
+  .nc-meta-cell:last-child {
+    border-bottom: none;
   }
 }
