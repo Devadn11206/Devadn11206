@@ -1,0 +1,81 @@
+.publications-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.publication-item {
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  background-color: var(--surface-elevated);
+  transition: transform 0.3s var(--ease-editorial), border-color 0.3s ease;
+}
+
+.publication-item:hover {
+  transform: translateY(-3px);
+  border-color: var(--charcoal);
+}
+
+.pub-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.pub-status {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+}
+
+.pub-area {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--charcoal-muted);
+}
+
+.pub-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--charcoal);
+  margin-bottom: 1.5rem;
+}
+
+.pub-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.pub-journal {
+  font-weight: 500;
+  color: var(--charcoal-soft);
+}
+
+.pub-doi-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--cobalt);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.25s ease;
+}
+
+.pub-doi-link:hover {
+  border-bottom-color: var(--cobalt);
+}

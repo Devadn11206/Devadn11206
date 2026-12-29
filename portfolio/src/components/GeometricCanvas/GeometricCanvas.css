@@ -1,0 +1,84 @@
+.geo-canvas {
+  position: relative;
+  width: 100%;
+  height: clamp(340px, 48vw, 540px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.geo-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px dashed var(--border-strong);
+  pointer-events: none;
+}
+
+.geo-ring--outer {
+  width: clamp(280px, 38vw, 440px);
+  height: clamp(280px, 38vw, 440px);
+}
+
+.geo-ring--inner {
+  width: clamp(190px, 26vw, 300px);
+  height: clamp(190px, 26vw, 300px);
+  border-style: solid;
+  border-color: var(--border-subtle);
+}
+
+.geo-shape {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.geo-cobalt {
+  width: clamp(130px, 16vw, 195px);
+  height: clamp(130px, 16vw, 195px);
+  background-color: var(--cobalt);
+  top: 14%;
+  left: 22%;
+  opacity: 0.92;
+}
+
+.geo-tangerine {
+  width: clamp(95px, 12vw, 145px);
+  height: clamp(95px, 12vw, 145px);
+  background-color: var(--tangerine);
+  bottom: 16%;
+  right: 16%;
+  mix-blend-mode: multiply;
+}
+
+.geo-mint {
+  width: clamp(105px, 13vw, 155px);
+  height: clamp(105px, 13vw, 155px);
+  background-color: var(--mint);
+  top: 24%;
+  right: 18%;
+  opacity: 0.88;
+}
+
+.geo-sunshine {
+  width: clamp(64px, 8vw, 96px);
+  height: clamp(64px, 8vw, 96px);
+  background-color: var(--sunshine);
+  bottom: 24%;
+  left: 18%;
+}
+
+.geo-raspberry {
+  width: clamp(32px, 4vw, 46px);
+  height: clamp(32px, 4vw, 46px);
+  background-color: var(--raspberry);
+  top: 52%;
+  left: 48%;
+}
+
+.geo-crosshair {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  bottom: 12%;
+  left: 46%;
+}

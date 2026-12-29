@@ -1,0 +1,16 @@
+.site-footer {
+  padding-block: 2rem;
+  border-top: 1px solid var(--border-subtle);
+  background-color: var(--bg-ivory);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--charcoal-muted);
+}

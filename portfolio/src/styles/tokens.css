@@ -1,0 +1,31 @@
+:root {
+  /* Core Palette */
+  --bg-ivory: #F7F5F0;
+  --bg-lavender: #E8E5E8;
+  --cobalt: #3158D9;
+  --tangerine: #FF895A;
+  --mint: #83E6C1;
+  --sunshine: #F6C94B;
+  --raspberry: #B72A60;
+  --charcoal: #202020;
+
+  /* Derived Neutrals */
+  --charcoal-soft: rgba(32, 32, 32, 0.72);
+  --charcoal-muted: rgba(32, 32, 32, 0.5);
+  --border-subtle: rgba(32, 32, 32, 0.12);
+  --border-strong: rgba(32, 32, 32, 0.24);
+  --surface-elevated: rgba(255, 255, 255, 0.65);
+
+  /* Typography */
+  --font-display: 'Syne', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Spacing & Layout */
+  --container-max: 1280px;
+  --section-pad-y: clamp(4.5rem, 8vw, 8.5rem);
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
