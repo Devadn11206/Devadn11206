@@ -8,9 +8,10 @@ export type DomainId =
 export interface TechItem {
   id: string;
   name: string;
+  tier: 'featured' | 'secondary';
   iconSlug?: string;
   iconColor?: string;
-  conceptSymbol?: 'pde' | 'ml' | 'dl' | 'pinn' | 'llm' | 'rag' | 'agent' | 'rl' | 'fl' | 'api' | 'mlops' | 'cloud' | 'eval' | 'deploy';
+  conceptSymbol?: 'pde' | 'ml' | 'dl' | 'pinn' | 'deepxde' | 'llm' | 'rag' | 'agent' | 'rl' | 'fl' | 'api' | 'mlops' | 'cloud' | 'eval' | 'deploy';
   context: string;
 }
 
@@ -39,6 +40,7 @@ export const TECH_DOMAINS: TechDomain[] = [
       {
         id: 'python',
         name: 'Python',
+        tier: 'featured',
         iconSlug: 'python',
         iconColor: '3776AB',
         context: 'Core language across scientific computing, PINN training, RL simulations, and FastAPI backends.',
@@ -46,6 +48,7 @@ export const TECH_DOMAINS: TechDomain[] = [
       {
         id: 'numpy',
         name: 'NumPy',
+        tier: 'featured',
         iconSlug: 'numpy',
         iconColor: '013243',
         context: 'Vectorized array operations, numerical grids, and tensor preprocessing.',
@@ -53,6 +56,7 @@ export const TECH_DOMAINS: TechDomain[] = [
       {
         id: 'scipy',
         name: 'SciPy',
+        tier: 'secondary',
         iconSlug: 'scipy',
         iconColor: '8CAAE6',
         context: 'Numerical integration, optimization, and reference PDE/ODE validation.',
@@ -60,6 +64,7 @@ export const TECH_DOMAINS: TechDomain[] = [
       {
         id: 'sympy',
         name: 'SymPy',
+        tier: 'secondary',
         iconSlug: 'sympy',
         iconColor: '3B5526',
         context: 'Symbolic differentiation and PDE operator parsing inside SciAgent.',
@@ -67,6 +72,7 @@ export const TECH_DOMAINS: TechDomain[] = [
       {
         id: 'numerical-methods',
         name: 'Numerical Methods',
+        tier: 'secondary',
         conceptSymbol: 'pde',
         context: 'Finite-difference and discretization schemes for benchmarking neural PDE solvers.',
       },
@@ -85,18 +91,21 @@ export const TECH_DOMAINS: TechDomain[] = [
       {
         id: 'ml',
         name: 'Machine Learning',
+        tier: 'secondary',
         conceptSymbol: 'ml',
         context: 'Supervised and statistical modeling pipelines applied to sustainability and scientific datasets.',
       },
       {
         id: 'dl',
         name: 'Deep Learning',
+        tier: 'secondary',
         conceptSymbol: 'dl',
         context: 'Multi-layer neural networks, graph attention (GATv2), and sequence models (GRU).',
       },
       {
         id: 'pytorch',
         name: 'PyTorch',
+        tier: 'featured',
         iconSlug: 'pytorch',
         iconColor: 'EE4C2C',
         context: 'Primary deep learning framework for PINNs, Double DQN, FedMedVision, and RailPulse AI.',
@@ -104,13 +113,15 @@ export const TECH_DOMAINS: TechDomain[] = [
       {
         id: 'pinns',
         name: 'PINNs',
+        tier: 'secondary',
         conceptSymbol: 'pinn',
         context: 'Physics-Informed Neural Networks for nonlinear Schrödinger equations and traffic dynamics.',
       },
       {
         id: 'deepxde',
         name: 'DeepXDE',
-        conceptSymbol: 'pde',
+        tier: 'secondary',
+        conceptSymbol: 'deepxde',
         context: 'Scientific ML library integrated into SciAgent for PDE residual and boundary modeling.',
       },
     ],
@@ -128,30 +139,35 @@ export const TECH_DOMAINS: TechDomain[] = [
       {
         id: 'llms',
         name: 'LLMs',
+        tier: 'secondary',
         conceptSymbol: 'llm',
         context: 'Structured document extraction, Pydantic schema validation, and grounded generation.',
       },
       {
         id: 'rag',
         name: 'RAG',
+        tier: 'secondary',
         conceptSymbol: 'rag',
         context: 'Multi-tenant hybrid vector, lexical, and graph retrieval with RRF and cross-encoder reranking (RAGX).',
       },
       {
         id: 'agentic-ai',
         name: 'Agentic AI',
+        tier: 'secondary',
         conceptSymbol: 'agent',
         context: 'Stateful LangGraph multi-agent discovery workflows in SciAgent.',
       },
       {
         id: 'rl',
         name: 'Reinforcement Learning',
+        tier: 'secondary',
         conceptSymbol: 'rl',
         context: 'DQN, DDQN, PPO, IDQN, PressLight, and CoLight for warehouse AMRs and SUMO traffic control.',
       },
       {
         id: 'fl',
         name: 'Federated Learning',
+        tier: 'secondary',
         conceptSymbol: 'fl',
         context: 'Decentralized training with FedBN, FedProto, and Differential Privacy in FedMedVision.',
       },
@@ -170,6 +186,7 @@ export const TECH_DOMAINS: TechDomain[] = [
       {
         id: 'fastapi',
         name: 'FastAPI',
+        tier: 'featured',
         iconSlug: 'fastapi',
         iconColor: '009688',
         context: 'High-performance Python API backends powering SciAgent and RailPulse AI.',
@@ -177,6 +194,7 @@ export const TECH_DOMAINS: TechDomain[] = [
       {
         id: 'react',
         name: 'React',
+        tier: 'featured',
         iconSlug: 'react',
         iconColor: '244BFF',
         context: 'Interactive scientific and digital-twin frontend interfaces.',
@@ -184,6 +202,7 @@ export const TECH_DOMAINS: TechDomain[] = [
       {
         id: 'git',
         name: 'Git',
+        tier: 'secondary',
         iconSlug: 'git',
         iconColor: 'F05032',
         context: 'Source control and collaborative engineering across all repositories.',
@@ -191,6 +210,7 @@ export const TECH_DOMAINS: TechDomain[] = [
       {
         id: 'docker',
         name: 'Docker',
+        tier: 'featured',
         iconSlug: 'docker',
         iconColor: '2496ED',
         context: 'Containerized deployment environments for ML services and RailPulse AI.',
@@ -198,6 +218,7 @@ export const TECH_DOMAINS: TechDomain[] = [
       {
         id: 'apis',
         name: 'APIs',
+        tier: 'secondary',
         conceptSymbol: 'api',
         context: 'RESTful service contracts connecting ML inference engines with web clients.',
       },
@@ -216,24 +237,28 @@ export const TECH_DOMAINS: TechDomain[] = [
       {
         id: 'mlops',
         name: 'MLOps',
+        tier: 'secondary',
         conceptSymbol: 'mlops',
         context: 'Experiment tracking and reproducibility with MLflow, Optuna, TensorBoard, and DVC.',
       },
       {
         id: 'cloud',
         name: 'Cloud Computing',
+        tier: 'secondary',
         conceptSymbol: 'cloud',
         context: 'Cloud fundamentals and scalable compute workflows (AWS Cloud Practitioner certified).',
       },
       {
         id: 'eval',
         name: 'Model Evaluation',
+        tier: 'secondary',
         conceptSymbol: 'eval',
         context: 'Seed-locked benchmarking, ablation studies, and quantitative residual diagnostics.',
       },
       {
         id: 'deployment',
         name: 'Deployment',
+        tier: 'secondary',
         conceptSymbol: 'deploy',
         context: 'Packaging models and web applications into reproducible production-ready services.',
       },

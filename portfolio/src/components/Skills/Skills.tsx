@@ -3,174 +3,184 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { RotateCcw } from 'lucide-react';
 import { TECH_DOMAINS, type DomainId, type TechDomain, type TechItem } from './skillsData';
 import { TechnologyIcon } from './TechnologyIcon';
+import { DomainIllustration } from './DomainIllustration';
 import './Skills.css';
 
 export const Skills: React.FC = () => {
-  const [activeDomain, setActiveDomain] = useState<DomainId | null>(null);
+  const [focusedDomain, setFocusedDomain] = useState<DomainId | null>(null);
   const [selectedTech, setSelectedTech] = useState<{
     item: TechItem;
     domain: TechDomain;
   } | null>(null);
   const reduced = useReducedMotion();
 
+  const visibleDomains = focusedDomain
+    ? TECH_DOMAINS.filter((d) => d.id === focusedDomain)
+    : TECH_DOMAINS;
+
   const handleReset = () => {
-    setActiveDomain(null);
+    setFocusedDomain(null);
     setSelectedTech(null);
   };
 
   return (
-    <section id="skills" className="section eco-section">
+    <section id="skills" className="section atlas-section">
       <div className="container">
         {/* Section Introduction */}
         <motion.div
-          className="eco-header"
+          className="atlas-header"
           initial={reduced ? false : { opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
           <div>
-            <div className="eco-top-row">
-              <span className="section-label">06 · Technical Ecosystem</span>
-              <span className="eco-evolving-badge">
-                <span className="eco-pulse-dot" />
+            <div className="atlas-top-row">
+              <span className="section-label">06 · THE TECHNOLOGY ATLAS</span>
+              <span className="atlas-evolving-badge">
+                <span className="atlas-pulse-dot" />
                 TECHNICAL INTERESTS / CONTINUOUSLY EVOLVING
               </span>
             </div>
             <h2 className="section-title">Tools, Frameworks &amp; Foundations</h2>
-            <p className="eco-supporting">
-              An evolving collection of tools, technologies, and concepts I use to explore
-              scientific computing, build intelligent systems, and engineer practical AI
-              applications.
+            <p className="atlas-supporting">
+              The technologies and mathematical foundations behind the systems I research, design,
+              and build.
             </p>
           </div>
 
-          <div className="eco-header-actions">
-            <span className="eco-explore-hint">EXPLORE THE ECOSYSTEM ↗</span>
-            {(activeDomain || selectedTech) && (
-              <button type="button" className="eco-reset-btn" onClick={handleReset}>
+          <div className="atlas-header-right">
+            <div className="atlas-centerpiece-badge">
+              <span className="atlas-cp-name">D. DEVANANDU</span>
+              <span className="atlas-cp-sub">TECHNOLOGY ATLAS</span>
+            </div>
+            {(focusedDomain || selectedTech) && (
+              <button type="button" className="atlas-reset-btn" onClick={handleReset}>
                 <RotateCcw size={13} />
-                <span>FULL ECOSYSTEM</span>
+                <span>FULL ATLAS</span>
               </button>
             )}
           </div>
         </motion.div>
 
-        {/* Central Constellation Hub + Domain Selector */}
-        <div className="eco-universe-wrap">
-          <div className="eco-central-hub">
-            <span className="eco-hub-name">D. DEVANANDU</span>
-            <span className="eco-hub-sub">TECHNICAL ECOSYSTEM</span>
-            <svg className="eco-constellation-lines" viewBox="0 0 800 56" fill="none" aria-hidden="true">
-              {[80, 240, 400, 560, 720].map((tx, idx) => {
-                const dom = TECH_DOMAINS[idx];
-                const isLit = !activeDomain || activeDomain === dom.id;
-                return (
-                  <motion.path
-                    key={dom.id}
-                    d={`M 400 0 C 400 28, ${tx} 28, ${tx} 56`}
-                    stroke={isLit ? dom.accent : '#292929'}
-                    strokeOpacity={isLit ? 0.9 : 0.18}
-                    strokeWidth={isLit ? 2.2 : 1.2}
-                    initial={reduced ? false : { pathLength: 0 }}
-                    whileInView={{ pathLength: 1 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ duration: 0.85, delay: idx * 0.08 }}
-                  />
-                );
-              })}
-            </svg>
-          </div>
+        {/* Interactive Domain Navigation */}
+        <nav className="atlas-domain-nav" aria-label="Technology Domains">
+          <button
+            type="button"
+            className={`atlas-nav-pill ${focusedDomain === null ? 'atlas-nav-pill--active' : ''}`}
+            onClick={handleReset}
+          >
+            ALL DOMAINS (05)
+          </button>
+          {TECH_DOMAINS.map((dom) => (
+            <button
+              key={dom.id}
+              type="button"
+              className={`atlas-nav-pill ${focusedDomain === dom.id ? 'atlas-nav-pill--active' : ''}`}
+              onClick={() => {
+                setFocusedDomain(dom.id);
+                setSelectedTech(null);
+              }}
+            >
+              <span>{dom.num}</span>
+              <span>{dom.title}</span>
+            </button>
+          ))}
+        </nav>
 
-          {/* 5 Connected Domain Clusters */}
-          <div className="eco-domains-grid">
-            {TECH_DOMAINS.map((domain, dIdx) => {
-              const isFocused = !activeDomain || activeDomain === domain.id;
-              const isSelectedDomain = activeDomain === domain.id;
+        {/* Asymmetric Bento Technology Exhibition */}
+        <div className={`atlas-bento-grid ${focusedDomain ? 'atlas-bento-grid--single' : ''}`}>
+          {visibleDomains.map((domain, idx) => (
+            <motion.article
+              key={domain.id}
+              className={`atlas-zone atlas-zone--${domain.id}`}
+              style={{ borderTopColor: domain.accent }}
+              initial={reduced ? false : { opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.6, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div className="atlas-zone-header">
+                <div>
+                  <div className="atlas-zone-meta">
+                    <span
+                      className="atlas-zone-num"
+                      style={{ backgroundColor: domain.accent, color: domain.textOnAccent }}
+                    >
+                      {domain.num}
+                    </span>
+                    <span className="atlas-zone-motif">{domain.motif}</span>
+                  </div>
+                  <h3 className="atlas-zone-title">{domain.title}</h3>
+                  <p className="atlas-zone-desc">{domain.description}</p>
+                </div>
 
-              return (
-                <motion.div
-                  key={domain.id}
-                  className={`eco-domain-cluster ${isSelectedDomain ? 'eco-domain-cluster--active' : ''} ${
-                    !isFocused ? 'eco-domain-cluster--subdued' : ''
-                  }`}
-                  style={{ borderTopColor: domain.accent }}
-                  initial={reduced ? false : { opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.55, delay: dIdx * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                  onMouseEnter={() => {
-                    if (!selectedTech) setActiveDomain(domain.id);
-                  }}
-                  onMouseLeave={() => {
-                    if (!selectedTech) setActiveDomain(null);
-                  }}
-                >
+                {!focusedDomain && (
                   <button
                     type="button"
-                    className="eco-domain-header-btn"
-                    onClick={() =>
-                      setActiveDomain((prev) => (prev === domain.id ? null : domain.id))
-                    }
+                    className="atlas-expand-btn"
+                    onClick={() => setFocusedDomain(domain.id)}
                   >
-                    <div className="eco-domain-top">
-                      <span
-                        className="eco-domain-num"
-                        style={{ backgroundColor: domain.accent, color: domain.textOnAccent }}
-                      >
-                        {domain.num}
-                      </span>
-                      <span className="eco-domain-motif">{domain.motif}</span>
-                    </div>
-                    <h3 className="eco-domain-title">{domain.title}</h3>
-                    <p className="eco-domain-desc">{domain.description}</p>
+                    FOCUS ↗
                   </button>
+                )}
+              </div>
 
-                  <div className="eco-tech-nodes">
-                    {domain.items.map((item) => {
-                      const isTechActive = selectedTech?.item.id === item.id;
-                      return (
-                        <motion.button
-                          key={item.id}
-                          type="button"
-                          className={`eco-tech-node ${isTechActive ? 'eco-tech-node--active' : ''}`}
-                          title={item.name}
-                          onClick={() => {
-                            setActiveDomain(domain.id);
-                            setSelectedTech({ item, domain });
-                          }}
-                          whileHover={reduced ? undefined : { y: -2, scale: 1.03 }}
-                          whileTap={reduced ? undefined : { scale: 0.97 }}
-                        >
-                          <TechnologyIcon item={item} />
-                          <span>{item.name}</span>
-                        </motion.button>
-                      );
-                    })}
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
+              <div className="atlas-illustration-box">
+                <DomainIllustration domainId={domain.id} />
+              </div>
+
+              <div className="atlas-logos-stage">
+                {domain.items.map((item) => {
+                  const isActive = selectedTech?.item.id === item.id;
+                  const logoPx = focusedDomain
+                    ? item.tier === 'featured'
+                      ? 76
+                      : 52
+                    : item.tier === 'featured'
+                      ? 62
+                      : 40;
+
+                  return (
+                    <motion.button
+                      key={item.id}
+                      type="button"
+                      className={`atlas-brand-tile atlas-brand-tile--${item.tier} ${
+                        isActive ? 'atlas-brand-tile--active' : ''
+                      }`}
+                      onClick={() => setSelectedTech({ item, domain })}
+                      whileHover={reduced ? undefined : { y: -4, scale: 1.03 }}
+                      whileTap={reduced ? undefined : { scale: 0.97 }}
+                    >
+                      <div className="atlas-brand-pedestal">
+                        <TechnologyIcon item={item} size={logoPx} />
+                      </div>
+                      <span className="atlas-brand-name">{item.name}</span>
+                    </motion.button>
+                  );
+                })}
+              </div>
+            </motion.article>
+          ))}
         </div>
 
         {/* Selected Technology Detail Panel */}
         <AnimatePresence>
           {selectedTech && (
             <motion.div
-              className="eco-detail-panel"
+              className="atlas-detail-panel"
               initial={reduced ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               exit={reduced ? undefined : { opacity: 0, y: 10 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="eco-detail-left">
-                <div className="eco-detail-icon-box">
-                  <TechnologyIcon item={selectedTech.item} />
+              <div className="atlas-detail-left">
+                <div className="atlas-detail-icon-box">
+                  <TechnologyIcon item={selectedTech.item} size={52} />
                 </div>
                 <div>
                   <span
-                    className="eco-detail-domain-badge"
+                    className="atlas-detail-badge"
                     style={{
                       backgroundColor: selectedTech.domain.accent,
                       color: selectedTech.domain.textOnAccent,
@@ -178,15 +188,15 @@ export const Skills: React.FC = () => {
                   >
                     {selectedTech.domain.num} · {selectedTech.domain.title}
                   </span>
-                  <h4 className="eco-detail-name">{selectedTech.item.name}</h4>
+                  <h4 className="atlas-detail-name">{selectedTech.item.name}</h4>
                 </div>
               </div>
 
-              <p className="eco-detail-context">{selectedTech.item.context}</p>
+              <p className="atlas-detail-context">{selectedTech.item.context}</p>
 
-              <button type="button" className="eco-reset-btn" onClick={handleReset}>
+              <button type="button" className="atlas-reset-btn" onClick={handleReset}>
                 <RotateCcw size={13} />
-                <span>RETURN TO FULL ECOSYSTEM</span>
+                <span>RETURN TO ATLAS</span>
               </button>
             </motion.div>
           )}

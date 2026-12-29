@@ -1,17 +1,17 @@
-.eco-section {
+.atlas-section {
   background-color: var(--bg-ivory);
 }
 
-.eco-header {
+.atlas-header {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-end;
   gap: 1.5rem;
-  margin-bottom: 2.5rem;
+  margin-bottom: 1.75rem;
 }
 
-.eco-top-row {
+.atlas-top-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -19,7 +19,7 @@
   margin-bottom: 0.75rem;
 }
 
-.eco-evolving-badge {
+.atlas-evolving-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -31,201 +31,284 @@
   background-color: var(--bg-lavender);
 }
 
-.eco-pulse-dot {
+.atlas-pulse-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background-color: var(--cobalt);
 }
 
-.eco-supporting {
-  max-width: 64ch;
-  font-size: 1.02rem;
+.atlas-supporting {
+  max-width: 62ch;
+  font-size: 1.04rem;
   line-height: 1.6;
   color: var(--charcoal-soft);
 }
 
-.eco-header-actions {
+.atlas-header-right {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: 0.65rem;
 }
 
-.eco-explore-hint {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  color: var(--cobalt);
+.atlas-centerpiece-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  border: 2px solid var(--charcoal);
+  box-shadow: var(--shadow-brutal-sm);
 }
 
-.eco-reset-btn {
+.atlas-cp-name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 0.25rem 0.75rem;
+  background-color: var(--charcoal);
+  color: var(--bg-ivory);
+  width: 100%;
+  text-align: center;
+}
+
+.atlas-cp-sub {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  padding: 0.2rem 0.75rem;
+  background-color: var(--sunshine);
+  width: 100%;
+  text-align: center;
+}
+
+.atlas-reset-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
   font-family: var(--font-mono);
   font-size: 0.7rem;
   font-weight: 600;
-  padding: 0.4rem 0.75rem;
+  padding: 0.42rem 0.8rem;
   border: 1.5px solid var(--charcoal);
   background-color: var(--sunshine);
   box-shadow: 2px 2px 0 var(--charcoal);
 }
 
-/* Central Constellation Hub */
-.eco-universe-wrap {
+/* Domain Navigation */
+.atlas-domain-nav {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2.25rem;
 }
 
-.eco-central-hub {
-  display: flex;
-  flex-direction: column;
+.atlas-nav-pill {
+  display: inline-flex;
   align-items: center;
-  text-align: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.8rem;
+  border: 1.5px solid var(--charcoal);
+  background-color: var(--surface-elevated);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.eco-hub-name {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  padding: 0.35rem 1rem;
+.atlas-nav-pill--active {
   background-color: var(--charcoal);
   color: var(--bg-ivory);
 }
 
-.eco-hub-sub {
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.16em;
-  padding: 0.25rem 0.75rem;
-  border: 1.5px solid var(--charcoal);
-  border-top: none;
-  background-color: var(--sunshine);
-}
-
-.eco-constellation-lines {
-  width: 100%;
-  height: 52px;
-  display: block;
-}
-
-/* 5 Connected Domain Clusters */
-.eco-domains-grid {
+/* Asymmetric 12-Column Bento Exhibition */
+.atlas-bento-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 1.1rem;
-  align-items: stretch;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.65rem;
 }
 
-.eco-domain-cluster {
+.atlas-bento-grid--single {
+  grid-template-columns: 1fr;
+}
+
+.atlas-zone {
   border: 2px solid var(--charcoal);
-  border-top-width: 7px;
+  border-top-width: 8px;
   background-color: var(--surface-elevated);
-  box-shadow: var(--shadow-brutal-sm);
-  padding: 1.15rem;
+  box-shadow: var(--shadow-brutal);
+  padding: clamp(1.35rem, 2.6vw, 2rem);
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  transition: opacity 0.25s ease, transform 0.25s var(--ease-editorial), box-shadow 0.25s ease;
+  gap: 1.25rem;
 }
 
-.eco-domain-cluster--active {
-  transform: translate(-2px, -3px);
-  box-shadow: 6px 6px 0 var(--charcoal);
+.atlas-zone--scientific {
+  grid-column: span 7;
 }
 
-.eco-domain-cluster--subdued {
-  opacity: 0.48;
+.atlas-zone--aiml {
+  grid-column: span 5;
+  background-color: var(--bg-lavender);
 }
 
-.eco-domain-header-btn {
-  text-align: left;
+.atlas-zone--advanced {
+  grid-column: span 6;
+  background-color: var(--bg-lavender);
+}
+
+.atlas-zone--engineering {
+  grid-column: span 6;
+}
+
+.atlas-zone--infra {
+  grid-column: span 12;
+}
+
+.atlas-bento-grid--single .atlas-zone {
+  grid-column: span 1;
+}
+
+.atlas-zone-header {
   display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-}
-
-.eco-domain-top {
-  display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  align-items: flex-start;
+  gap: 1rem;
 }
 
-.eco-domain-num {
+.atlas-zone-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.atlas-zone-num {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 700;
-  padding: 0.2rem 0.45rem;
+  padding: 0.2rem 0.5rem;
   border: 1.5px solid var(--charcoal);
 }
 
-.eco-domain-motif {
+.atlas-zone-motif {
   font-family: var(--font-mono);
-  font-size: 0.58rem;
-  letter-spacing: 0.08em;
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
   color: var(--charcoal-muted);
 }
 
-.eco-domain-title {
+.atlas-zone-title {
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: clamp(1.65rem, 2.6vw, 2.15rem);
   font-weight: 800;
-  line-height: 1;
+  line-height: 0.98;
+  margin-bottom: 0.45rem;
 }
 
-.eco-domain-desc {
-  font-size: 0.82rem;
-  line-height: 1.48;
+.atlas-zone-desc {
+  font-size: 0.92rem;
+  line-height: 1.52;
   color: var(--charcoal-soft);
+  max-width: 54ch;
 }
 
-/* Technology Nodes */
-.eco-tech-nodes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  margin-top: auto;
-  padding-top: 0.75rem;
-  border-top: 1px dashed var(--border-subtle);
-}
-
-.eco-tech-node {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.42rem;
-  padding: 0.36rem 0.62rem;
+.atlas-expand-btn {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.32rem 0.65rem;
   border: 1.5px solid var(--charcoal);
   background-color: var(--bg-ivory);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--charcoal);
-  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
 }
 
-.eco-tech-node:hover {
-  box-shadow: 2px 2px 0 var(--charcoal);
+.atlas-illustration-box {
+  border: 1.5px solid var(--charcoal);
+  background-color: var(--bg-ivory);
+  padding: 0.55rem 0.75rem;
 }
 
-.eco-tech-node--active {
+.atlas-domain-svg {
+  width: 100%;
+  height: auto;
+  max-height: 92px;
+  display: block;
+}
+
+/* Large Brand Logo Stage */
+.atlas-logos-stage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: stretch;
+  margin-top: auto;
+}
+
+.atlas-brand-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.15rem;
+  min-width: 112px;
+  flex: 1 1 112px;
+  border: 1.5px solid var(--charcoal);
+  background-color: #FFFFFF;
+  box-shadow: 3px 3px 0 var(--charcoal);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.atlas-brand-tile--featured {
+  min-width: 138px;
+  flex: 1.35 1 138px;
+  padding: 1.15rem 1.25rem;
+}
+
+.atlas-brand-tile:hover {
+  background-color: var(--sunshine);
+  box-shadow: 5px 5px 0 var(--charcoal);
+}
+
+.atlas-brand-tile--active {
   background-color: var(--charcoal);
   color: var(--bg-ivory);
-  box-shadow: 3px 3px 0 var(--cobalt);
+  box-shadow: 5px 5px 0 var(--cobalt);
+}
+
+.atlas-brand-pedestal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 62px;
+}
+
+.atlas-brand-name {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-align: center;
 }
 
 .tech-brand-icon,
 .tech-concept-icon {
-  flex-shrink: 0;
   display: block;
+  object-fit: contain;
 }
 
-/* Selected Technology Detail Panel */
-.eco-detail-panel {
-  margin-top: 1.75rem;
-  padding: 1.25rem 1.5rem;
+.tech-typographic-mark {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--cobalt);
+}
+
+/* Detail Panel */
+.atlas-detail-panel {
+  margin-top: 2rem;
+  padding: 1.35rem 1.65rem;
   border: 2px solid var(--charcoal);
   background-color: var(--bg-lavender);
   box-shadow: var(--shadow-brutal);
@@ -236,63 +319,59 @@
   gap: 1.25rem;
 }
 
-.eco-detail-left {
+.atlas-detail-left {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
+  gap: 1rem;
 }
 
-.eco-detail-icon-box {
-  width: 44px;
-  height: 44px;
-  border: 1.5px solid var(--charcoal);
+.atlas-detail-icon-box {
+  width: 72px;
+  height: 72px;
+  border: 2px solid var(--charcoal);
   background-color: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 0.5rem;
 }
 
-.eco-detail-domain-badge {
+.atlas-detail-badge {
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.66rem;
   font-weight: 600;
   letter-spacing: 0.1em;
-  padding: 0.18rem 0.5rem;
+  padding: 0.2rem 0.55rem;
   border: 1px solid var(--charcoal);
   display: inline-block;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.3rem;
 }
 
-.eco-detail-name {
+.atlas-detail-name {
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: 1.75rem;
   font-weight: 800;
   text-transform: uppercase;
   line-height: 1;
 }
 
-.eco-detail-context {
+.atlas-detail-context {
   flex: 1;
   min-width: 240px;
-  font-size: 0.94rem;
+  font-size: 0.96rem;
   line-height: 1.55;
   color: var(--charcoal);
 }
 
-@media (max-width: 1180px) {
-  .eco-domains-grid {
-    grid-template-columns: repeat(2, 1fr);
+@media (max-width: 960px) {
+  .atlas-zone--scientific,
+  .atlas-zone--aiml,
+  .atlas-zone--advanced,
+  .atlas-zone--engineering,
+  .atlas-zone--infra {
+    grid-column: span 12;
   }
-  .eco-constellation-lines {
-    display: none;
-  }
-}
-
-@media (max-width: 680px) {
-  .eco-domains-grid {
-    grid-template-columns: 1fr;
-  }
-  .eco-header-actions {
+  .atlas-header-right {
     align-items: flex-start;
   }
 }
