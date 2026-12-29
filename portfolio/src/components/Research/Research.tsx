@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { RESEARCH_DIRECTIONS, ResearchTopicId } from './researchData';
+import { RESEARCH_DIRECTIONS, type ResearchTopicId } from './researchData';
 import { ResearchNavigator } from './ResearchNavigator';
 import { ScientificVisualisation } from './ScientificVisualisation';
 import './Research.css';

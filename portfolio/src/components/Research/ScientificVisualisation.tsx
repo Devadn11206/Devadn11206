@@ -1,6 +1,6 @@
 import React from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ResearchDirection } from './researchData';
+import type { ResearchDirection } from './researchData';
 import { FluidDynamicsVisual } from './FluidDynamicsVisual';
 import { PorousMediaVisual } from './PorousMediaVisual';
 import { WaveDynamicsVisual } from './WaveDynamicsVisual';

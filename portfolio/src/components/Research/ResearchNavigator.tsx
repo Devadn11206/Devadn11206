@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ResearchDirection, ResearchTopicId } from './researchData';
+import type { ResearchDirection, ResearchTopicId } from './researchData';
 
 interface ResearchNavigatorProps {
   directions: ResearchDirection[];
