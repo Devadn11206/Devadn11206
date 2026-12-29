@@ -7,9 +7,9 @@ export const KineticNameReveal: React.FC = () => {
       <div className="intro-kinetic-mask">
         <motion.span
           className="intro-kinetic-serif"
-          initial={{ y: '105%', rotate: 2 }}
+          initial={{ y: '108%', rotate: 2 }}
           animate={{ y: '0%', rotate: 0 }}
-          transition={{ duration: 0.85, delay: 0.95, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.85, delay: 1.7, ease: [0.22, 1, 0.36, 1] }}
         >
           D.
         </motion.span>
@@ -18,9 +18,9 @@ export const KineticNameReveal: React.FC = () => {
       <div className="intro-kinetic-mask">
         <motion.span
           className="intro-kinetic-sans"
-          initial={{ y: '105%', letterSpacing: '0.08em' }}
+          initial={{ y: '108%', letterSpacing: '0.08em' }}
           animate={{ y: '0%', letterSpacing: '-0.035em' }}
-          transition={{ duration: 0.95, delay: 1.12, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.95, delay: 1.88, ease: [0.22, 1, 0.36, 1] }}
         >
           DEVANANDU
         </motion.span>
@@ -30,7 +30,7 @@ export const KineticNameReveal: React.FC = () => {
         className="intro-vertical-rail"
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 0.65, y: 0 }}
-        transition={{ duration: 0.75, delay: 1.35, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.75, delay: 2.15, ease: [0.22, 1, 0.36, 1] }}
       >
         SCIENTIFIC ML · COMPUTATIONAL MATH
       </motion.span>
