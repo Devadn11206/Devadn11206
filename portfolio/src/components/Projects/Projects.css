@@ -135,6 +135,72 @@
   display: block;
 }
 
+/* SciAgent Interactive Agentic Workflow */
+.sciagent-interactive {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--bg-ivory);
+}
+
+.sciagent-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.85rem;
+  border-bottom: 1.5px solid var(--charcoal);
+  background-color: var(--bg-lavender);
+}
+
+.sciagent-bar-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.sciagent-bar-btns {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.sciagent-ctrl {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  padding: 0.22rem 0.55rem;
+  border: 1.5px solid var(--charcoal);
+  background-color: var(--bg-ivory);
+}
+
+.sciagent-ctrl--active {
+  background-color: var(--cobalt);
+  color: #FFFFFF;
+}
+
+.sciagent-telemetry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.85rem;
+  border-top: 1.5px solid var(--charcoal);
+  background-color: var(--sunshine);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+}
+
+.sciagent-tel-tag {
+  font-weight: 700;
+  color: var(--charcoal);
+}
+
+.sciagent-tel-desc {
+  color: var(--charcoal-soft);
+}
+
 .proj-exhibit-body {
   padding: clamp(1.5rem, 3vw, 2.25rem);
   display: flex;

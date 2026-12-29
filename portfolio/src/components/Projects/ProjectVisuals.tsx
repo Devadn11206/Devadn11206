@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import type { ProjectId } from './projectsData';
+import { SciAgentInteractiveVisual } from './SciAgentInteractiveVisual';
 
 interface ProjectVisualProps {
   id: ProjectId;
@@ -14,26 +15,7 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ id, mouse }) => {
 
   switch (id) {
     case 'sciagent':
-      // Mathematical wave + neural discovery pipeline
-      return (
-        <svg viewBox="0 0 440 250" fill="none" className="proj-svg" aria-hidden="true">
-          <rect width="440" height="250" fill="#F4F0E6" />
-          <line x1="24" y1="125" x2="416" y2="125" stroke="#292929" strokeOpacity="0.2" strokeDasharray="4 4" />
-          <motion.g style={{ x: px, y: py }}>
-            <path d="M 28 125 Q 100 45, 172 125 T 316 125 T 412 125" stroke="#244BFF" strokeWidth="3" />
-            <path d="M 28 125 Q 112 195, 196 125 T 364 125" stroke="#FF593D" strokeWidth="2.2" strokeDasharray="5 4" />
-            <circle cx="100" cy="85" r="7" fill="#E8F044" stroke="#292929" strokeWidth="1.6" />
-            <circle cx="244" cy="165" r="7" fill="#A7E8CE" stroke="#292929" strokeWidth="1.6" />
-            <rect x="306" y="42" width="106" height="36" fill="#244BFF" stroke="#292929" strokeWidth="1.6" />
-            <text x="318" y="64" fontFamily="JetBrains Mono, monospace" fontSize="10" fill="#FFFFFF">
-              L_PDE + SYMPY
-            </text>
-          </motion.g>
-          <text x="24" y="34" fontFamily="JetBrains Mono, monospace" fontSize="10" fill="#292929">
-            DISCOVERY WORKFLOW · PINN + SOLVER
-          </text>
-        </svg>
-      );
+      return <SciAgentInteractiveVisual mouse={mouse} />;
 
     case 'fedmedvision':
       // Six interconnected hospital nodes + central aggregator
