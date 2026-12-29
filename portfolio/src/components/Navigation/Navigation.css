@@ -43,18 +43,27 @@
 .nav-links {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: clamp(0.9rem, 2.2vw, 2rem);
+  flex-wrap: nowrap;
+  gap: clamp(0.55rem, 1.05vw, 1.05rem);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.nav-links::-webkit-scrollbar {
+  display: none;
 }
 
 .nav-link {
   position: relative;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.69rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   color: var(--charcoal);
   padding-block: 0.2rem;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .nav-link-line {
@@ -82,16 +91,18 @@
 .nav-replay-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.3rem;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   color: var(--charcoal);
-  padding: 0.32rem 0.65rem;
+  padding: 0.28rem 0.55rem;
   border: 1.5px solid var(--charcoal);
   background-color: var(--sunshine);
   box-shadow: 2px 2px 0 var(--charcoal);
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 

@@ -5,9 +5,14 @@ import { PERSONAL_INFO } from '../../data/portfolioData';
 import './Navigation.css';
 
 const NAV_ITEMS = [
-  { label: 'WORK', href: '#projects', id: 'projects' },
-  { label: 'RESEARCH', href: '#research', id: 'research' },
   { label: 'ABOUT', href: '#about', id: 'about' },
+  { label: 'RESEARCH', href: '#research', id: 'research' },
+  { label: 'PAPERS', href: '#publications', id: 'publications' },
+  { label: 'WORK', href: '#projects', id: 'projects' },
+  { label: 'EXPERIENCE', href: '#experience', id: 'experience' },
+  { label: 'SKILLS', href: '#skills', id: 'skills' },
+  { label: 'HONORS', href: '#achievements', id: 'achievements' },
+  { label: 'GERMANY', href: '#next-chapter', id: 'next-chapter' },
   { label: 'CONTACT', href: '#contact', id: 'contact' },
 ];
 
@@ -38,7 +43,17 @@ export const Navigation: React.FC<NavigationProps> = ({
   }, []);
 
   useEffect(() => {
-    const ids = ['about', 'research', 'projects', 'contact'];
+    const ids = [
+      'about',
+      'research',
+      'publications',
+      'projects',
+      'experience',
+      'skills',
+      'achievements',
+      'next-chapter',
+      'contact',
+    ];
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
