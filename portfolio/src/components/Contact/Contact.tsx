@@ -1,10 +1,26 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Check, Copy } from 'lucide-react';
 import { PERSONAL_INFO } from '../../data/portfolioData';
 import './Contact.css';
 
+const GMAIL_COMPOSE_URL = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+  PERSONAL_INFO.email
+)}&su=${encodeURIComponent('Collaboration / Inquiry from Portfolio')}`;
+
 export const Contact: React.FC = () => {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PERSONAL_INFO.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
+
   return (
     <section id="contact" className="section contact-section">
       <div className="container">
@@ -22,11 +38,26 @@ export const Contact: React.FC = () => {
           </h2>
 
           <div className="contact-links">
-            <a href={`mailto:${PERSONAL_INFO.email}`} className="contact-pill contact-pill--primary">
+            <a
+              href={GMAIL_COMPOSE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact-pill contact-pill--primary"
+            >
               <img src="https://cdn.simpleicons.org/gmail/FFFFFF" alt="" width={18} height={18} />
               <span>{PERSONAL_INFO.email}</span>
               <ArrowUpRight size={16} />
             </a>
+
+            <button
+              type="button"
+              className="contact-pill"
+              onClick={handleCopyEmail}
+              aria-label="Copy email address"
+            >
+              {copied ? <Check size={16} /> : <Copy size={16} />}
+              <span>{copied ? 'Copied!' : 'Copy Email'}</span>
+            </button>
 
             <a
               href={PERSONAL_INFO.github}

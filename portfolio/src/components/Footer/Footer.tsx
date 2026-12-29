@@ -33,9 +33,11 @@ const SOCIAL_LINKS = [
   },
   {
     name: 'Email',
-    href: `mailto:${PERSONAL_INFO.email}`,
+    href: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+      PERSONAL_INFO.email
+    )}&su=${encodeURIComponent('Collaboration / Inquiry from Portfolio')}`,
     iconSrc: 'https://cdn.simpleicons.org/gmail/EA4335',
-    external: false,
+    external: true,
   },
 ];
 
@@ -124,7 +126,14 @@ export const Footer: React.FC = () => {
               something meaningful, let&apos;s connect.
             </p>
             <div className="footer-actions-row">
-              <a href={`mailto:${PERSONAL_INFO.email}`} className="footer-contact-cta">
+              <a
+                href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+                  PERSONAL_INFO.email
+                )}&su=${encodeURIComponent('Collaboration / Inquiry from Portfolio')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-contact-cta"
+              >
                 <span>CONTACT ME</span>
                 <ArrowUpRight size={16} />
               </a>
