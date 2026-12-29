@@ -687,12 +687,7 @@
   color: #FFFFFF;
 }
 
-@media (max-width: 960px) {
-  .os-canvas {
-    grid-template-columns: 1fr;
-    overflow-y: auto;
-  }
-  .os-left-rail {
+.os-left-rail {
   display: flex;
   flex-direction: column;
   gap: 1rem;
