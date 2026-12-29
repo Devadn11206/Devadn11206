@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import type { ProjectId } from './projectsData';
 import { SciAgentInteractiveVisual } from './SciAgentInteractiveVisual';
 import { FedMedInteractiveVisual } from './FedMedInteractiveVisual';
+import { AwiInteractiveVisual } from './AwiInteractiveVisual';
 
 interface ProjectVisualProps {
   id: ProjectId;
@@ -22,38 +23,7 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ id, mouse }) => {
       return <FedMedInteractiveVisual mouse={mouse} />;
 
     case 'awi':
-      // Top-down warehouse map with dynamic obstacles and robot paths
-      return (
-        <svg viewBox="0 0 440 250" fill="none" className="proj-svg" aria-hidden="true">
-          <rect width="440" height="250" fill="#F4F0E6" />
-          {[60, 120, 180].map((y) => (
-            <line key={y} x1="28" y1={y} x2="412" y2={y} stroke="#292929" strokeOpacity="0.16" />
-          ))}
-          {[100, 180, 260, 340].map((x) => (
-            <line key={x} x1={x} y1="36" x2={x} y2="218" stroke="#292929" strokeOpacity="0.16" />
-          ))}
-          {/* Warehouse shelves */}
-          <rect x="115" y="72" width="50" height="36" fill="#292929" />
-          <rect x="275" y="72" width="50" height="36" fill="#292929" />
-          <rect x="195" y="134" width="50" height="36" fill="#FF593D" stroke="#292929" strokeWidth="1.6" />
-          {/* Robot planned paths */}
-          <path d="M 48 54 L 180 54 L 180 120 L 380 120" stroke="#244BFF" strokeWidth="2.8" strokeDasharray="6 4" />
-          <path d="M 48 196 L 260 196 L 260 146 L 380 146" stroke="#292929" strokeWidth="2.4" />
-          <motion.circle
-            cx="180"
-            cy="120"
-            r="10"
-            fill="#E8F044"
-            stroke="#292929"
-            strokeWidth="2"
-            style={{ x: px, y: py }}
-          />
-          <circle cx="260" cy="146" r="10" fill="#A7E8CE" stroke="#292929" strokeWidth="2" />
-          <text x="28" y="28" fontFamily="JetBrains Mono, monospace" fontSize="10" fill="#292929">
-            WAREHOUSE GRID · A* + DOUBLE DQN
-          </text>
-        </svg>
-      );
+      return <AwiInteractiveVisual mouse={mouse} />;
 
     case 'ragx':
       // Knowledge graph + hybrid retrieval pathways
