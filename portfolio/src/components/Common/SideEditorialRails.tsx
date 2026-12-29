@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
-import { FileText, Moon, Sun, ArrowUp } from 'lucide-react';
+import { FileText, Moon, Sun, ArrowUp, Search } from 'lucide-react';
 import './SideEditorialRails.css';
 
 interface SideEditorialRailsProps {
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
   onOpenCV: () => void;
+  onOpenPalette: () => void;
 }
 
 const CHAPTERS = [
@@ -26,6 +27,7 @@ export const SideEditorialRails: React.FC<SideEditorialRailsProps> = ({
   theme,
   onToggleTheme,
   onOpenCV,
+  onOpenPalette,
 }) => {
   const reduced = useReducedMotion();
   const [scrollPct, setScrollPct] = useState(0);
@@ -105,6 +107,16 @@ export const SideEditorialRails: React.FC<SideEditorialRailsProps> = ({
 
       {/* 3. Right-Edge Quick Rail */}
       <aside className="right-quick-rail" aria-label="Quick actions">
+        <button
+          type="button"
+          className="quick-rail-btn"
+          onClick={onOpenPalette}
+          title="Command Palette (Ctrl + K)"
+          aria-label="Open Command Palette"
+        >
+          <Search size={14} />
+          <span>⌘K</span>
+        </button>
         <button
           type="button"
           className="quick-rail-btn"

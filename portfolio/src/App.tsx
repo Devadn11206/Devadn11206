@@ -7,6 +7,7 @@ import { Hero } from './components/Hero/Hero';
 import { SectionDivider } from './components/Common/DigitalGardenDecor';
 import { CVModal } from './components/CV/CVModal';
 import { SideEditorialRails } from './components/Common/SideEditorialRails';
+import { CommandPalette } from './components/Common/CommandPalette';
 
 const About = lazy(() => import('./components/About/About').then((m) => ({ default: m.About })));
 const Research = lazy(() => import('./components/Research/Research').then((m) => ({ default: m.Research })));
@@ -33,6 +34,18 @@ const THEME_STORAGE_KEY = 'dev_portfolio_theme';
 export function App() {
   const [showIntro, setShowIntro] = useState<boolean>(true);
   const [cvOpen, setCvOpen] = useState<boolean>(false);
+  const [paletteOpen, setPaletteOpen] = useState<boolean>(false);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     if (typeof window === 'undefined') return 'light';
     return window.localStorage.getItem(THEME_STORAGE_KEY) === 'dark' ? 'dark' : 'light';
@@ -93,6 +106,17 @@ export function App() {
               theme={theme}
               onToggleTheme={handleToggleTheme}
               onOpenCV={() => setCvOpen(true)}
+              onOpenPalette={() => setPaletteOpen(true)}
+            />
+            <CommandPalette
+              open={paletteOpen}
+              onClose={() => setPaletteOpen(false)}
+              onOpenCV={() => setCvOpen(true)}
+              onToggleTheme={handleToggleTheme}
+              theme={theme}
+              onToggleCursor={handleToggleCursor}
+              cursorEnabled={cursorEnabled}
+              onReplayIntro={handleReplayIntro}
             />
             <CVModal open={cvOpen} onClose={() => setCvOpen(false)} />
             <main>
