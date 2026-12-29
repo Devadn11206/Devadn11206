@@ -171,8 +171,10 @@ Undergraduate **B.E. CSE (AI & ML)** researcher and AI/ML engineer at **Chennai 
 ## `05` · GITHUB ANALYTICS
 
 <div align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=Devadn11206&show_icons=true&hide_border=true&bg_color=0D1117&title_color=A7E8CE&icon_color=E8F044&text_color=CBD5E1&ring_color=244BFF" alt="Devadn11206 GitHub Stats" height="170" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Devadn11206&layout=compact&hide_border=true&bg_color=0D1117&title_color=A7E8CE&text_color=CBD5E1" alt="Devadn11206 Top Languages" height="170" />
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Devadn11206&theme=github_dark" alt="Devadn11206 Profile Summary" />
+  <br /><br />
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=Devadn11206&theme=github_dark" alt="Devadn11206 GitHub Stats" height="195" />
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=Devadn11206&theme=github_dark" alt="Devadn11206 Top Languages" height="195" />
   <br /><br />
   <img src="https://streak-stats.demolab.com?user=Devadn11206&hide_border=true&background=0D1117&ring=244BFF&fire=FF593D&currStreakLabel=A7E8CE&sideLabels=CBD5E1&currStreakNum=F8FAFC&sideNums=F8FAFC&dates=64748B" alt="Devadn11206 Contribution Streak" />
 </div>
