@@ -106,3 +106,24 @@
   color: #F4F0E6;
   background-color: #18191E;
 }
+
+[data-theme='dark'] .atlas-brand-tile,
+[data-theme='dark'] .atlas-mini-tile {
+  background-color: #232732;
+  color: #F4F0E6;
+}
+
+[data-theme='dark'] .atlas-brand-tile:hover,
+[data-theme='dark'] .atlas-mini-tile:hover {
+  background-color: var(--sunshine);
+  color: #18191E;
+}
+
+[data-theme='dark'] .pub-intro-bg-num {
+  -webkit-text-stroke: 1.5px rgba(244, 240, 230, 0.16);
+}
+
+[data-theme='dark'] ::selection {
+  background-color: var(--sunshine);
+  color: #18191E;
+}
