@@ -2,11 +2,14 @@ import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { EXPERIENCE_ENTRIES } from './experienceData';
 import { ExperienceItem } from './ExperienceItem';
+import { ExperienceDetailModal } from './ExperienceDetailModal';
 import './Experience.css';
 
 export const Experience: React.FC = () => {
-  const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [selectedIdx, setSelectedIdx] = useState<number | null>(null);
   const reduced = useReducedMotion();
+
+  const activeEntry = selectedIdx !== null ? EXPERIENCE_ENTRIES[selectedIdx] : null;
 
   return (
     <section id="experience" className="section experience-section">
@@ -40,14 +43,28 @@ export const Experience: React.FC = () => {
               key={entry.id}
               entry={entry}
               index={index}
-              expanded={expandedId === entry.id}
-              onToggle={() =>
-                setExpandedId((prev) => (prev === entry.id ? null : entry.id))
-              }
+              onSelect={() => setSelectedIdx(index)}
             />
           ))}
         </div>
       </div>
+
+      <ExperienceDetailModal
+        entry={activeEntry}
+        onClose={() => setSelectedIdx(null)}
+        onPrev={() =>
+          setSelectedIdx((prev) =>
+            prev === null
+              ? 0
+              : (prev - 1 + EXPERIENCE_ENTRIES.length) % EXPERIENCE_ENTRIES.length
+          )
+        }
+        onNext={() =>
+          setSelectedIdx((prev) =>
+            prev === null ? 0 : (prev + 1) % EXPERIENCE_ENTRIES.length
+          )
+        }
+      />
     </section>
   );
 };

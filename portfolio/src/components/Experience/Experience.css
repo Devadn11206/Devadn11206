@@ -195,37 +195,121 @@
   color: var(--charcoal-muted);
 }
 
-.exp-expand-cue {
+.exp-inspect-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.35rem;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 600;
+  padding: 0.38rem 0.75rem;
+  background-color: var(--sunshine);
+  border: 1.5px solid var(--charcoal);
   color: var(--charcoal);
 }
 
-/* Expanded Drawer */
-.exp-expanded-drawer {
-  overflow: hidden;
-  border-top: 1.5px solid var(--charcoal);
-  background-color: var(--surface-elevated);
+/* Experience Detail Modal */
+.exp-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background-color: rgba(41, 41, 41, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
 }
 
-.exp-drawer-inner {
-  padding: 1rem 1.75rem;
+.exp-modal-sheet {
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: var(--bg-ivory);
+  border: 2px solid var(--charcoal);
+  box-shadow: 10px 10px 0 var(--charcoal);
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+}
+
+.exp-modal-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1.5px solid var(--charcoal);
+}
+
+.exp-modal-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.exp-modal-step-btn,
+.exp-modal-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.35rem 0.65rem;
+  border: 1.5px solid var(--charcoal);
+  background-color: var(--bg-lavender);
+}
+
+.exp-modal-ref {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--charcoal-muted);
+}
+
+.exp-modal-identity {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.85rem;
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1.5px solid var(--charcoal);
 }
 
-.exp-drawer-label {
+.exp-modal-org {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.04;
+  margin-top: 0.55rem;
+  margin-bottom: 0.25rem;
+}
+
+.exp-modal-role {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--cobalt);
+}
+
+.exp-modal-section {
+  margin-bottom: 1.4rem;
+}
+
+.exp-modal-section h4 {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
   letter-spacing: 0.14em;
-  color: var(--charcoal-muted);
+  color: var(--cobalt);
+  margin-bottom: 0.5rem;
+}
+
+.exp-modal-desc {
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--charcoal-soft);
 }
 
 .exp-drawer-pills {
