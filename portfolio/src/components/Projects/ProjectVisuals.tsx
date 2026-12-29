@@ -2,6 +2,7 @@ import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import type { ProjectId } from './projectsData';
 import { SciAgentInteractiveVisual } from './SciAgentInteractiveVisual';
+import { FedMedInteractiveVisual } from './FedMedInteractiveVisual';
 
 interface ProjectVisualProps {
   id: ProjectId;
@@ -18,56 +19,7 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ id, mouse }) => {
       return <SciAgentInteractiveVisual mouse={mouse} />;
 
     case 'fedmedvision':
-      // Six interconnected hospital nodes + central aggregator
-      return (
-        <svg viewBox="0 0 440 250" fill="none" className="proj-svg" aria-hidden="true">
-          <rect width="440" height="250" fill="#F4F0E6" />
-          <circle cx="220" cy="128" r="82" stroke="#292929" strokeOpacity="0.25" strokeDasharray="5 5" />
-          {[0, 60, 120, 180, 240, 300].map((deg, i) => {
-            const rad = (deg * Math.PI) / 180;
-            const nx = 220 + Math.cos(rad) * 82;
-            const ny = 128 + Math.sin(rad) * 82;
-            return (
-              <g key={deg}>
-                <line x1="220" y1="128" x2={nx} y2={ny} stroke="#292929" strokeWidth="1.4" />
-                <circle
-                  cx={nx}
-                  cy={ny}
-                  r="14"
-                  fill={i % 2 === 0 ? '#A7E8CE' : '#E8F044'}
-                  stroke="#292929"
-                  strokeWidth="1.8"
-                />
-                <text
-                  x={nx - 7}
-                  y={ny + 4}
-                  fontFamily="JetBrains Mono, monospace"
-                  fontSize="9"
-                  fontWeight="700"
-                  fill="#292929"
-                >
-                  H{i + 1}
-                </text>
-              </g>
-            );
-          })}
-          <motion.circle
-            cx="220"
-            cy="128"
-            r="24"
-            fill="#244BFF"
-            stroke="#292929"
-            strokeWidth="2"
-            style={{ x: px * 0.5, y: py * 0.5 }}
-          />
-          <text x="206" y="132" fontFamily="JetBrains Mono, monospace" fontSize="9" fill="#FFFFFF">
-            FED-AGG
-          </text>
-          <text x="24" y="28" fontFamily="JetBrains Mono, monospace" fontSize="10" fill="#292929">
-            6 SIMULATED HOSPITALS · DP SHIELD
-          </text>
-        </svg>
-      );
+      return <FedMedInteractiveVisual mouse={mouse} />;
 
     case 'awi':
       // Top-down warehouse map with dynamic obstacles and robot paths
