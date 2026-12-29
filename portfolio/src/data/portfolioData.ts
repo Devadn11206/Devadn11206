@@ -45,6 +45,8 @@ export const PERSONAL_INFO = {
   email: 'ddevanandu003@gmail.com',
   github: 'https://github.com/Devadn11206',
   linkedin: 'https://www.linkedin.com/in/ddevanandu003/',
+  googleScholar: 'https://scholar.google.com/citations?user=j57ChuwAAAAJ&hl=en&authuser=2',
+  orcid: 'https://orcid.org/0009-0004-2392-1870',
   headline: 'Exploring the intersection of intelligence, mathematics and computation.',
   subheadline:
     'I build intelligent systems, explore scientific machine learning, and investigate computational approaches to complex mathematical problems.',

@@ -123,11 +123,23 @@
   border-top: 1.5px solid var(--charcoal);
 }
 
+.footer-signature-img {
+  width: clamp(190px, 24vw, 270px);
+  height: auto;
+  display: block;
+  margin-bottom: 0.5rem;
+  mix-blend-mode: multiply;
+}
+
 .footer-signature-row {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  margin-bottom: 0.35rem;
+}
+
+.footer-social-icon {
+  display: block;
+  object-fit: contain;
 }
 
 .footer-sig-dot {

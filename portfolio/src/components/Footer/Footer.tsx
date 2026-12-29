@@ -1,9 +1,43 @@
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, Code2, Briefcase, Mail } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { PERSONAL_INFO } from '../../data/portfolioData';
 import { FooterBotanicals } from './FooterBotanicals';
+import signatureImg from './assets/signature.png';
 import './Footer.css';
+
+const SOCIAL_LINKS = [
+  {
+    name: 'GitHub',
+    href: PERSONAL_INFO.github,
+    iconSrc: 'https://cdn.simpleicons.org/github/181717',
+    external: true,
+  },
+  {
+    name: 'LinkedIn',
+    href: PERSONAL_INFO.linkedin,
+    isLinkedIn: true,
+    external: true,
+  },
+  {
+    name: 'Google Scholar',
+    href: PERSONAL_INFO.googleScholar,
+    iconSrc: 'https://cdn.simpleicons.org/googlescholar/4285F4',
+    external: true,
+  },
+  {
+    name: 'ORCID',
+    href: PERSONAL_INFO.orcid,
+    iconSrc: 'https://cdn.simpleicons.org/orcid/A6CE39',
+    external: true,
+  },
+  {
+    name: 'Email',
+    href: `mailto:${PERSONAL_INFO.email}`,
+    iconSrc: 'https://cdn.simpleicons.org/gmail/EA4335',
+    external: false,
+  },
+];
 
 export const Footer: React.FC = () => {
   const [topHovered, setTopHovered] = useState(false);
@@ -18,7 +52,6 @@ export const Footer: React.FC = () => {
       <FooterBotanicals />
 
       <div className="container footer-container">
-        {/* Top Archival Cue */}
         <div className="footer-top-cue">
           <span className="footer-end-tag">THE END? NOT REALLY.</span>
           <button
@@ -54,7 +87,6 @@ export const Footer: React.FC = () => {
           </button>
         </div>
 
-        {/* Large Closing Statement */}
         <motion.div
           className="footer-statement-block"
           initial={reduced ? false : { opacity: 0, y: 22 }}
@@ -72,25 +104,17 @@ export const Footer: React.FC = () => {
           </p>
         </motion.div>
 
-        {/* Personal Signature & Contact Invitation */}
         <div className="footer-middle-grid">
           <div className="footer-signature-area">
+            <img
+              src={signatureImg}
+              alt="D. Devanandu signature"
+              className="footer-signature-img"
+            />
             <div className="footer-signature-row">
               <span className="footer-sig-dot" />
               <span className="footer-sig-name">D. DEVANANDU</span>
             </div>
-            <svg className="footer-sig-stroke" viewBox="0 0 260 16" fill="none" aria-hidden="true">
-              <motion.path
-                d="M 2 10 Q 90 2, 180 9 T 258 7"
-                stroke="#244BFF"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                initial={reduced ? false : { pathLength: 0 }}
-                whileInView={{ pathLength: 1 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-              />
-            </svg>
           </div>
 
           <div className="footer-invitation">
@@ -105,42 +129,33 @@ export const Footer: React.FC = () => {
                 <ArrowUpRight size={16} />
               </a>
 
-              <nav className="footer-social-links" aria-label="Social Links">
-                <a
-                  href={PERSONAL_INFO.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="footer-social-link"
-                  aria-label="GitHub"
-                >
-                  <Code2 size={16} />
-                  <span>GitHub</span>
-                </a>
-                <a
-                  href={PERSONAL_INFO.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="footer-social-link"
-                  aria-label="LinkedIn"
-                >
-                  <Briefcase size={16} />
-                  <span>LinkedIn</span>
-                </a>
-                <a
-                  href={`mailto:${PERSONAL_INFO.email}`}
-                  className="footer-social-link"
-                  aria-label="Email"
-                >
-                  <Mail size={16} />
-                  <span>Email</span>
-                </a>
+              <nav className="footer-social-links" aria-label="Academic and Social Links">
+                {SOCIAL_LINKS.map((item) => (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    target={item.external ? '_blank' : undefined}
+                    rel={item.external ? 'noopener noreferrer' : undefined}
+                    className="footer-social-link"
+                    aria-label={item.name}
+                    title={item.name}
+                  >
+                    {item.isLinkedIn ? (
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="#0A66C2" aria-hidden="true">
+                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                      </svg>
+                    ) : (
+                      <img src={item.iconSrc} alt="" width={18} height={18} className="footer-social-icon" />
+                    )}
+                    <span>{item.name}</span>
+                  </a>
+                ))}
               </nav>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Bottom Strip */}
       <div className="footer-bottom-strip">
         <div className="container footer-bottom-inner">
           <span>© 2026 {PERSONAL_INFO.name}.</span>
