@@ -6,6 +6,7 @@ import { Navigation } from './components/Navigation/Navigation';
 import { Hero } from './components/Hero/Hero';
 import { SectionDivider } from './components/Common/DigitalGardenDecor';
 import { CVModal } from './components/CV/CVModal';
+import { SideEditorialRails } from './components/Common/SideEditorialRails';
 
 const About = lazy(() => import('./components/About/About').then((m) => ({ default: m.About })));
 const Research = lazy(() => import('./components/Research/Research').then((m) => ({ default: m.Research })));
@@ -87,6 +88,11 @@ export function App() {
               onReplayIntro={handleReplayIntro}
               cursorEnabled={cursorEnabled}
               onToggleCursor={handleToggleCursor}
+              theme={theme}
+              onToggleTheme={handleToggleTheme}
+              onOpenCV={() => setCvOpen(true)}
+            />
+            <SideEditorialRails
               theme={theme}
               onToggleTheme={handleToggleTheme}
               onOpenCV={() => setCvOpen(true)}

@@ -1,0 +1,170 @@
+.side-rails-layer {
+  pointer-events: none;
+}
+
+/* Hidden below 1360px so side gutters never overlap the 1300px container */
+@media (max-width: 1360px) {
+  .side-rails-layer {
+    display: none;
+  }
+}
+
+/* 1. Left-Edge Chapter Ruler */
+.left-chapter-ruler {
+  position: fixed;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 42;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  pointer-events: auto;
+}
+
+.ruler-track {
+  position: relative;
+  width: 2px;
+  height: 230px;
+  background-color: var(--border-subtle);
+}
+
+.ruler-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: var(--cobalt);
+  transition: height 0.1s linear;
+}
+
+.ruler-ticks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.ruler-tick {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: none;
+  border: none;
+  padding: 0.12rem 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--charcoal-muted);
+  cursor: pointer;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.ruler-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-ivory);
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.ruler-label {
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  letter-spacing: 0.08em;
+}
+
+.ruler-tick:hover .ruler-label,
+.ruler-tick.is-active .ruler-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.ruler-tick.is-active {
+  color: var(--charcoal);
+}
+
+.ruler-tick.is-active .ruler-dot {
+  background-color: var(--sunshine);
+  transform: scale(1.3);
+}
+
+/* 2. Notebook Marginalia */
+.side-marginalia {
+  position: fixed;
+  z-index: 30;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  color: var(--charcoal-muted);
+  writing-mode: vertical-rl;
+  user-select: none;
+  opacity: 0.72;
+}
+
+.side-marginalia--left {
+  left: 1rem;
+  bottom: 1.5rem;
+}
+
+.side-marginalia--right {
+  right: 1rem;
+  top: 6.5rem;
+}
+
+/* 3. Right-Edge Quick Rail */
+.right-quick-rail {
+  position: fixed;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 42;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  pointer-events: auto;
+}
+
+.quick-rail-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.18rem;
+  width: 38px;
+  min-height: 38px;
+  padding: 0.35rem 0.25rem;
+  background-color: var(--bg-cream);
+  color: var(--charcoal);
+  border: 1.5px solid var(--border-strong);
+  box-shadow: 2px 2px 0 var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.quick-rail-btn:hover {
+  background-color: var(--sunshine);
+  color: #18191e;
+  transform: translate(-1px, -1px);
+}
+
+/* 4. Circular Editorial Stamp */
+.right-editorial-stamp {
+  position: fixed;
+  right: 1rem;
+  bottom: 1.5rem;
+  z-index: 35;
+  pointer-events: none;
+}
+
+.stamp-ring-text {
+  font-family: var(--font-mono);
+  font-size: 7.4px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+  fill: var(--charcoal);
+}
