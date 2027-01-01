@@ -152,7 +152,7 @@ Undergraduate **B.E. CSE (AI & ML)** researcher and AI/ML engineer at **Chennai 
 | Year | Title | Journal | Status |
 | :--- | :--- | :--- | :--- |
 | **2026** | *Analysis of nonlinear Schrödinger equations with anticubic nonlinearity in optical fiber systems via physics informed neural network (PINN)* | **Chaos, Solitons & Fractals** (Elsevier) | [Published · DOI ↗](https://doi.org/10.1016/j.chaos.2026.119133) |
-| **2026** | *Physics-Informed Neural Networks for Higher-Order Nonlinear Schrödinger Equations: Quantitative Analysis of Activation Functions and Wave Evolution* | **Modern Physics Letters B** (World Scientific) | [Accepted · DOI ↗](https://doi.org/10.1142/S021798492650291X) |
+| **2026** | *Physics-Informed Neural Networks for Higher-Order Nonlinear Schrödinger Equations: Quantitative Analysis of Activation Functions and Wave Evolution* | **Modern Physics Letters B** (World Scientific) | [Published · DOI ↗](https://doi.org/10.1142/S021798492650291X) |
 
 ### Experience & Recognition
 

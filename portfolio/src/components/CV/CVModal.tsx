@@ -166,7 +166,7 @@ export const CVModal: React.FC<CVModalProps> = ({ open, onClose }) => {
                 A. Muniyappan, <strong>D. Devanandu</strong>, M. Mubeen Tajudeen, R. Samidurai, K. Asmiya
                 Banu, Kottakkaran Sooppy Nisar. &ldquo;Physics-Informed Neural Networks for Higher-Order
                 Nonlinear Schrödinger Equations: Quantitative Analysis of Activation Functions and Wave
-                Evolution.&rdquo; <em>Modern Physics Letters B</em> (World Scientific), accepted, 2026.{' '}
+                Evolution.&rdquo; <em>Modern Physics Letters B</em> (World Scientific), published, 2026.{' '}
                 <a href="https://doi.org/10.1142/S021798492650291X" target="_blank" rel="noreferrer">
                   doi:10.1142/S021798492650291X <ExternalLink size={11} className="no-print" />
                 </a>

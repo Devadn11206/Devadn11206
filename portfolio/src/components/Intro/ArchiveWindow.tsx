@@ -22,7 +22,7 @@ export const ArchiveWindow: React.FC = () => {
         <div className="os-archive-entry os-archive-entry--with-cover">
           <img src={mplbCover} alt="Modern Physics Letters B cover" className="os-archive-cover" />
           <div>
-            <span className="os-status-tag os-status-tag--acc">ACCEPTED · 2026</span>
+            <span className="os-status-tag os-status-tag--pub">PUBLISHED · 2026</span>
             <p className="os-archive-title">
               Physics-Informed Neural Networks for Higher-Order Nonlinear Schrödinger Equations:
               Quantitative Analysis of Activation Functions and Wave Evolution.

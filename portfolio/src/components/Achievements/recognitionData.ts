@@ -63,7 +63,7 @@ export const RECOGNITION_PUBLICATIONS: RecognitionPublication[] = [
     journal: 'Modern Physics Letters B',
     publisher: 'World Scientific',
     year: '2026',
-    status: 'Accepted',
+    status: 'Published',
     doi: 'https://doi.org/10.1142/S021798492650291X',
     coverSrc: mplbCover,
     publisherLogoSrc: worldScientificLogo,

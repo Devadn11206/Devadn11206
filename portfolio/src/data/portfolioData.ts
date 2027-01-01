@@ -70,7 +70,7 @@ export const PUBLICATIONS: Publication[] = [
       'Physics-Informed Neural Networks for Higher-Order Nonlinear Schrödinger Equations: Quantitative Analysis of Activation Functions and Wave Evolution.',
     journal: 'Modern Physics Letters B — World Scientific',
     year: '2026',
-    status: 'Accepted',
+    status: 'Published',
     doi: 'https://doi.org/10.1142/S021798492650291X',
     researchArea: 'Scientific Machine Learning · Wave Evolution & Activation Dynamics',
     accent: '#B72A60',
@@ -218,7 +218,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
 export const ACHIEVEMENTS = [
   {
     title: 'Q1 & Peer-Reviewed Publications',
-    detail: 'Published in Chaos, Solitons & Fractals (Elsevier, 2026) and accepted in Modern Physics Letters B (World Scientific, 2026).',
+    detail: 'Published in Chaos, Solitons & Fractals (Elsevier, 2026) and Modern Physics Letters B (World Scientific, 2026).',
     accent: '#3158D9',
   },
   {

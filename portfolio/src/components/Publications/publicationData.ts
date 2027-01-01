@@ -35,7 +35,7 @@ export const ARCHIVE_PUBLICATIONS: ArchivePublication[] = [
     journal: 'Modern Physics Letters B',
     publisher: 'World Scientific',
     year: '2026',
-    status: 'ACCEPTED',
+    status: 'PUBLISHED',
     doi: 'https://doi.org/10.1142/S021798492650291X',
     researchArea: 'Scientific Machine Learning · Wave Evolution & Activation Dynamics',
     accent: '#E8F044',
