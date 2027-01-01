@@ -21,8 +21,8 @@ const PublicationCounter: React.FC<AnimatedCounterProps> = ({
 
   useEffect(() => {
     if (!inView) return;
-    if (reduced) {
-      setCount(target);
+    if (reduced || target <= 0) {
+      setCount(Math.max(0, target));
       return;
     }
     const timeout = window.setTimeout(() => {
@@ -164,12 +164,14 @@ export const PublicationIntro: React.FC = () => {
           delay={1.95}
           inView={entered}
         />
-        <PublicationCounter
-          target={PUBLICATION_STATS.accepted}
-          label="Accepted."
-          delay={2.15}
-          inView={entered}
-        />
+        {PUBLICATION_STATS.accepted > 0 && (
+          <PublicationCounter
+            target={PUBLICATION_STATS.accepted}
+            label="Accepted."
+            delay={2.15}
+            inView={entered}
+          />
+        )}
         <PublicationCounter
           target={PUBLICATION_STATS.total}
           label="Total papers."
